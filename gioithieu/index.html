@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOLAR CLOUD | Giám sát inverter và pin JK BMS từ xa qua app</title>
+<meta name="description" content="Thiết bị SOLAR CLOUD đọc inverter Deye, Luxpower, Senergy, Solis, Growatt và pin JK BMS, gửi số liệu qua WiFi lên app mỗi giây. Phần mềm và máy chủ miễn phí trọn đời.">
+<meta name="theme-color" content="#07100C">
+<meta property="og:title" content="SOLAR CLOUD | Giám sát inverter và pin JK BMS từ xa qua app">
+<meta property="og:description" content="Thiết bị giám sát inverter và pin JK BMS qua WiFi, xem từ xa qua app SOLAR CLOUD.">
+<meta property="og:image" content="https://solarcloud.io.vn/sanpham/img/og-sanpham.jpg">
+<link rel="icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=%20CS%C4%90adilor%C3%B4u%E1%BB%99&display=block" rel="stylesheet">
+<style>
+:root{--den:#07100C;--den2:#0B1712;--the:#10201A;--vach:#1F3A2F;--nga:#F3F1E7;--mo:#A3B8AD;--la:#36DB93;--la-d:#22B877;--vang:#FFC847;--lam:#62B6FF;--tim:#C7A2FF;--tabh:0px;
+  --f:Archivo,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--em:cubic-bezier(.16,1,.3,1);--le:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--den);color-scheme:dark;scrollbar-color:#2C5443 var(--den)}
+body{margin:0;background:var(--den);color:var(--nga);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--la);color:#04140C}
+img,svg{display:block}img{max-width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+h2{font-size:clamp(31px,8.4vw,40px);line-height:1.12;font-weight:740;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:21px;line-height:1.28;font-weight:700;font-stretch:106%;letter-spacing:-.006em}
+:focus-visible{outline:2.5px solid var(--la);outline-offset:4px;border-radius:8px}
+section{scroll-margin-top:62px}
+.k{width:min(1240px,100%);margin:0 auto;padding:0 var(--le)}
+/* nút, liên kết */
+.nut{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 24px;border-radius:26px;border:1.5px solid transparent;font-weight:680;font-size:16.5px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .3s var(--em)}
+.b:active{transform:scale(.97)}.b .zi{width:22px;height:22px;flex:none}
+.xanh{--zn:var(--la);background:var(--la);color:#04180E}.xanh:hover{background:#5CE8AB}
+.vien{--zn:var(--den);border-color:#3A5F4F;color:var(--nga)}.vien:hover{border-color:var(--la);background:#10241B}
+.lk{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:620;color:var(--nga);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:#4B7663;transition:text-decoration-color .2s}
+.lk:hover{text-decoration-color:var(--la)}.lk .mt{width:18px;height:18px;transition:transform .3s var(--em)}.lk:hover .mt{transform:translateX(4px)}
+/* điện thoại */
+.dt{position:relative;border-radius:13.5% / 6.4%;padding:2.6%;background:#020504;box-shadow:inset 0 0 0 1.5px #47635A,inset 0 0 0 4px #0A1210,0 40px 60px -20px rgba(0,0,0,.75)}
+.dt-m{position:relative;border-radius:11.4% / 5.3%;overflow:hidden;background:#0B111F;padding-top:6%}
+.dt-m img{width:100%}
+/* trồi lên khi cuộn tới */
+.js .tr{opacity:0;transform:perspective(1100px) translateY(54px) rotateX(14deg) scale(.97);transform-origin:50% 100%}
+.js .tr.vao{opacity:1;transform:none;transition:opacity .8s ease var(--tre,0s),transform 1s var(--em) var(--tre,0s)}
+/* thanh trên cùng: nền tối, chỉ ở trang này */
+html body .scnav{background:rgba(7,16,12,.92)!important;border-bottom-color:#16291F!important}
+html body .scnav .scnav-b,html body .scnav .scnav-mb{color:var(--nga)!important}
+html body .scnav .scnav-b i{background:var(--la)!important;color:#04180E!important}
+html body .scnav .scnav-l{color:var(--mo)!important}html body .scnav .scnav-l:hover{color:var(--nga)!important;background:#12251C!important}
+html body .scnav .scnav-l.on{color:#D9FBE9!important;background:#143A2A!important}html body .scnav .scnav-mi.on{color:#D9FBE9!important;background:#18402F}
+html body .scnav .scnav-c{background:var(--la)!important;color:#04180E!important;box-shadow:none!important}html body .scnav .scnav-c:hover{background:#5CE8AB!important}
+html body .scnav .scnav-db,html body .scnav .scnav-mb{background:transparent!important;border-color:#2C4A3D!important;color:var(--nga)!important}
+html body .scnav .scnav-db:hover,html body .scnav .scnav-mb:hover,html body .scnav [aria-expanded=true]{border-color:var(--la)!important;background:#10241B!important}
+html body .scnav .scnav-p{background:#10201A;border-color:#2A4B3C;color:var(--nga);box-shadow:0 22px 46px rgba(0,0,0,.6)}
+html body .scnav .scnav-mi{color:var(--nga)!important}html body .scnav .scnav-mi:hover{background:#18301F}
+html body .scnav .scnav-ri{background:#1A3A2B;color:var(--la)}html body .scnav .scnav-r+.scnav-r{border-top-color:#21402F}html body .scnav .scnav-r.me{background:#152C21}
+html body .scnav .scnav-rs,html body .scnav .scnav-q span{color:var(--mo)}html body .scnav .scnav-rs b{color:var(--nga)}
+html body .scnav .scnav-rt em{background:#1D4A36;color:#8FF0C3}html body .scnav .scnav-ra{background:var(--la);color:#04180E!important}html body .scnav .scnav-ra.ghost{background:#1D4A36;color:#BFF5DB!important}
+@media (min-width:701px){:root{--le:clamp(24px,4vw,40px)}h2{font-size:clamp(36px,4.5vw,60px)}h3{font-size:23px}}
+/* máy tắt chuyển động: trang đứng yên, có nút để bật */
+.tinh{scroll-behavior:auto}.tinh *,.tinh *::before,.tinh *::after{animation:none!important;transition:none!important}.js.tinh .tr{opacity:1;transform:none}
+.bat{display:none}.giam .bat{display:inline-flex}
+/* 1. Màn đầu tiên */
+.mo{--sp:0;position:relative;overflow:clip;isolation:isolate;padding:34px 0 0;background:radial-gradient(120% 40% at 50% 66%,#0F4A34 0%,rgba(10,41,29,.7) 44%,transparent 74%),var(--den)}
+.mo-c{text-align:center;transform:translateY(calc(var(--sp)*-70px));opacity:calc(1 - var(--sp)*1.25)}
+.mo h1{font-weight:500;line-height:1}
+.mo h1 span{display:block;font-size:clamp(21px,5.9vw,25px);letter-spacing:-.005em;color:#DDE8DF;margin-bottom:12px}
+.mo h1 b{display:block;width:max-content;margin-left:50%;transform:translateX(-50%);font-size:min(10.1vw,51px);font-weight:800;font-stretch:125%;letter-spacing:-.012em;line-height:1;white-space:nowrap;padding:0 .04em}
+.js .mo h1 span,.js .mo h1 b{-webkit-mask:linear-gradient(100deg,#000 42%,rgba(0,0,0,.1) 58%) 0 0/300% 100% no-repeat;mask:linear-gradient(100deg,#000 42%,rgba(0,0,0,.1) 58%) 0 0/300% 100% no-repeat;animation:sang 1.7s var(--em) .1s backwards}
+.js .mo h1 b{animation-delay:.35s}
+@keyframes sang{from{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.mo-p{margin:13px auto 0;font-size:17.5px;line-height:1.42;font-weight:560;color:var(--la);text-wrap:balance}
+.js .mo-p{animation:hien-p .9s ease .9s backwards}
+@keyframes hien-p{from{opacity:0;transform:translateY(14px)}}
+.mo-c .nut{justify-content:center;margin-top:20px;gap:10px;flex-wrap:nowrap}
+.mo-c .nut .b{padding:12px 17px;font-size:15.5px}
+.mo-c>.lk{margin-top:8px}.mo-c>.bat{background:none;border:0;color:var(--mo)}
+@media (min-width:701px){.mo-c>.bat{margin-left:22px}}
+.san{perspective:1400px;perspective-origin:50% 10%;margin-top:14px;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.san-t{--mx:0;--my:0;position:relative;width:min(430px,100%);height:430px;margin:0 auto;transform-style:preserve-3d;transform-origin:50% 88%;transform:rotateX(calc(var(--sp)*30deg + var(--my)*-4deg)) rotateY(calc(var(--mx)*7deg)) translateY(calc(var(--sp)*24px));transition:transform .28s ease-out}
+.v{position:absolute}
+.v-dt{width:206px;left:50%;top:0;margin-left:-103px}
+/* 5 máy đứng quanh điện thoại, xa ở trên, gần ở dưới */
+.v-hub{width:108px;left:5px;top:96px;transform:translateZ(10px) rotateZ(-5deg)}
+.v-tr{width:98px;right:8px;top:84px;transform:translateZ(10px) rotateZ(5deg)}
+.v-gw{width:170px;left:1px;bottom:118px;transform:translateZ(60px)}
+.v-jk{width:138px;right:9px;bottom:134px;transform:translateZ(80px) rotateY(-12deg) rotateZ(2deg)}
+.v-den{width:164px;left:50%;margin-left:-66px;bottom:30px;transform:translateZ(110px) rotateZ(-2deg)}
+.v:not(.v-dt) img{filter:drop-shadow(0 22px 18px rgba(0,0,0,.6))}
+.v-den img{filter:drop-shadow(0 0 1px rgba(214,255,236,.6)) drop-shadow(0 24px 20px rgba(0,0,0,.65))}
+.js .v-dt{animation:troi-len 1.4s var(--em) .25s backwards}
+.js .v-gw{animation:bay-trai 1.5s var(--em) .6s backwards}
+.js .v-jk{animation:bay-phai 1.5s var(--em) .75s backwards}
+.js .v-hub{animation:bay-trai 1.5s var(--em) .85s backwards}
+.js .v-tr{animation:bay-phai 1.5s var(--em) .95s backwards}
+.js .v-den{animation:bay-len 1.5s var(--em) 1.05s backwards}
+@keyframes bay-len{from{transform:translate3d(0,60vh,300px) rotate(18deg);opacity:0}}
+@keyframes troi-len{from{transform:translateY(190px) rotateX(34deg);opacity:0}}
+@keyframes bay-trai{from{transform:translate3d(-70vw,60px,240px) rotate(-26deg);opacity:0}}
+@keyframes bay-phai{from{transform:translate3d(70vw,40px,280px) rotate(22deg);opacity:0}}
+.song{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.song path{opacity:.55}.song text{font:760 27px "Segoe UI",var(--f);fill:#fff;text-anchor:middle;font-variant-numeric:tabular-nums}
+@media (min-width:701px){
+  .mo{padding-top:clamp(34px,6.2vh,72px);background:radial-gradient(56% 46% at 50% 66%,#0F4A34 0%,rgba(10,41,29,.68) 46%,transparent 72%),var(--den)}
+  .mo h1 span{font-size:clamp(26px,2.9vw,42px);margin-bottom:14px}
+  .mo h1 b{font-size:min(8.8vw,132px)}
+  .mo-p{font-size:clamp(19px,1.75vw,25px);margin-top:18px}
+  .mo-c .nut{margin-top:clamp(20px,3.2vh,32px);gap:14px}.mo-c .nut .b{padding:12px 26px;font-size:16.5px}
+  .mo-c .nut,.mo-c>.lk{position:relative;z-index:2}
+  .san{margin-top:clamp(14px,3vh,30px)}
+  .san-t{width:min(1240px,94vw);height:clamp(470px,56vw,640px)}
+  .v-dt{width:clamp(236px,25.6vw,318px);margin-left:clamp(-159px,-12.8vw,-118px)}
+  .v-hub{width:clamp(176px,20vw,256px);left:5%;top:9%}
+  .v-tr{width:clamp(150px,16.6vw,214px);right:7%;top:6%}
+  .v-gw{width:clamp(280px,33vw,424px);left:0;bottom:22%}
+  .v-jk{width:clamp(214px,25.6vw,330px);right:0;bottom:29%}
+  .v-den{width:clamp(200px,23.5vw,300px);left:58%;margin-left:0;bottom:7%}
+}
+@media (min-width:701px) and (max-width:1180px){.v-jk{right:4.5%}.v-gw{left:2%}.v-tr{right:9%}.v-hub{left:7%}}
+/* 2. Lá thư */
+.thu{padding:84px 0 48px;overflow:clip}
+.thu-c{max-width:790px;margin:0 auto}
+.thu p{font-size:clamp(19px,5.2vw,22px);line-height:1.5;font-weight:480;letter-spacing:-.012em;text-wrap:pretty}
+.thu p+p{margin-top:1.15em}
+.js .thu p i{font-style:normal;opacity:.2;transition:opacity .35s linear}
+.js .thu p i.s{opacity:1}
+.ky{margin-top:52px}
+.ky span{display:block;color:var(--mo)}
+.ky b{display:inline-block;margin:4px 0 0 -8px;padding:.12em .16em .1em 8px;font:400 clamp(42px,12.6vw,66px)/1.3 "Great Vibes","Segoe Script",cursive;white-space:nowrap;color:var(--la)}
+.js .ky b{clip-path:polygon(0 0,0 0,-12% 100%,-12% 100%)}
+.js .ky.s b{clip-path:polygon(0 0,112% 0,100% 100%,-12% 100%);transition:clip-path 2.4s cubic-bezier(.45,.05,.4,1) .2s}
+@media (min-width:701px){
+  .thu{padding:clamp(110px,17vh,190px) 0 clamp(44px,6vh,64px)}
+  .thu p{font-size:clamp(23px,2.6vw,33px);line-height:1.46}
+  .ky{margin:68px 0 0 auto;width:max-content}
+  .ky b{font-size:clamp(66px,6.2vw,90px)}
+}
+.js.tinh .thu p i{opacity:1}.js.tinh .ky b{clip-path:none}
+/* 3. Thiết bị: màn hình ghim yên, cuộn tới đâu máy cũ lướt ra, máy mới bay vào, chữ chạy ra tới đó.
+   --a vào (0→1) · --v vào có đà · --b ra · --be ra có đà · --d lúc đứng · --u đổi mô tả sang thông số (điện thoại) */
+.tms{position:relative}
+.neo{display:block;height:0;scroll-margin-top:62px}
+.tm{--bo:50px;--a:1;--v:1;--b:0;--be:0;--d:.5;--u:1;--s:#0F4A34;position:relative;padding:44px 0;isolation:isolate}
+.t-lcd{--s:#12512F}.t-hub{--s:#0F4450}.t-c3{--s:#176048}.t-lux{--s:#365F26}.t-dey{--s:#175275}.t-sen{--s:#1B6650}
+.tm::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 40% at 50% 31.5%,var(--s),transparent 78%);opacity:calc(var(--a)*(1 - var(--b)));pointer-events:none}
+.tm-l{display:grid;gap:16px}
+.tm-h{order:-1;position:relative;height:350px}
+.hv{position:absolute;inset:0 0 var(--bo) 0;container-type:size}
+.tm h2{font-size:clamp(28px,8vw,36px);line-height:1.12}
+.tm-c>p{margin-top:8px;font-size:17px;line-height:1.5;color:#D3E0D7;max-width:32em}
+.tm dl{margin:12px 0 8px;font-size:15.5px;line-height:1.4}
+.tm dl div{position:relative;display:grid;grid-template-columns:100px 1fr;gap:12px;padding:7px 0}
+.tm dl div::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:rgba(160,214,186,.22);transform-origin:0 50%}
+.tm dt{color:var(--mo)}
+.tm .nut{gap:6px 20px}.hai{display:flex;gap:20px}.nw{white-space:nowrap}
+.moc{display:none}
+
+/* ── hình ── */
+.hv0>div{position:absolute;z-index:1}.hv0>.gan{z-index:2}
+.hv0 img{width:100%}
+.hv0>.xa:not(.dien)>img{border-radius:18px;box-shadow:0 0 0 1px rgba(120,170,200,.22),0 34px 50px -18px rgba(0,0,0,.8)}
+.hv0>.gan>img{filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}
+/* hộp đen trên nền tối: thêm viền sáng mảnh cho rõ mép */
+.hv0>.gan>img[src*=hop-den]{filter:drop-shadow(0 0 1px rgba(214,255,236,.6)) drop-shadow(0 26px 24px rgba(0,0,0,.6))}
+.hv0>.dien{width:min(50cqw,190px);height:100cqh;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.t-gw .gan{width:min(66cqw,100cqh);left:0;bottom:3cqh}.t-gw .dien,.t-c3 .dien{right:5cqw;top:0;--g:5deg}
+.t-lcd .gan{--w0g:min(98cqw,122cqh);width:var(--w0g);left:50%;margin:calc(var(--w0g)*-.35) 0 0 calc(var(--w0g)/-2);top:50%}
+.t-hub .xa{width:min(62cqw,98cqh);right:-2cqw;top:5cqh;--g:4deg}.t-hub .x2{width:min(56cqw,88cqh);right:auto;left:-1cqw;top:9cqh;--g:-6deg}.t-hub .gan{width:min(60cqw,86cqh);left:20cqw;bottom:9cqh}
+.t-c3 .gan{width:min(64cqw,128cqh);left:-1cqw;bottom:16cqh}.t-c3 .g2{width:min(31cqw,60cqh);left:auto;right:9cqw;bottom:1cqh}
+.t-lux .dien{left:4cqw;top:0;--g:-5deg}.t-lux .gan{width:min(66cqw,134cqh);right:-1cqw;bottom:4cqh}
+.t-dey .dien{right:5cqw;top:0;--g:5deg}.t-dey .gan{width:min(76cqw,185cqh);left:-1cqw;bottom:12cqh;--e:-4deg}
+.t-sen .dien{left:4cqw;top:0;--g:-5deg}.t-sen .gan{width:min(48cqw,90cqh);right:2cqw;bottom:6cqh;--e:7deg}
+
+/* ── bản có chuyển động: ghim màn hình ──
+   --hg cao khung ghim (màn hình rất cao thì khung giữ 900px, nằm giữa) · --tg chỗ khung dừng lại */
+.js:not(.tinh) .tms{--L:84svh;--hg:min(100svh - 62px,900px);--tg:calc(62px + (100svh - 62px - var(--hg))/2);height:calc(var(--hg) + var(--L)*6.6)}
+.js:not(.tinh) .ghim{container:ghim/size;position:sticky;top:var(--tg);height:var(--hg);overflow-x:clip}
+.js:not(.tinh) .neo{position:absolute;left:0;top:calc(var(--L)*(var(--i) + .19));scroll-margin-top:var(--tg)}
+.dong{--ex:108vw;--ey:5svh;--eq:20deg;--ox:-108vw;--oy:-3svh;--oq:-16deg;--w:var(--u);--w0:.2;--w1:.12;position:absolute;inset:0;padding:30px 0 calc(80px + env(safe-area-inset-bottom));display:flex;pointer-events:none}
+.dong.dang{pointer-events:auto}
+.dong.nghi{opacity:0}
+.dong .tm-l{grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.dong .tm-h{height:auto;max-height:430px}
+.dong .tm-c{z-index:3;display:grid;grid-template-columns:100%;align-content:start;transform:translate3d(0,calc(var(--b)*-70px),0);opacity:clamp(0,1 - var(--b)*2.5,1)}
+.dong .hv0 .xa{transform:translate3d(calc((1 - var(--v))*var(--ex)*1.15 + var(--be)*var(--ox)*1.15),calc((1 - var(--v))*var(--ey)*1.15 + var(--be)*var(--oy)*1.15 - var(--d)*22px + 11px),0) rotate(calc(var(--g,6deg) + (1 - var(--v))*var(--eq)*.7 + var(--be)*var(--oq)*.7))}
+.dong .hv0 .x2{transform:translate3d(calc((1 - var(--v))*var(--ex)*1.4 + var(--be)*var(--ox)*1.4),calc((1 - var(--v))*var(--ey)*1.4 + var(--be)*var(--oy)*1.4 + var(--d)*18px - 9px),0) rotate(calc(var(--g,6deg) + (1 - var(--v))*var(--eq) + var(--be)*var(--oq)))}
+.dong .hv0 .gan{transform:translate3d(calc((1 - var(--v))*var(--ex) + var(--be)*var(--ox)),calc((1 - var(--v))*var(--ey) + var(--be)*var(--oy) + var(--d)*20px - 10px),0) rotate(calc(var(--e,0deg) + (1 - var(--v))*var(--eq)*1.4 + var(--be)*var(--oq)*1.3 + (var(--d) - .5)*5deg)) scale(calc(1 - (1 - var(--v))*.25 - var(--be)*.12))}
+.dong .hv0 .g2{transform:translate3d(calc((1 - var(--v))*var(--ex)*1.3 + var(--be)*var(--ox)*1.3),calc((1 - var(--v))*var(--ey)*1.3 + var(--be)*var(--oy)*1.3 - var(--d)*24px + 12px),0) rotate(calc(var(--e,0deg) + (1 - var(--v))*var(--eq) + var(--be)*var(--oq)))}
+/* máy lơ lửng, sóng WiFi toả ra: chỉ chạy ở thiết bị đang xem */
+.dong .gan{animation:troi 2.7s ease-in-out -1.35s infinite alternate paused}
+.dong .xa{animation:troi-xa 3.6s ease-in-out -1.8s infinite alternate paused}
+.dong .g2,.dong .x2{animation-duration:3.1s}
+.dong.dang .gan,.dong.dang .xa,.dong.dang .hv0::before,.dong.dang .hv0::after{animation-play-state:running}
+@keyframes troi{from{translate:0 -7px;rotate:-.9deg}to{translate:0 8px;rotate:.9deg}}
+@keyframes troi-xa{from{translate:0 6px;rotate:.5deg}to{translate:0 -6px;rotate:-.5deg}}
+.dong .hv0::before,.dong .hv0::after{content:"";position:absolute;left:var(--sx,38%);top:var(--sy,60%);--sw:min(92cqw,400px);width:var(--sw);aspect-ratio:1;margin:calc(var(--sw)/-2) 0 0 calc(var(--sw)/-2);border-radius:50%;border:1.5px solid var(--la);opacity:0;animation:song-wifi 4.4s linear infinite paused}
+.dong .hv0::after{animation-delay:-2.2s}
+@keyframes song-wifi{0%{opacity:0;transform:scale(.35)}18%{opacity:.4}100%{opacity:0;transform:scale(1.5)}}
+.t-lcd,.t-hub{--sx:50%;--sy:50%}.t-lux,.t-sen{--sx:64%}
+/* vệt sáng lướt qua màn hình điện thoại khi máy vừa tới nơi */
+.dong .dt-m::after{content:"";position:absolute;inset:-10% -40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-70%);opacity:0}
+.dong.vao .dt-m::after{animation:luot-dt 1.3s cubic-bezier(.4,0,.3,1) 1 both}
+@keyframes luot-dt{from{transform:translateX(-70%);opacity:1}99%{opacity:1}to{transform:translateX(70%);opacity:0}}
+/* chữ chạy ra: tên máy từng chữ cái, mô tả từng từ, thông số từng dòng */
+.tm .tu{display:inline-block;white-space:nowrap}.tm .kt{display:inline-block}
+.dong .kt{--k:clamp(0,(var(--a) - .3 - var(--c)*.4)*4,1);opacity:var(--k);transform:translateY(calc((1 - var(--k))*.7em)) rotate(calc((1 - var(--k))*14deg))}
+.dong .tm-c>p .tu{--k:clamp(0,(var(--a) - .42 - var(--c)*.38)*5,1);opacity:var(--k);transform:translateY(calc((1 - var(--k))*18px))}
+.dong dl div{--k:clamp(0,(var(--w) - var(--w0) - var(--j,0)*var(--w1))*4.6,1)}
+.dong dl div:nth-child(2){--j:1}.dong dl div:nth-child(3){--j:2}.dong dl div:nth-child(4){--j:3}.dong dl div:nth-child(5){--j:4}
+.dong dl div::before{transform:scaleX(var(--k))}
+.dong dt{opacity:var(--k);transform:translateX(calc((1 - var(--k))*-22px))}
+.dong dd{opacity:clamp(0,var(--k)*9,1);transform:translateX(calc((1 - var(--k))*-26px));clip-path:inset(-20% calc((1 - var(--k))*102% - 2%) -20% 0)}
+.dong .nut{--k:clamp(0,(var(--w) - .76)*4.6,1);opacity:var(--k);transform:translateY(calc((1 - var(--k))*26px))}
+
+/* mốc 7 thiết bị: vạch đầy dần theo cuộn */
+.js:not(.tinh) .moc{display:block}
+.moc ul{position:absolute;z-index:6;left:var(--le);right:var(--le);top:2px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.moc a{position:relative;display:block;height:26px;font-size:0}
+.moc a::before,.moc a i{content:"";position:absolute;left:0;right:0;top:11px;height:3px;border-radius:2px;background:#24483A}
+.moc a i{background:var(--la);transform:scaleX(var(--f,0));transform-origin:0 0}
+
+@media (max-width:700px){
+  .dong .tm-c>p,.dong .tm-c>dl{grid-area:2/1}.dong .tm-c>.nut{grid-row:3}
+  /* bấm link nhảy tới máy nào thì dừng ở chỗ thông số và nút đặt hàng đã hiện đủ */.js:not(.tinh) .neo{top:calc(var(--L)*(var(--i) + .47))}
+  .dong .tm-c>p{opacity:clamp(0,1 - var(--u)*3.2,1);transform:translateY(calc(var(--u)*-26px))}
+  .dong .nut .zl{display:none}
+}
+/* điện thoại có vùng nhìn thấp: nhường chỗ cho hình */
+@container ghim (max-width:700px) and (max-height:700px){
+  .dong{padding-top:24px}.dong .tm-l{gap:8px}
+  .dong h2{font-size:27px}.t-c3 h2,.t-lux h2,.t-dey h2,.t-sen h2{font-size:min(5.7cqw,23px);font-stretch:104%}
+  .dong dl{font-size:14.5px;line-height:1.36;margin-block:6px 0}.dong dl div{padding:5px 0;grid-template-columns:88px 1fr;gap:10px}.dong dl .phu{display:none}
+  .dong .tm-c>p{font-size:16px;margin-top:6px}
+}
+
+@media (min-width:701px){
+  .tm{--bo:84px}
+  .tm::before{background:radial-gradient(50% 61% at 72% 50%,var(--s),transparent 80%)}
+  .tm-l{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.4vw,52px);align-items:center}
+  .tm-h{order:0;margin-right:calc(clamp(0px,(100vw - 1240px)/2 - 24px,110px)*-1);height:660px;--pw:min(47cqw,44cqh,318px)}
+  .tm h2{font-size:clamp(34px,min(5.2vw,8.8vh),78px);line-height:1.08;font-stretch:116%}
+  .t-c3 h2,.t-lux h2,.t-dey h2,.t-sen h2{font-size:clamp(30px,min(3.6vw,7.2vh),53px)}
+  .t-lux h2,.t-dey h2,.t-sen h2{font-size:clamp(27px,min(3.25vw,6.8vh),47px)}
+  .tm-c>p{font-size:clamp(17px,1.4vw,20px);margin-top:clamp(10px,2vh,20px)}
+  .tm dl{margin:clamp(12px,2.6vh,28px) 0 clamp(14px,3vh,32px);font-size:clamp(15px,1.15vw,16.5px)}
+  .tm dl div{grid-template-columns:116px 1fr;gap:16px;padding:clamp(6px,1.15vh,11px) 0}
+  .js:not(.tinh) .tms{--L:58svh}
+  .dong{--ex:12vw;--ey:104svh;--eq:22deg;--ox:5vw;--oy:-108svh;--oq:-13deg;--w:var(--a);--w0:.5;--w1:.065;padding:0}
+  .dong .tm-l{grid-template-rows:none}
+  .dong .tm-h{height:min(calc(100svh - 114px),720px);max-height:none}
+  .hv0>.dien{width:var(--pw);height:auto;top:50%;margin:calc(var(--pw)*-1.06) 0 0;-webkit-mask-image:none;mask-image:none}
+  .t-gw .gan{width:min(72cqw,96cqh);left:-3cqw;bottom:9cqh}.t-gw .dien,.t-c3 .dien{right:5cqw;top:50%;--g:6deg}
+  .t-c3 .gan{width:min(64cqw,86cqh);left:0;bottom:24cqh}.t-c3 .g2{width:min(31cqw,41cqh);left:auto;right:3cqw;bottom:9cqh}
+  .t-lcd .gan{--w0g:min(104cqw,128cqh)}
+  .t-hub .xa{width:min(62cqw,76cqh);right:0;top:8cqh}.t-hub .x2{width:min(56cqw,68cqh);left:auto;right:-4cqw;top:48cqh;--g:-4deg}.t-hub .gan{width:min(58cqw,72cqh);left:0;bottom:13cqh}
+  .t-lux .dien,.t-sen .dien{left:6cqw;top:50%}.t-lux .gan{width:min(70cqw,94cqh);right:-3cqw;bottom:12cqh}
+  .t-dey .dien{right:8cqw;top:50%}.t-dey .gan{width:min(76cqw,104cqh);left:0;bottom:19cqh}
+  .t-sen .gan{width:min(52cqw,68cqh);right:1cqw;bottom:14cqh}
+  .dong .hv0::before,.dong .hv0::after{--sw:560px}
+  .moc ul{left:auto;right:clamp(6px,1vw,20px);top:50%;transform:translateY(-50%);grid-template-columns:none;gap:4px}
+  .moc a{width:28px;height:38px}
+  .moc a::before,.moc a i{left:12px;right:auto;width:4px;top:2px;height:34px}
+  .moc a i{transform:scaleY(var(--f,0))}
+  .moc a:hover::before{background:#3E7560}
+  .moc a::after{content:attr(data-t);position:absolute;right:32px;top:50%;transform:translate(8px,-50%);padding:5px 12px 6px;border-radius:10px;background:#143A2A;color:var(--nga);font-size:15px;font-weight:620;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--em)}
+  .moc a:hover::after,.moc a:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+}
+.an-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 3b. Ảnh của từng thiết bị: đổi ảnh, minh hoạ cách kết nối */
+.hv{opacity:0;visibility:hidden;translate:34px 0;transition:opacity .3s,translate .55s var(--em),visibility 0s .3s}
+.hv.qua{translate:-34px 0}
+.hv.hien{opacity:1;visibility:visible;translate:none;transition:opacity .4s .08s,translate .6s var(--em) .05s,visibility 0s}
+/* thanh nút: mũi tên hai đầu, giữa là tên ảnh; màn rộng có thêm hàng hình nhỏ */
+.bo{position:absolute;z-index:5;left:0;right:0;bottom:0;height:44px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;justify-items:center;gap:0 8px}
+.bo-n{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid #3F6B58;background:rgba(10,34,24,.86);color:var(--nga);cursor:pointer;transition:background-color .2s,border-color .2s}
+.bo-n svg{width:20px;height:20px}.bo-n.lui svg{transform:scaleX(-1)}
+.bo-n:hover{border-color:var(--la);background:#14402D}.bo-n:active{transform:scale(.94)}
+.bo-t{display:flex;align-items:baseline;justify-content:center;gap:9px;max-width:100%;font-size:15px;line-height:1.25;color:var(--nga);text-align:center}
+.bo-t b{font-weight:640;text-wrap:balance}.bo-t span{color:var(--mo);font-variant-numeric:tabular-nums;font-size:14px}
+.bo-d{display:none}
+/* ảnh góc chụp, tờ kỹ thuật */
+.av>*{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;background:none}
+.av img{width:auto;height:auto;max-width:100cqw;max-height:98cqh}
+.av>div img{max-width:88cqw;max-height:88cqh;filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}
+.av img.den{filter:drop-shadow(0 0 1px rgba(214,255,236,.6)) drop-shadow(0 26px 24px rgba(0,0,0,.6))}
+.av.to button{cursor:zoom-in}.av.to img{border-radius:16px;box-shadow:0 0 0 1px rgba(150,200,175,.25),0 30px 50px -20px rgba(0,0,0,.8)}
+.av.to i{position:absolute;right:10px;top:10px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(6,24,16,.82);color:#E8FFF3}.av.to i svg{width:21px;height:21px}
+/* minh hoạ kết nối: inverter hoặc tủ pin → hộp → máy chủ → app */
+.kn>*{position:absolute}
+.kn-d{inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.kn-t{z-index:4}
+.kn-d path{fill:none;stroke-linecap:round}
+.kn .k-n{stroke-width:2;opacity:.34}.kn .k-c{stroke-width:5.5;stroke-dasharray:.1 17;animation:tin-hieu .75s linear infinite}
+.kn .k-w{stroke:var(--la)}.kn .k-b{stroke:#6DB0FF}.kn .k-d{stroke:#FFC24B}
+.kn .cap{stroke:#8FA99C;stroke-width:6.5}.kn .k-n.k-d{stroke:#3F554A;stroke-width:3.5;opacity:1}.kn .k-c.k-d{stroke-width:4;stroke-dasharray:.1 20;animation-duration:.95s}
+.kn .zo{stroke:#2FC484;stroke-width:1.6;stroke-dasharray:3 6}
+@keyframes tin-hieu{to{stroke-dashoffset:-17}}
+.kn-s{z-index:2;height:var(--h);width:calc(var(--h)*var(--r))}
+.kn-s>img,.kn-b>img{width:100%;height:100%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+.kn-s.mot{--h:min(52cqh,50cqw);left:1.5cqw;top:1.5cqh}
+.kn-s.a1{--h:min(39cqh,36cqw);top:1cqh;left:0}.kn-s.a2{--h:min(34cqh,31cqw);left:calc(min(39cqh,36cqw)*.42);top:8cqh}
+.kn-s.a3,.kn-s.a4{--h:min(32cqh,30cqw);bottom:9cqh;left:0}.kn-s.a4{left:calc(min(32cqh,30cqw)*.5);bottom:1cqh}
+.kn-s.a5{--h:min(86cqh,58cqw);left:1cqw;top:2cqh}
+.kn-s.b1,.kn-s.b2,.kn-s.b3{--h:min(34cqh,34cqw);left:0;top:1cqh}.kn-s.b2{top:31cqh;left:calc(min(34cqh,34cqw)*.26)}.kn-s.b3{top:auto;bottom:2cqh}
+.kn-g{position:absolute;left:78%;top:95%;width:min(5.2cqh,5cqw);min-width:13px;color:var(--la)}.kn-g>svg{display:block;width:100%}
+.kn-g>svg+svg{position:absolute;left:115%;top:16%;width:130%;rotate:90deg}
+.kn-g svg+svg path{animation:song-nho 1.5s ease-in-out infinite}.kn-g svg+svg path:nth-child(2){animation-delay:.18s}.kn-g svg+svg path:nth-child(3){animation-delay:.36s}
+@keyframes song-nho{0%,100%{opacity:.25}40%{opacity:1}}
+.kn-b{--w:min(45cqw,52cqh);z-index:3;width:var(--w);left:calc(49cqw - var(--w)/2);bottom:6cqh;aspect-ratio:var(--r)}
+.kn-b>img[src*=hop-den]{filter:drop-shadow(0 0 1px rgba(214,255,236,.65)) drop-shadow(0 20px 18px rgba(0,0,0,.6))}
+.t-gw .kn-b{--w:min(41cqw,54cqh);left:calc(54cqw - var(--w)/2);bottom:12cqh}
+.t-hub .kn-b{--w:min(37cqw,48cqh);left:calc(53cqw - var(--w)/2);bottom:14cqh}
+.t-lcd .kn-b{--w:min(47cqw,60cqh);left:calc(47cqw - var(--w)/2);bottom:3cqh}
+.kn-p{--w:min(29cqw,42cqh);z-index:2;width:var(--w);right:1cqw;top:calc(48cqh - var(--w)*1.06)}
+.kn-p .dt{box-shadow:inset 0 0 0 1.5px #47635A,inset 0 0 0 3px #0A1210,0 26px 40px -18px rgba(0,0,0,.8)}
+.kn-m{z-index:2;left:calc(53cqw - 14cqw);width:28cqw;top:1.5cqh;display:grid;justify-items:center;gap:3px;text-align:center}
+.kn-m svg{width:min(19cqw,24cqh);height:auto}.kn-m b{font-size:clamp(11.5px,2.35cqw,14.5px);line-height:1.22;font-weight:640;color:#CFF5E1}
+.t-gw .kn-m{left:calc(59cqw - 14cqw)}.t-lcd .kn-m{left:calc(58cqw - 14cqw)}
+.kn-c{z-index:5;padding:3px 10px 4px;border-radius:14px;font-size:clamp(12px,2.5cqw,15px);line-height:1.3;font-weight:640;white-space:nowrap;color:#04180E;background:var(--la)}
+.kn-c.k-b{background:#8CC1FF;color:#04152B}.kn-c.k-d{background:#FFD27A;color:#2B1B00}
+/* bay vào, bay ra theo cuộn như hình cũ; đường nối hiện sau khi các hình đã đứng yên */
+.dong .kn-s{transform:translate3d(calc((1 - var(--v))*var(--ex) + var(--be)*var(--ox)),calc((1 - var(--v))*var(--ey) + var(--be)*var(--oy)),0) rotate(calc((1 - var(--v))*var(--eq)*.6 + var(--be)*var(--oq)*.6))}
+.dong .kn-b{transform:translate3d(calc((1 - var(--v))*var(--ex)*1.25 + var(--be)*var(--ox)*1.25),calc((1 - var(--v))*var(--ey)*1.25 + var(--be)*var(--oy)*1.25),0) rotate(calc((1 - var(--v))*var(--eq)*1.2 + var(--be)*var(--oq)*1.2))}
+.dong .kn-p{transform:translate3d(calc((1 - var(--v))*var(--ex)*1.5 + var(--be)*var(--ox)*1.5),calc((1 - var(--v))*var(--ey)*1.5 + var(--be)*var(--oy)*1.5),0) rotate(calc((1 - var(--v))*var(--eq)*.8 + var(--be)*var(--oq)*.8))}
+.dong .kn-d,.dong .kn-m,.dong .kn-c,.dong .kn-g>svg+svg{opacity:clamp(0,min((var(--v) - .88)*9,1 - var(--b)*7),1)}
+.dong .av>*{transform:translate3d(calc((1 - var(--v))*var(--ex) + var(--be)*var(--ox)),calc((1 - var(--v))*var(--ey) + var(--be)*var(--oy)),0)}
+.dong .bo{opacity:clamp(0,min((var(--v) - .8)*6,1 - var(--b)*4),1)}
+.dong .kn .k-c,.dong .kn-g path{animation-play-state:paused}.dong.dang .kn.hien .k-c,.dong.dang .kn.hien .kn-g path{animation-play-state:running}
+/* phóng to */
+.ph{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(4,12,8,.97);color:var(--nga)}
+.ph[open]{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.ph::backdrop{background:rgba(4,12,8,.9)}
+.ph-c{overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding:14px}
+.ph img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);border-radius:12px;cursor:zoom-in}
+.ph.to .ph-c{place-items:start}.ph.to img{width:max(170vw,1000px);max-width:none;max-height:none;cursor:zoom-out}
+.ph p{padding:6px 20px 0;text-align:center;font-size:16px;font-weight:600}
+.ph button{justify-self:center;margin:8px 0 calc(14px + env(safe-area-inset-bottom));min-height:46px;padding:0 30px;border-radius:23px;border:1.5px solid #3F6B58;background:#10241B;font-weight:640;cursor:pointer}
+@media (min-width:701px){
+  .bo{height:78px;grid-template-rows:22px 52px;gap:4px 10px;justify-content:center;grid-template-columns:46px auto 46px}
+  .bo-t{grid-column:1/-1;font-size:16px}
+  .bo-n{grid-row:2}
+  .bo-d{grid-row:2;display:flex;gap:7px;min-width:0}
+  .bo-d button{flex:0 1 52px;min-width:30px;aspect-ratio:1;padding:4px;display:grid;place-items:center;border-radius:13px;border:1.5px solid #29493B;background:rgba(12,38,27,.8);cursor:pointer;overflow:hidden;transition:border-color .2s,background-color .2s}
+  .bo-d img,.bo-d svg{width:100%;height:100%;object-fit:contain;border-radius:8px}
+  .bo-d button:hover{border-color:#5E9A80}.bo-d [aria-pressed=true]{border-color:var(--la);background:#174733}
+  .ph.to img{width:max(125vw,1600px)}
+}
+@container ghim (max-width:700px) and (max-height:700px){.tm{--bo:44px}.bo{height:40px}.bo-n{width:40px;height:40px}}
+@container (max-height:165px){.kn-m b{display:none}.kn-c{font-size:11.5px;padding:2px 8px 3px}}
+.tinh .ghim{overflow-x:clip}
+/* 3. Hãng dùng được: hình inverter chạy ngang, tên hãng ở dưới. */
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hang{--hh:104px;position:relative;border-block:1px solid #16291F;background:radial-gradient(70% 120% at 50% 55%,#0F2A1F,transparent 76%),var(--den2);padding:24px 0 22px;overflow:clip}
+.hang-d+.hang-d{margin-top:18px;display:flex;align-items:center}
+.nh{display:block;padding-left:var(--le);font-size:15px;color:var(--mo)}
+.chay{padding-top:14px}
+.chay ul{display:flex;align-items:flex-end;width:max-content}
+.chay li{flex:none;display:flex;flex-direction:column;align-items:center;gap:11px;padding:0 17px}
+.chay li>img{height:var(--hh);width:auto;filter:drop-shadow(0 12px 12px rgba(0,0,0,.5))}
+/* máy bề ngang rộng thì hạ bớt chiều cao cho cân với các máy đứng */.chay li>.v1{height:calc(var(--hh)*.95)}.chay li>.v2{height:calc(var(--hh)*.86)}.chay li>.v3{height:calc(var(--hh)*.8)}
+.chay b{font-size:17px;line-height:1.2;font-weight:700;font-stretch:112%;letter-spacing:-.006em;color:#DDE8DF;white-space:nowrap}
+.chay.yen{padding-top:0}.chay.yen li{flex-direction:row;gap:14px}.chay.yen li>img{height:74px}.chay.yen b{font-size:23px;color:var(--la)}
+.js .chay ul#chay{animation:troi-ngang 38s linear infinite;animation-play-state:paused}
+.js .hang.thay .chay ul#chay{animation-play-state:running}
+@keyframes troi-ngang{to{transform:translateX(-50%)}}
+@media (min-width:701px){
+  .hang{--hh:clamp(118px,11.5vw,158px);padding:32px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .hang-d{display:flex;align-items:center;min-width:0}
+  .hang-d+.hang-d{margin:0;padding-right:max(var(--le),calc(50vw - 580px))}
+  .nh{flex:none;padding:0 22px 0 max(var(--le),calc(50vw - 580px));width:min-content}
+  .hang-d+.hang-d .nh{padding-left:30px;padding-right:0}
+  .chay{padding:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .chay li{padding:0 clamp(20px,2.2vw,34px);gap:14px}
+  .chay b{font-size:19px}
+  .chay.yen{-webkit-mask:none;mask:none}.chay.yen li{flex-direction:column;padding:0 4px 0 20px;gap:14px}.chay.yen li>img{height:var(--hh)}.chay.yen b{font-size:19px}
+}
+/* máy tắt chuyển động: hàng không chạy thì xuống dòng cho đủ 7 hãng */
+.tinh .chay{-webkit-mask:none;mask:none}.tinh #chay{flex-wrap:wrap;justify-content:center;gap:18px 0;width:auto}.tinh .hang{--hh:92px}
+/* 4. Chọn thiết bị */
+.tb{padding:84px 0 76px;overflow:clip}
+.chon{margin-top:26px;display:grid;gap:18px}
+.chon legend{font-weight:640;margin-bottom:9px;padding:0}
+.o{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid #2F5544;border-radius:26px;overflow:hidden;background:var(--den2)}
+.o label{position:relative;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o span{display:grid;place-items:center;min-height:50px;padding:4px 6px;font-weight:620;font-size:16px;color:#C6D6CC;white-space:nowrap;transition:background-color .2s,color .2s}
+.o label:hover span{color:#fff;background:#12271D}
+.o input:checked+span{background:var(--la);color:#04180E}
+.o input:focus-visible+span{outline:2.5px solid var(--nga);outline-offset:-5px;border-radius:22px}
+.sd{margin-top:34px}
+.sd p{font-size:18px}
+.sd #kq{min-height:3.2em}.sd #kq a{color:var(--la);font-weight:680;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:#2C7A57}.sd #kq a:hover{text-decoration-color:var(--la)}
+.sd-g{color:var(--mo);font-size:15.5px!important}
+#sodo{width:100%;height:auto;overflow:visible;margin:6px 0 10px}
+#sodo text{font-family:var(--f);fill:var(--nga);font-size:16px;font-weight:640}
+#sodo .nho{fill:var(--mo);font-size:14.5px;font-weight:480}
+#sodo .day{fill:none;stroke-width:3;stroke-linecap:round;opacity:.42}
+#sodo .sang{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:.05 .95;stroke-dashoffset:1.05}
+.js:not(.tinh) #sodo .nut-m,.js:not(.tinh) #sodo .hop{transform-box:fill-box;transform-origin:50% 50%;animation:hien .6s var(--em) var(--t,0s) backwards}
+.js:not(.tinh) #sodo .day{stroke-dasharray:1;animation:ve-day .8s cubic-bezier(.6,0,.3,1) var(--t,0s) backwards}
+.js:not(.tinh) #sodo .sang{animation:chay-day 1.9s linear var(--t,0s) infinite backwards}
+.js:not(.tinh) .sd:not(.thay) #sodo *{animation-play-state:paused}
+@keyframes hien{from{opacity:0;transform:scale(.8)}}
+@keyframes ve-day{from{stroke-dashoffset:1}}
+@keyframes chay-day{to{stroke-dashoffset:.05}}
+
+.bh{margin-top:26px;font-weight:620;color:var(--la)}
+
+@media (min-width:701px){
+  .tb{padding:clamp(96px,13vh,150px) 0 clamp(90px,12vh,140px)}
+  .tb-d{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:26px 4%;align-items:end}
+  .tb-d h2{font-size:clamp(36px,3.75vw,54px)}
+  .chon{margin:0;grid-template-columns:1fr 1.06fr;gap:16px}
+  .sd{margin-top:46px}.sd #kq{min-height:0;font-size:20px}
+  #sodo{margin:22px 0 14px}
+}
+@media (min-width:701px) and (max-width:980px){
+  .tb-d{grid-template-columns:1fr}
+  #sodo text{font-size:21px}#sodo .nho{font-size:20px}
+}
+/* 5. App */
+.ap{padding:84px 0 60px;background:linear-gradient(var(--den),#0A1813 12%,#0A1813 86%,var(--den))}
+.ap-d p{color:#C3D3C9;font-size:18px;margin:14px 0 20px;max-width:34em}
+.ap-l{--dtw:236px;margin-top:6px}
+.ap-m{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-m button{width:100%;min-height:48px;padding:8px 10px;border:1.5px solid #2F5544;border-radius:24px;background:var(--den2);color:#C6D6CC;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.ap-m b{display:block;font-size:16px;line-height:1.25;font-weight:640}
+.ap-m button:active,.ch button:active{transform:scale(.97)}
+.ap-m .on button{background:var(--la);border-color:var(--la);color:#04180E}
+.ap-m span{display:none}
+.ap-c{margin:14px 0 12px;min-height:3em;display:grid;align-content:center;font-size:17px;line-height:1.5;color:#D3E0D7;text-align:center;text-wrap:balance}
+.ap-x{display:flex;flex-direction:column}
+.ap-dt{perspective:1400px;height:calc(var(--dtw)*1.86);overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.ap-dt>.dt{isolation:isolate;width:var(--dtw);margin:4px auto 0;transform-origin:50% 100%}
+/* tới phần này thì điện thoại dựng đứng lên 1 lần */
+.js:not(.tinh) .ap-dt>.dt{transform:rotateX(52deg) scale(.86);transition:transform 1.1s var(--em)}
+.js:not(.tinh) .toi .ap-dt>.dt{transform:none}
+.man{position:relative}
+.man img{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 0s .7s}
+.man img:first-child{position:relative}
+.man img.on{z-index:2;clip-path:inset(0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.man img.cu{z-index:1;clip-path:inset(0);transition:none}
+/* điện thoại: các lựa chọn là một hàng nút chữ, nằm trên máy (giữ sẵn chỗ để máy không nhảy) */
+.mg{order:-1;min-height:46px;margin-bottom:14px}
+.mg>div{display:none}.mg>.ch.on{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:23px;background:#10241B;box-shadow:inset 0 0 0 1px #24463A}
+.ch button{min-height:40px;padding:0 2px;border:0;border-radius:20px;background:none;color:#BFD2C7;cursor:pointer;transition:background-color .2s,color .2s}
+.ch button[aria-pressed=true]{background:#1D5A40;color:#EFFFF6}
+.ch b{font-size:clamp(13px,3.75vw,15px);line-height:1.2;font-weight:640;white-space:nowrap}
+.ch img,.ch picture{display:none}
+
+@media (min-width:701px){
+  .ap{padding:clamp(96px,13vh,150px) 0 clamp(70px,10vh,120px)}
+  .ap-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;align-items:end}
+  .ap-d p{margin:0 0 18px;font-size:19px}
+  /* máy tính bảng đứng: hàng mục ở trên, điện thoại và ô chi tiết chia đôi bề ngang */
+  .ap-l{--dtw:clamp(190px,min(33vw,calc((100vh - 290px)/2.09)),300px);margin-top:clamp(22px,4vh,40px)}
+  .ap-m{grid-template-columns:repeat(3,1fr)}
+  .ap-c{min-height:2em}
+  .ap-x{display:grid;grid-template-columns:var(--dtw) minmax(0,1fr);gap:clamp(20px,3vw,46px);align-items:center;perspective:1700px}
+  .ap-dt{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:15px 0;z-index:2}
+  .ap-dt>.dt{margin:0}
+  .mg{order:0;position:relative;margin:0;align-self:stretch;min-height:0}
+  .mg>div,.mg>.ch.on{position:absolute;inset:0;display:flex;flex-direction:column;grid-auto-flow:row;justify-content:center;gap:14px;padding:0;background:none;box-shadow:none;border-radius:0;visibility:hidden;transition:visibility 0s .4s}
+  .mg>div.on,.mg>.ch.on{visibility:visible;transition:none}
+  .mg>div>*{width:min(100%,calc(var(--dtw)*1.52))}
+  .mg>div:not(.ch)>*{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #24405A,0 34px 50px -18px rgba(0,0,0,.8)}
+  /* từ điện thoại bay ra bên phải, đứng hẳn ngoài điện thoại */
+  .mg>div>*{opacity:0;transform:translateX(-46%) rotateY(38deg) scale(.6);transition:opacity .2s,transform .4s ease-in}
+  .toi .mg>.on>*{opacity:1;transform:none;transition:opacity .4s calc(.15s + var(--t,0s)),transform .9s var(--em) calc(.15s + var(--t,0s))}
+  .mg>div>:nth-child(2){--t:.09s}.mg>div>:nth-child(3){--t:.16s}.mg>div>:nth-child(4){--t:.23s}.mg>div>:nth-child(5){--t:.3s}
+  .bd{position:relative;display:block}
+  .bd i{position:absolute;background:#141E2F;inset:44.4% 5% 11% 12%}
+  .bd img+i+img{position:absolute;inset:0;clip-path:inset(44.4% 88% 11% 12%)}
+  .toi .on .bd img+i+img{clip-path:inset(44.4% 5% 11% 12%);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1) .7s}
+  /* ô bấm được: thẻ chi tiết và kiểu giao diện */
+  .ch button{position:relative;padding:0;min-height:0;border-radius:18px;background:none!important}
+  .ch img,.ch picture{display:block;width:100%}.ch img{border-radius:16px;box-shadow:0 0 0 1px #274459,0 20px 30px -14px rgba(0,0,0,.8);transition:box-shadow .2s}
+  .ch button:hover img{box-shadow:0 0 0 2px #5E9A80,0 20px 30px -14px rgba(0,0,0,.8)}
+  .ch [aria-pressed=true] img{box-shadow:0 0 0 2.5px var(--la),0 20px 30px -14px rgba(0,0,0,.8)}
+  .ch b{font-size:16px}
+  .c-the .ca{display:none}.c-the b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mg>.c-the>*{width:min(100%,calc(var(--dtw)*1.34 - 22px))}.mg>.c-the.on{gap:11px}
+  .mg>.c-kieu,.mg>.c-kieu.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;align-content:center;max-width:calc(var(--dtw)*1.7)}
+  .mg>.c-pin,.mg>.c-pin.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:center;max-width:calc(var(--dtw)*1.7)}
+  .mg>.c-kieu>*,.mg>.c-pin>*{width:auto}
+  .c-kieu img{aspect-ratio:330/374;object-fit:cover;object-position:50% 100%}
+  .c-kieu button,.c-pin button{display:grid;gap:9px;color:#C9DBD1}
+  .c-kieu [aria-pressed=true],.c-pin [aria-pressed=true]{color:#8FF0C3}
+}
+@media (min-width:981px){
+  .ap-l{--dtw:min(27vw,calc((100vh - 142px)/2.09),332px);margin-top:clamp(28px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(18px,3.4vw,56px);align-items:center}
+  .ap-c{display:none}
+  .ap-m{grid-template-columns:none;gap:4px;margin-left:-18px}
+  .ap-m button{display:block;text-align:left;min-height:0;padding:12px 18px;border:0;border-radius:18px;background:none;color:#9DB6A9}
+  .ap-m b{font-size:clamp(20px,1.95vw,27px);font-weight:720;font-stretch:110%;letter-spacing:-.014em}
+  .ap-m button:hover{background:#0F211A;color:var(--nga)}
+  .ap-m .on button{background:#143A2A;color:var(--nga)}
+  .ap-m span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--em)}
+  .ap-m i{font-style:normal;overflow:hidden;color:#CFE0D6;font-size:17px;line-height:1.5;opacity:0;transition:opacity .35s}
+  .ap-m .on span{grid-template-rows:1fr}.ap-m .on i{opacity:1;padding-top:5px}
+}
+@media (min-width:981px) and (max-width:1199px){.mg>.c-kieu,.mg>.c-kieu.on{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:calc(var(--dtw)*1.02)}}
+@media (min-width:1200px){.ap-l,.ap-d{width:min(1500px,calc(100% - 72px))}.ap-l{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+/* màn hình rộng: đủ chỗ cho bảng chi tiết của 2 máy và 2 pin cùng lúc */
+@media (min-width:1500px){
+  .mg>.c-the,.mg>.c-the.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:center;max-width:calc(var(--dtw)*2.2)}
+  .mg>.c-the>*{width:auto}
+}
+.tinh .mg>div>*{opacity:1;transform:none}
+/* 6. Lắp đặt */
+.lap{padding:84px 0 76px;overflow:clip}
+.buoc{position:relative;margin:34px 0 22px}
+.duong{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.duong path{fill:none;stroke-width:3;stroke-linecap:round}.mo-d{stroke:#1D3A2D}.sg-d{stroke:var(--la)}
+.buoc ol>li{position:relative;padding-left:54px}
+.buoc ol>li+li{margin-top:46px}
+.nut-b{position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:720;font-size:18px;background:#13291F;color:var(--mo);box-shadow:0 0 0 7px var(--den);transition:background-color .4s,color .4s,transform .6s var(--em)}
+.qua .nut-b{background:var(--la);color:#04180E;transform:scale(1.12)}
+.hinh{position:relative;height:284px;border-radius:24px;overflow:hidden;background:radial-gradient(90% 90% at 50% 70%,#144B36,#0D2A1E 66%,#0B2018)}
+.chu{padding:18px 0 0}.chu p{margin-top:6px;color:#C3D3C9;max-width:30em}
+/* bước 1: cắm dây */
+.b1 img{position:absolute;width:74%;left:13%;top:15px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+.cap-o{position:absolute;z-index:2;left:13%;width:74%;top:15px;aspect-ratio:900/633}
+.cap{position:absolute;left:43.8%;top:76.4%;width:12.4%;transform-origin:50% 0;transform:translate(-50%,0) rotate(-3deg);clip-path:inset(9% -40% -40% -40%)}
+.js .cap{transform:translate(-50%,64%) rotate(-3deg);clip-path:inset(0 -40% -40% -40%)}
+.js .qua .cap{transform:translate(-50%,-9%) rotate(-3deg);clip-path:inset(9% -40% -40% -40%);transition:transform 1.1s cubic-bezier(.5,0,.1,1) .25s,clip-path .3s ease-in 1.02s}
+.cap svg{width:100%;height:auto}
+.b1 .hinh::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 46%,rgba(54,219,147,.36),transparent 70%);opacity:0;mix-blend-mode:screen}
+.js .b1.qua .hinh::after{animation:loe 1.5s ease-out 1.2s}
+@keyframes loe{25%{opacity:1}}
+/* bước 2, 3: màn nhập */
+.mw{position:absolute;left:50%;top:22px;width:min(286px,86%);margin-left:calc(min(286px,86%)/-2);padding:14px 15px 17px;border-radius:20px;background:#0E1310;box-shadow:0 0 0 1px #2A4437,0 26px 34px -12px rgba(0,0,0,.65);font-size:15px;line-height:1.4}
+.dc{display:block;text-align:center;font-weight:620;padding:3px 0 5px;background:#19231D;border-radius:9px;margin-bottom:9px;font-variant-numeric:tabular-nums}
+.mw ul li{display:flex;align-items:center;gap:9px;padding:5px 10px;border-radius:9px;color:#B8C9BF}.mw ul .ch{background:#17372A;color:#fff}
+.mw s{text-decoration:none;width:15px;height:12px;background:linear-gradient(var(--la) 0 0) 0 100%/3px 5px,linear-gradient(var(--la) 0 0) 6px 100%/3px 8px,linear-gradient(var(--la) 0 0) 12px 100%/3px 12px;background-repeat:no-repeat}.mw s.y{opacity:.45}
+.mw small{display:block;font-size:13.5px;color:var(--mo);margin:7px 0 4px}
+.onh{display:flex;align-items:center;height:36px;padding:0 11px;border-radius:9px;background:#19231D;box-shadow:inset 0 0 0 1px #34503F;overflow:hidden}
+.onh b{font-weight:620;letter-spacing:.06em;white-space:pre;font-variant-numeric:tabular-nums}
+.onh em{width:2px;height:18px;background:var(--la);margin-left:2px;opacity:0}.go .onh em{animation:nhay .8s steps(1) infinite}@keyframes nhay{0%{opacity:1}50%{opacity:0}}
+.lu{display:grid;margin-top:10px;height:36px;border-radius:9px;overflow:hidden;background:#1C6B4B;color:#fff;font-weight:660;text-align:center;line-height:36px;transition:background-color .3s,color .3s}
+.lu span{grid-area:1/1;transition:transform .5s var(--em),opacity .3s}.lu span+span{transform:translateY(100%);opacity:0}
+.xong .lu{background:var(--la);color:#04180E}.xong .lu span{transform:translateY(-100%);opacity:0}.xong .lu span+span{transform:none;opacity:1}
+.app3{top:18px}
+.len{position:absolute;left:50%;bottom:-6px;width:min(300px,90%);margin-left:calc(min(300px,90%)/-2);border-radius:15px;box-shadow:0 -14px 34px rgba(0,0,0,.5);transform:translateY(110%) rotate(5deg)}
+.xong .len{transform:translateY(-16px);transition:transform 1s var(--em) .35s}
+@media (min-width:701px){
+  .lap{padding:clamp(100px,14vh,160px) 0 clamp(90px,12vh,140px)}
+  .buoc{margin:clamp(40px,6vh,64px) 0 34px}
+  .buoc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px)}
+  .buoc ol>li{padding:62px 0 0}.buoc ol>li+li{margin-top:0}
+  .buoc .b2{top:54px}.buoc .b3{top:108px}.buoc ol{padding-bottom:108px}
+  .hinh{height:clamp(288px,24vw,316px)}
+  .nut-b{width:44px;height:44px;font-size:20px;box-shadow:0 0 0 10px var(--den)}
+  .b1 img,.cap-o{top:5%;width:82%;left:9%}
+  .mw{top:clamp(16px,2.1vw,34px)}
+  .chu{padding-top:22px}.chu p{font-size:17px}
+}
+/* 7. Cần biết trước khi mua */
+.bi{padding:76px 0 84px;background:#0A1813}
+.bi-d{margin-top:24px}
+.bi details{border-bottom:1px solid #1D3A2D}
+.bi summary{position:relative;list-style:none;cursor:pointer;padding:19px 46px 19px 0;font-size:20px;line-height:1.3;font-weight:680;font-stretch:106%;transition:color .2s}
+.bi summary::-webkit-details-marker{display:none}
+.bi summary::before,.bi summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:2.5px;margin-top:-1px;border-radius:2px;background:var(--la);transition:transform .45s var(--em)}
+.bi summary::after{transform:rotate(90deg)}
+.bi [open]>summary::after{transform:rotate(0)}.bi [open]>summary{color:var(--la)}
+.bi summary:hover{color:var(--la)}
+.bi details p{padding:0 46px 22px 0;color:#D3E0D7;font-size:17.5px;max-width:38em}
+@supports selector(::details-content){.bi{interpolate-size:allow-keywords}
+  .bi details::details-content{height:0;overflow:clip;opacity:0;transition:height .5s var(--em),opacity .3s,content-visibility .5s allow-discrete}
+  .bi [open]::details-content{height:auto;opacity:1}}
+@media (min-width:701px){
+  .bi{padding:clamp(96px,13vh,150px) 0}
+  .bi-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:6%;align-items:start}
+  .bi h2{position:sticky;top:110px}
+  .bi-d{margin:-22px 0 0}
+  .bi summary{font-size:clamp(22px,2.1vw,28px);padding:24px 60px 24px 0}
+  .bi details p{font-size:19px;padding-bottom:28px}
+}
+/* 8. Tự làm */
+.tl{--p:.5;position:relative;padding:84px 0 0;overflow:clip;background:radial-gradient(110% 46% at 62% 74%,#0F4431,rgba(10,41,29,.6) 48%,transparent 76%),var(--den)}
+.tl .pc{display:none}
+.tl-c p{margin:14px 0 22px;font-size:18px;color:#C3D3C9;max-width:32em}
+.tl-h{position:relative;height:470px;margin-top:26px}
+.tl-h>div{position:absolute;will-change:transform}
+.p1{width:188px;right:112px;top:0;transform:translateY(calc((var(--p) - .5)*-90px)) rotate(-4deg)}
+.p2{width:188px;right:-30px;top:58px;transform:translateY(calc((var(--p) - .5)*-170px)) rotate(6deg)}
+.esp{width:196px;left:-14px;bottom:-34px;transform:translateY(calc((.5 - var(--p))*210px)) rotate(calc((.5 - var(--p))*10deg))}
+.s3{width:210px;right:-8px;bottom:26px;transform:translateY(calc((.5 - var(--p))*120px)) rotate(calc(-5deg + (var(--p) - .5)*6deg))}
+.c3{width:118px;left:118px;bottom:14px;transform:translateY(calc((.5 - var(--p))*280px)) rotate(calc((var(--p) - .5)*14deg))}
+.s3 img,.c3 img{filter:drop-shadow(-6px 20px 16px rgba(0,0,0,.62))}
+.tl-m{margin:0 0 26px;display:grid;gap:12px;max-width:31em}.tl-m dt{font-weight:680;font-stretch:108%}.tl-m dd{margin:2px 0 0;font-size:16px;color:#A9BDB1}
+.esp img{filter:drop-shadow(-10px 26px 20px rgba(0,0,0,.6))}
+.esp svg{position:absolute;left:-6%;top:-13%;width:44%;transform:rotate(-24deg);overflow:visible}
+.esp path{fill:none;stroke:var(--la);stroke-width:5;stroke-linecap:round;opacity:.9}
+.js .esp path{opacity:0}.js .tl.thay .esp path{animation:phat 2s ease-out infinite}
+.js .tl.thay .esp path:nth-child(2){animation-delay:.22s}.js .tl.thay .esp path:nth-child(3){animation-delay:.44s}
+@keyframes phat{0%{opacity:0}18%{opacity:1}60%,100%{opacity:0}}
+.js.tinh .esp path{opacity:.9}
+@media (min-width:701px){
+  .tl{padding:clamp(90px,12vh,140px) 0 0;background:radial-gradient(52% 74% at 70% 66%,#0F4A34,rgba(10,41,29,.62) 50%,transparent 80%),var(--den)}
+  .tl .pc{display:inline-flex}.tl p.pc{display:block}.tl .dd{display:none}
+  .tl-l{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:3%;align-items:center}
+  .tl-c{padding-bottom:clamp(60px,9vh,120px)}.tl-c p{font-size:19px;margin:20px 0 28px}
+  .tl-h{height:clamp(520px,50vw,700px);margin:0}
+  .tl-m{gap:14px;margin-bottom:32px}.tl-m dt{font-size:19px}.tl-m dd{font-size:17px}
+  .s3{width:clamp(250px,26vw,372px);right:clamp(-84px,calc(140px - 15vw),-8px);bottom:2%;transform:translateY(calc((.5 - var(--p))*190px)) rotate(calc(-5deg + (var(--p) - .5)*8deg))}
+  .c3{width:clamp(120px,12vw,172px);left:clamp(140px,15.6vw,222px);bottom:1%;transform:translateY(calc((.5 - var(--p))*420px)) rotate(calc((var(--p) - .5)*18deg))}
+  .p1{width:clamp(200px,21vw,284px);right:clamp(120px,17vw,236px);top:4%}
+  .p2{width:clamp(200px,21vw,284px);right:clamp(-60px,-2vw,-10px);top:15%}
+  .p1{transform:translateY(calc((var(--p) - .5)*-150px)) rotate(-5deg)}.p2{transform:translateY(calc((var(--p) - .5)*-300px)) rotate(5deg)}
+  .esp{width:clamp(210px,23vw,318px);left:clamp(-40px,-1vw,0px);bottom:-6%;transform:translateY(calc((.5 - var(--p))*340px)) rotate(calc((.5 - var(--p))*16deg))}
+}
+/* 9. Cuối trang */
+.ket{--p:1;position:relative;padding:92px 0 30px;overflow:clip;border-top:1px solid #16291F}
+.ket-z{position:relative;margin-top:30px;padding:8px 0 58px}
+.ket-z::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-70px;width:150vw;height:460px;transform:translateX(-50%) scale(calc(.55 + var(--p)*.45));opacity:var(--p);background:radial-gradient(closest-side,rgba(34,184,119,.5),rgba(20,104,70,.28) 46%,transparent)}
+.ket{isolation:isolate}
+.ket-z h3{font-weight:500}
+.ket-z h3 span{display:block;font-size:22px;color:#DDE8DF}
+.ket-z h3 b{display:block;font-size:min(11vw,56px);line-height:1.12;font-weight:800;font-stretch:116%;letter-spacing:-.008em;white-space:nowrap}
+.ket-z p{margin:12px 0 22px;font-size:18px;color:#D3E0D7;max-width:30em}
+.ket .to{min-height:62px;border-radius:31px;padding:14px 32px;font-size:19px}.ket .to .zi{width:26px;height:26px}
+.ket-l{display:grid;gap:34px;padding-top:34px;border-top:1px solid #1D3A2D}
+.ket-l p{margin:8px 0 18px;color:#C3D3C9}
+.b[hidden],.qr[hidden]{display:none!important}
+.qr{display:none}.qr img{background:#fff;border-radius:16px;padding:10px}
+.ket footer{margin-top:54px;padding:24px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid #1D3A2D;color:var(--mo);font-size:15.5px;display:grid;gap:10px}
+.ket footer b{color:var(--nga);font-weight:700;margin-right:6px}
+.ket footer nav{display:flex;flex-wrap:wrap;gap:0 22px}.ket footer a{display:inline-flex;align-items:center;min-height:44px}.ket footer a:hover{color:var(--nga)}
+.dday{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.15fr;gap:10px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#0A1813;border-top:1px solid #1F3A2F;transform:translateY(110%);visibility:hidden;transition:transform .45s var(--em),visibility 0s .45s}
+.dday.hien{transform:none;visibility:visible;transition:transform .45s var(--em)}
+.dday .b{padding:10px 8px;font-size:16px;min-height:50px}
+@media (min-width:701px){
+  .dday{display:none}
+  .ket{padding:clamp(110px,15vh,170px) 0 26px}
+  .ket h2{text-align:center}
+  .ket-z{text-align:center;margin-top:clamp(28px,5vh,56px);padding-bottom:clamp(76px,11vh,120px)}
+  .ket-z::before{width:min(1300px,110vw);height:640px;bottom:-150px}
+  .ket-z h3 span{font-size:28px}.ket-z h3 b{font-size:clamp(64px,9.2vw,134px);line-height:1.08}
+  .ket-z p{margin:16px auto 28px;font-size:20px}
+  .ket .to{min-height:70px;border-radius:35px;padding:16px 42px;font-size:21px}
+  .ket-l{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6%;padding-top:44px}
+  .ket-a{display:flex;gap:30px;justify-content:space-between;align-items:flex-start}
+  .qr{display:grid;gap:8px;justify-items:center;text-align:center;font-size:14.5px;line-height:1.35;color:var(--mo);max-width:140px;flex:none}
+  .ket footer{margin-top:64px;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+}
+@media (min-width:701px) and (max-width:1400px){.ket footer{padding-right:64px}}
+</style>
+</head>
+<body>
+<script>(function(h){h.classList.add('js');var b='';try{b=localStorage.getItem('gt_dong')||''}catch(e){}if(matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.DONG){h.classList.add('giam');if(b==='0')h.classList.add('tinh')}})(document.documentElement)</script>
+<script src="/site-nav.js"></script>
+<main>
+<section class="mo" data-phan="1-dau" aria-labelledby="tieu-de">
+  <div class="k mo-c">
+    <h1 id="tieu-de"><span>Cảm ơn bạn đã ghé</span> <b>SOLAR CLOUD</b></h1>
+    <p class="mo-p">Phần mềm và máy chủ phi&nbsp;lợi&nbsp;nhuận, miễn&nbsp;phí&nbsp;trọn&nbsp;đời</p>
+    <div class="nut"><a class="b xanh" href="#chon-he">Chọn thiết bị</a><a class="b vien" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5 0-9 3.4-9 7.7 0 2.4 1.3 4.5 3.3 5.9l-.7 2.9c-.1.5.4.8.8.6l3.3-1.9c.7.2 1.5.2 2.3.2 5 0 9-3.4 9-7.7s-4-7.7-9-7.7z" fill="currentColor"/><path d="M8.6 8.6h5.9l-5.6 5.7h5.8" fill="none" stroke="var(--zn)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Đặt hàng qua Zalo</a></div>
+    <a class="lk" href="/demo">Xem thử app với số liệu mẫu<svg class="mt" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <button class="lk bat" type="button" id="bat">Bật hiệu ứng chuyển động</button>
+  </div>
+  <div class="san" id="san">
+    <div class="san-t">
+      <div class="v v-dt"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-gw.webp" width="680" height="1472" alt="App SOLAR CLOUD xem hệ 2 inverter: điện mặt trời, pin, lưới điện và tải" fetchpriority="high">
+        <svg class="song" id="song" viewBox="0 0 680 1472" aria-hidden="true">
+          <g fill="none" stroke-width="5" stroke-linecap="round"><path d="M340 414V458" stroke="#FFC847"/><path d="M274 525H212" stroke="#36DB93"/><path d="M406 525H468" stroke="#62B6FF"/><path d="M340 592V637" stroke="#C7A2FF"/></g>
+          <g class="hat"><circle r="7" fill="#FFE3A0"><animateMotion dur="1.1s" repeatCount="indefinite" path="M340 410V462"/></circle><circle r="7" fill="#B6FFDC"><animateMotion dur="1.3s" repeatCount="indefinite" path="M276 525H210"/></circle><circle r="7" fill="#D3EAFF"><animateMotion dur="1.8s" repeatCount="indefinite" path="M404 525H470"/></circle><circle r="7" fill="#EBDCFF"><animateMotion dur="1.4s" repeatCount="indefinite" path="M340 590V640"/></circle></g>
+          <g class="so"><rect x="276" y="339" width="128" height="35" fill="#1c2536"/><text x="340" y="366" data-s="7.80" data-d="2" data-b="0.06" data-u=" kW">7.80 kW</text><rect x="64" y="527" width="130" height="35" fill="#172232"/><text x="129" y="554" data-s="4.27" data-d="2" data-b="0.05" data-u=" kW">4.27 kW</text><rect x="500" y="541" width="102" height="35" fill="#172235"/><text x="551" y="568" data-s="810" data-d="0" data-b="14" data-u=" W">810 W</text><rect x="276" y="740" width="128" height="35" fill="#172033"/><text x="340" y="767" data-s="2.49" data-d="2" data-b="0.04" data-u=" kW">2.49 kW</text></g>
+        </svg></div></div></div>
+      <div class="v v-hub"><img src="/gioithieu/img/may-hub.webp" width="760" height="484" alt="Hộp BMS HUB JK"></div>
+      <div class="v v-tr"><img src="/gioithieu/img/may-jk-c3.webp" width="760" height="557" alt="Hộp trắng giám sát pin JK BMS"></div>
+      <div class="v v-gw"><img src="/gioithieu/img/may-gateway.webp" width="900" height="633" alt="Hộp Gateway SOLAR CLOUD" fetchpriority="high"></div>
+      <div class="v v-jk"><img src="/gioithieu/img/may-man-hinh-jk.webp" width="820" height="572" alt="Màn hình JK BMS 2,8 inch"></div>
+      <div class="v v-den"><img src="/gioithieu/img/may-hop-den.webp" width="900" height="616" alt="Hộp đen giám sát inverter và pin, có cổng RS485, UART"></div>
+    </div>
+  </div>
+</section>
+<section class="thu" id="gioi-thieu" data-phan="2-thu" aria-label="Lời cảm ơn của đội SOLAR CLOUD">
+  <div class="k">
+    <div class="thu-c" id="thu">
+      <p>SOLAR CLOUD là sản phẩm sáng tạo của chúng tôi, làm nên từ niềm say mê và tâm huyết.</p>
+      <p>Chúng tôi chọn con đường phi lợi nhuận cho phần mềm và máy chủ: miễn phí trọn đời, không thu phí hằng tháng, để ai cũng dùng được.</p>
+      <p>Cảm ơn những khách hàng đã đặt niềm tin nơi chúng tôi. Cảm ơn anh em thợ đã lặn lội lắp đặt, kiên nhẫn góp ý từng lỗi nhỏ. Mỗi lời góp ý, mỗi lời động viên đều là sức mạnh để chúng tôi đi tiếp.</p>
+      <p>SOLAR CLOUD có được ngày hôm nay là nhờ mọi người. Từ tận đáy lòng, xin cảm ơn.</p>
+      <div class="ky" id="ky"><span>Trân trọng,</span><b>Đội Solar Cloud</b></div>
+    </div>
+  </div>
+</section>
+<section class="tms" id="thiet-bi" data-phan="3-may" aria-label="Thiết bị SOLAR CLOUD">
+  <div class="ghim">
+  <nav class="moc" id="moc" aria-label="Các thiết bị"><ul><li><a href="#sp-gateway">Gateway</a></li><li><a href="#sp-lcd-jk">Màn hình JK BMS</a></li><li><a href="#sp-hub">BMS HUB JK</a></li><li><a href="#sp-jk-c3">Giám sát pin JK BMS</a></li><li><a href="#sp-lux">Giám sát Luxpower</a></li><li><a href="#sp-deye">Giám sát Deye</a></li><li><a href="#sp-sen">Giám sát Senergy</a></li></ul></nav>
+
+  <article class="tm t-gw" aria-labelledby="h-gateway"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-gateway">Gateway</h2><p>Một hộp xem cùng lúc 2 inverter và 2 pin JK BMS. Nhà có 1 inverter cũng dùng được.</p>
+      <dl><div><dt>Đọc inverter</dt><dd>Tới 2 máy, cùng hãng hoặc khác hãng</dd></div><div><dt>Đọc pin</dt><dd>Tới 2 pin JK BMS</dd></div><div><dt>Kết nối</dt><dd>Dongle WiFi của inverter, Bluetooth của pin. Có bản cắm dây RS485</dd></div><div><dt>Cài đặt BMS</dt><dd>Không, chỉ xem số liệu pin</dd></div><div class="phu"><dt>Nguồn</dt><dd>5V, cổng USB-C</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/gateway/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa dien"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-gw.webp" width="680" height="1472" alt="App SOLAR CLOUD xem hệ 2 inverter qua Gateway" loading="lazy"></div></div></div><div class="gan"><img src="/gioithieu/img/may-gateway.webp" width="900" height="633" alt="Hộp Gateway SOLAR CLOUD màu trắng, cổng nguồn USB-C" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-lcd" aria-labelledby="h-lcd"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-lcd">Màn hình JK&nbsp;BMS</h2><p>Màn hình 2,8 inch gắn tủ pin, xem và cài đặt BMS bằng 4 nút bấm. Giám sát qua WiFi, xem từ xa qua app.</p>
+      <dl><div><dt>Đọc pin</dt><dd>1 pin JK BMS dòng PB, tới 32 cell</dd></div><div><dt>Kết nối</dt><dd>1 dây 6 chân vào cổng UART của BMS</dd></div><div><dt>Cài đặt BMS</dt><dd>Trên màn hình và trên app</dd></div><div class="phu"><dt>Nguồn</dt><dd>Lấy từ BMS qua dây 6 chân</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/lcd-jk/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="gan"><img src="/gioithieu/img/may-man-hinh-jk.webp" width="820" height="572" alt="Màn hình JK BMS vỏ đen nhám, 4 nút bấm" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-hub" aria-labelledby="h-hub"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-hub">BMS HUB JK</h2><p>Một hộp nối tới 3 pin JK BMS, xem và cài đặt riêng từng pin từ xa.</p>
+      <dl><div><dt>Đọc pin</dt><dd>1 đến 3 pin, cùng loại hoặc khác loại</dd></div><div><dt>Kết nối</dt><dd>Bluetooth, không đấu dây vào pin</dd></div><div><dt>Cài đặt BMS</dt><dd>Trên app, riêng từng pin</dd></div><div class="phu"><dt>Nguồn</dt><dd>5V, cổng USB-C</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/bms-hub-jk/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa"><img src="/gioithieu/img/mang-hub-pin1.webp" width="680" height="526" alt="App xem pin 1 qua BMS HUB JK" loading="lazy"></div><div class="xa x2"><img src="/gioithieu/img/mang-hub-pin2.webp" width="680" height="513" alt="App xem pin 2 qua BMS HUB JK" loading="lazy"></div><div class="gan"><img src="/gioithieu/img/may-hub.webp" width="760" height="484" alt="Hộp BMS HUB JK" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-c3" aria-labelledby="h-c3"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-c3">Bộ&nbsp;giám&nbsp;sát pin JK&nbsp;BMS</h2><p>Hộp nhỏ đặt gần tủ pin, xem từng cell và cài đặt BMS từ xa trên app. Có 2 loại.</p>
+      <dl><div class="phu"><dt>Đọc pin</dt><dd>1 pin JK BMS</dd></div><div><dt>Hộp đen</dt><dd>Bluetooth, RS485 hoặc UART, có kèm dây RS485. Nguồn USB-C&nbsp;5V, hoặc <span class="nw">DC 16–120V</span> lấy từ pin</dd></div><div><dt>Hộp trắng</dt><dd>Bluetooth, không đấu dây vào pin. Nguồn USB-C&nbsp;5V</dd></div><div class="phu"><dt>Cài đặt BMS</dt><dd>Trên app, cả 2 loại</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><span class="hai"><a class="lk ct" href="/sanpham/jkbms-rs485/">Hộp đen</a><a class="lk ct" href="/sanpham/jkbms-c3/">Hộp trắng</a></span></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa dien"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-jk-kieu1.webp" width="680" height="1472" alt="App SOLAR CLOUD xem pin JK BMS và từng cell" loading="lazy"></div></div></div><div class="gan"><img src="/gioithieu/img/may-hop-den.webp" width="900" height="616" alt="Hộp đen giám sát pin JK BMS, có cổng RS485, UART và nguồn DC" loading="lazy"></div><div class="gan g2"><img src="/gioithieu/img/may-jk-c3.webp" width="760" height="557" alt="Hộp trắng giám sát pin JK BMS, cổng nguồn USB-C" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-lux" aria-labelledby="h-lux"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-lux">Bộ&nbsp;giám&nbsp;sát inverter Luxpower</h2><p>Xem điện mặt trời, pin, lưới, tải của inverter Luxpower, có báo lỗi inverter trên app.</p>
+      <dl><div><dt>Đọc inverter</dt><dd>1 máy Luxpower dòng SNA, LXP, GEN</dd></div><div><dt>Kết nối</dt><dd>Dongle WiFi Luxpower, hoặc dây RS485 kèm trong hộp (tuỳ model)</dd></div><div class="phu"><dt>Biểu đồ</dt><dd>Theo ngày, tháng, năm</dd></div><div><dt>Nguồn</dt><dd>USB-C&nbsp;5V, hoặc <span class="nw">DC 16–120V</span> lấy từ pin</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/inv-lux/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa dien"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-ix-damau.webp" width="680" height="1472" alt="App SOLAR CLOUD xem inverter Luxpower, giao diện đa màu" loading="lazy"></div></div></div><div class="gan"><img src="/gioithieu/img/may-hop-den.webp" width="900" height="616" alt="Hộp đen giám sát inverter Luxpower" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-dey" aria-labelledby="h-deye"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-deye">Bộ&nbsp;giám&nbsp;sát inverter Deye</h2><p>Xem điện mặt trời, pin, lưới, tải của inverter hybrid Deye 1 pha và 3 pha trên app.</p>
+      <dl><div><dt>Đọc inverter</dt><dd>1 máy Deye SG03LP1, SG04LP1, SG05LP1, SG04LP3, SG05LP3</dd></div><div><dt>Kết nối</dt><dd>WiFi logger, hoặc dây RS485 kèm trong hộp</dd></div><div class="phu"><dt>Biểu đồ</dt><dd>Theo ngày, tháng, năm</dd></div><div><dt>Nguồn</dt><dd>USB-C&nbsp;5V, hoặc <span class="nw">DC 16–120V</span> lấy từ pin</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/inv-deye/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa dien"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-deye.webp" width="680" height="1472" alt="App SOLAR CLOUD xem inverter Deye, giao diện cổ điển" loading="lazy"></div></div></div><div class="gan"><img src="/gioithieu/img/may-hop-den-cong.webp" width="900" height="268" alt="Mặt cắm dây của hộp đen: nguồn DC, UART 6 chân, RS485" loading="lazy"></div></div></div>
+  </div></article>
+
+  <article class="tm t-sen" aria-labelledby="h-sen"><div class="k tm-l">
+    <div class="tm-c"><h2 id="h-sen">Bộ&nbsp;giám&nbsp;sát inverter Senergy</h2><p>Tự nhận đúng model inverter Senergy, xem điện mặt trời, pin, lưới, tải trên app.</p>
+      <dl><div><dt>Đọc inverter</dt><dd>1 máy Senergy dòng GREEN, ECO, PRO, KTL, KHB</dd></div><div><dt>Kết nối</dt><dd>Dongle WiFi Senergy có sẵn, không đấu dây</dd></div><div class="phu"><dt>Biểu đồ</dt><dd>Theo ngày, tháng, năm</dd></div><div><dt>Nguồn</dt><dd>USB-C&nbsp;5V, hoặc <span class="nw">DC 16–120V</span> lấy từ pin</dd></div></dl>
+      <div class="nut"><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a><a class="lk ct" href="/sanpham/inv-senergy/">Xem chi tiết</a></div></div>
+    <div class="tm-h"><div class="hv hv0"><div class="xa dien"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-sen.webp" width="680" height="1472" alt="App SOLAR CLOUD xem inverter Senergy, giao diện nhà 3D" loading="lazy"></div></div></div><div class="gan"><img src="/gioithieu/img/may-hop-den-tren.webp" width="620" height="619" alt="Hộp đen giám sát inverter Senergy nhìn từ trên, 3 đèn ON, WIFI, LINK" loading="lazy"></div></div></div>
+  </div></article>
+  </div>
+  <i class="neo" id="sp-gateway" style="--i:0"></i><i class="neo" id="sp-lcd-jk" style="--i:1"></i><i class="neo" id="sp-hub" style="--i:2"></i><i class="neo" id="sp-jk-c3" style="--i:3"></i><i class="neo" id="sp-lux" style="--i:4"></i><i class="neo" id="sp-deye" style="--i:5"></i><i class="neo" id="sp-sen" style="--i:6"></i>
+</section>
+<section class="hang" data-phan="4-0hang" aria-label="Hãng inverter và pin dùng được">
+  <dl class="an">
+    <dt>Inverter dùng được</dt><dd>Deye, Luxpower, Senergy, Solis, Sofar, Growatt, SolaX</dd>
+    <dt>Pin dùng được</dt><dd>JK BMS</dd>
+  </dl>
+  <div class="hang-d" aria-hidden="true">
+    <span class="nh">Inverter dùng được</span>
+    <div class="chay"><ul id="chay">
+      <li><img src="/gioithieu/img/inv-deye.webp" width="405" height="620" alt="" loading="lazy"><b>Deye</b></li>
+      <li><img src="/gioithieu/img/inv-lux.webp" width="474" height="560" alt="" loading="lazy"><b>Luxpower</b></li>
+      <li><img class="v1" src="/gioithieu/img/inv-senergy.webp" width="515" height="620" alt="" loading="lazy"><b>Senergy</b></li>
+      <li><img src="/gioithieu/img/inv-solis.webp" width="353" height="560" alt="" loading="lazy"><b>Solis</b></li>
+      <li><img class="v2" src="/gioithieu/img/inv-sofar.webp" width="561" height="560" alt="" loading="lazy"><b>Sofar</b></li>
+      <li><img src="/gioithieu/img/inv-solax.webp" width="401" height="560" alt="" loading="lazy"><b>SolaX</b></li>
+      <li><img class="v3" src="/gioithieu/img/inv-growatt.webp" width="645" height="560" alt="" loading="lazy"><b>Growatt</b></li>
+    </ul></div>
+  </div>
+  <div class="hang-d" aria-hidden="true">
+    <span class="nh">Pin dùng được</span>
+    <div class="chay yen"><ul><li><img src="/gioithieu/img/tu-pin.webp" width="454" height="620" alt="" loading="lazy"><b>JK BMS</b></li></ul></div>
+  </div>
+</section>
+<section class="tb" id="chon-he" data-phan="4-chon" aria-labelledby="tb-h">
+  <div class="k">
+    <div class="tb-d">
+      <h2 id="tb-h" class="tr">Chọn thiết bị theo hệ&nbsp;của&nbsp;bạn</h2>
+      <form class="chon tr" id="chon" aria-label="Số inverter và số pin đang có" style="--tre:.1s">
+        <fieldset><legend>Inverter</legend><div class="o"><label><input type="radio" name="inv" value="0"><span>Không có</span></label><label><input type="radio" name="inv" value="1"><span>1 máy</span></label><label><input type="radio" name="inv" value="2" checked><span>2 máy</span></label></div></fieldset>
+        <fieldset><legend>Pin JK BMS</legend><div class="o"><label><input type="radio" name="pin" value="0"><span>Không</span></label><label><input type="radio" name="pin" value="1"><span>1 pin</span></label><label><input type="radio" name="pin" value="2"><span>2 pin</span></label><label><input type="radio" name="pin" value="3" checked><span>3 pin</span></label></div></fieldset>
+      </form>
+    </div>
+    <div class="sd tr" id="sd">
+      <p id="kq" role="status"><a href="#sp-gateway">Gateway</a> đọc inverter, <a href="#sp-hub">BMS HUB JK</a> đọc 3&nbsp;pin, xem chung một app.</p>
+      <svg id="sodo" role="img" aria-label="Sơ đồ nối inverter và pin vào thiết bị, rồi lên app"></svg>
+      <p class="sd-g">Trên 2 inverter hoặc trên 3 pin thì nhắn Zalo để được tư vấn.</p>
+    </div>
+
+    <p class="bh">Bảo hành 12 tháng. Phần mềm và máy chủ miễn phí trọn đời.</p>
+  </div>
+</section>
+<section class="ap" id="giao-dien" data-phan="5-app" aria-labelledby="ap-h">
+  <div class="k ap-d">
+    <h2 id="ap-h" class="tr">Số liệu xem trên app</h2>
+    <div class="tr" style="--tre:.1s"><p>Một tài khoản xem chung mọi thiết bị, ở đâu có mạng cũng xem được.</p>
+    <a class="b vien" href="/demo">Xem thử với số liệu mẫu</a></div>
+  </div>
+
+  <!-- bấm mục nào thì điện thoại hiện màn đó, bên phải điện thoại là ô chi tiết hoặc các kiểu giao diện để chọn -->
+  <div class="k ap-l" id="apg">
+      <ol class="ap-m" id="apm">
+        <li class="on"><button type="button" aria-pressed="true"><b>Tất cả thiết bị</b><span><i>Mỗi thiết bị một thẻ, xem nhanh công suất và phần trăm pin.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Hệ 2 inverter</b><span><i>Số liệu 2 máy cộng lại, kèm chi tiết từng máy, từng pin.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Từng inverter</b><span><i>Có 5 kiểu giao diện, bấm vào kiểu nào thì điện thoại hiện kiểu đó. Đổi được ngay trong app.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Pin và từng cell</b><span><i>Có 2 kiểu giao diện, xem phần trăm pin, dòng sạc xả, điện áp từng cell, độ lệch.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Cài đặt JK BMS</b><span><i>Bật tắt Sạc, Xả, Cân bằng và chỉnh thông số bảo vệ từ xa.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>Biểu đồ</b><span><i>Số điện sạc, xả theo ngày, tháng, năm.</i></span></button></li>
+      </ol>
+      <p class="ap-c" id="apc" aria-live="polite">Mỗi thiết bị một thẻ, xem nhanh công suất và phần trăm pin.</p>
+      <div class="ap-x">
+        <div class="ap-dt"><div class="dt" id="apdt"><div class="dt-m"><div class="man" id="man">
+          <img data-m="home" class="on" src="/gioithieu/img/app-home.webp" width="680" height="1472" alt="App SOLAR CLOUD: danh sách thiết bị" loading="lazy"><img data-m="gw" src="/gioithieu/img/app-gw.webp" width="680" height="1472" alt="App SOLAR CLOUD: hệ 2 inverter" loading="lazy"><img data-m="ix-codien" src="/gioithieu/img/app-ix-codien.webp" width="680" height="1472" alt="App SOLAR CLOUD: một inverter, giao diện cổ điển" loading="lazy"><img data-m="jk-kieu1" src="/gioithieu/img/app-jk-kieu1.webp" width="680" height="1472" alt="App SOLAR CLOUD: pin JK BMS và điện áp từng cell" loading="lazy"><img data-m="cai" src="/gioithieu/img/app-dieu-khien.webp" width="680" height="1472" alt="App SOLAR CLOUD: điều khiển và cài đặt JK BMS" loading="lazy"><img data-m="do" src="/gioithieu/img/app-bieu-do.webp" width="680" height="1472" alt="App SOLAR CLOUD: biểu đồ sạc xả" loading="lazy">
+        </div></div></div></div>
+        <div class="mg" id="apmg">
+          <div class="on" aria-hidden="true"><img src="/gioithieu/img/mang-home-tong.webp" width="900" height="245" alt="" loading="lazy"><img src="/gioithieu/img/mang-home-nha.webp" width="900" height="478" alt="" loading="lazy"></div>
+          <div class="ch c-the" role="group" aria-label="Chi tiết từng máy, từng pin">
+            <button type="button" data-h="gw" class="ca"><b>Cả hệ</b></button>
+            <button type="button" data-h="gw-may1" data-a="App SOLAR CLOUD: chi tiết inverter máy 1"><picture><source media="(min-width:1500px)" srcset="/gioithieu/img/the-may1.webp" width="900" height="943"><img src="/gioithieu/img/mang-gw-may1.webp" width="900" height="238" alt="" loading="lazy"></picture><b>Máy 1</b></button>
+            <button type="button" data-h="gw-may2" data-a="App SOLAR CLOUD: chi tiết inverter máy 2"><picture><source media="(min-width:1500px)" srcset="/gioithieu/img/the-may2.webp" width="900" height="943"><img src="/gioithieu/img/mang-gw-may2.webp" width="900" height="238" alt="" loading="lazy"></picture><b>Máy 2</b></button>
+            <button type="button" data-h="gw-pin1" data-a="App SOLAR CLOUD: chi tiết pin 1 và điện áp từng cell"><img src="/gioithieu/img/the-pin1.webp" width="900" height="443" alt="" loading="lazy"><b>Pin 1</b></button>
+            <button type="button" data-h="gw-pin2" data-a="App SOLAR CLOUD: chi tiết pin 2"><img src="/gioithieu/img/the-pin2.webp" width="900" height="443" alt="" loading="lazy"><b>Pin 2</b></button>
+          </div>
+          <div class="ch c-kieu" role="group" aria-label="Kiểu giao diện inverter">
+            <button type="button" data-h="ix-codien"><img src="/gioithieu/img/chon-ix-codien.webp" width="330" height="401" alt="" loading="lazy"><b>Cổ điển</b></button>
+            <button type="button" data-h="ix-nha3d" data-a="App SOLAR CLOUD: một inverter, giao diện nhà 3D"><img src="/gioithieu/img/chon-ix-nha3d.webp" width="330" height="401" alt="" loading="lazy"><b>Nhà 3D</b></button>
+            <button type="button" data-h="ix-damau" data-a="App SOLAR CLOUD: một inverter, giao diện đa màu"><img src="/gioithieu/img/chon-ix-damau.webp" width="330" height="401" alt="" loading="lazy"><b>Đa màu</b></button>
+            <button type="button" data-h="ix-thietbi" data-a="App SOLAR CLOUD: một inverter, giao diện thiết bị nền sáng"><img src="/gioithieu/img/chon-ix-thietbi.webp" width="330" height="401" alt="" loading="lazy"><b>Thiết bị</b></button>
+            <button type="button" data-h="ix-nenden" data-a="App SOLAR CLOUD: một inverter, giao diện nền đen"><img src="/gioithieu/img/chon-ix-nenden.webp" width="330" height="401" alt="" loading="lazy"><b>Nền đen</b></button>
+          </div>
+          <div class="ch c-pin" role="group" aria-label="Kiểu giao diện pin">
+            <button type="button" data-h="jk-kieu1"><img src="/gioithieu/img/chon-jk-kieu1.webp" width="460" height="786" alt="" loading="lazy"><b>Mặc định</b></button>
+            <button type="button" data-h="jk-kieu2" data-a="App SOLAR CLOUD: pin JK BMS, giao diện kiểu app JK"><img src="/gioithieu/img/chon-jk-kieu2.webp" width="460" height="786" alt="" loading="lazy"><b>Kiểu app JK</b></button>
+          </div>
+          <div aria-hidden="true"><img src="/gioithieu/img/mang-dieu-khien.webp" width="900" height="447" alt="" loading="lazy"><img src="/gioithieu/img/mang-cai-dat.webp" width="900" height="482" alt="" loading="lazy"></div>
+          <div aria-hidden="true"><span class="bd"><img src="/gioithieu/img/mang-bieu-do.webp" width="900" height="942" alt="" loading="lazy"><i></i><img src="/gioithieu/img/mang-bieu-do.webp" width="900" height="942" alt="" loading="lazy"></span></div>
+        </div>
+      </div>
+  </div>
+</section>
+<section class="lap" id="lap-dat" data-phan="6-lap" aria-labelledby="lap-h">
+  <div class="k">
+    <h2 id="lap-h" class="tr">Lắp đặt trong 3 bước</h2>
+    <div class="buoc" id="buoc">
+      <svg class="duong" id="duong" aria-hidden="true"><path class="mo-d"/><path class="sg-d"/></svg>
+      <ol>
+        <li class="b1"><i class="nut-b" aria-hidden="true">1</i>
+          <div class="hinh" aria-hidden="true"><div class="cap-o"><div class="cap"><svg viewBox="0 0 74 520"><rect x="20" y="0" width="34" height="34" rx="6" fill="#BFC6C2"/><rect x="20" y="0" width="34" height="34" rx="6" fill="url(#kl)"/><rect x="9" y="28" width="56" height="96" rx="15" fill="#E9ECEA"/><rect x="9" y="28" width="56" height="96" rx="15" fill="url(#kl2)"/><rect x="22" y="120" width="30" height="34" rx="8" fill="#D4DAD6"/><path d="M37 150V520" stroke="#DDE2DF" stroke-width="16" fill="none"/><defs><linearGradient id="kl"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#6B7570" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient><linearGradient id="kl2"><stop stop-color="#8E9A94" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#7E8A84" stop-opacity=".7"/></linearGradient></defs></svg></div></div><img src="/gioithieu/img/may-gateway.webp" width="900" height="633" alt="" loading="lazy"></div>
+          <div class="chu"><h3>Cấp nguồn</h3><p>Cắm củ sạc điện thoại 5V vào thiết bị. Hộp đen lấy được nguồn <span class="nw">DC 16–120V</span> từ pin. Màn hình JK BMS lấy nguồn từ dây cắm vào BMS.</p></div></li>
+        <li class="b2"><i class="nut-b" aria-hidden="true">2</i>
+          <div class="hinh" aria-hidden="true"><div class="mw"><span class="dc">192.168.4.1</span>
+            <ul><li class="ch"><s></s>WiFi-Nha</li><li><s class="y"></s>Cafe Sua Da</li></ul>
+            <small>Mật khẩu</small><span class="onh"><b id="mk">••••••••••</b><em></em></span><span class="lu"><span>Lưu và kết nối</span><span>Đã nối WiFi nhà</span></span></div></div>
+          <div class="chu"><h3>Nối WiFi nhà</h3><p>Điện thoại vào WiFi do thiết bị phát, mở 192.168.4.1, chọn WiFi 2.4GHz và nhập mật khẩu.</p></div></li>
+        <li class="b3"><i class="nut-b" aria-hidden="true">3</i>
+          <div class="hinh" aria-hidden="true"><div class="mw app3"><small>ID thiết bị (10 số)</small><span class="onh"><b id="idm">1234567890</b><em></em></span><span class="lu"><span>Thêm thiết bị</span><span>Đã thêm</span></span></div><img class="len" src="/gioithieu/img/mang-home-nha.webp" width="900" height="477" alt="" loading="lazy"></div>
+          <div class="chu"><h3>Thêm vào app</h3><p>Đăng nhập app, bấm Thêm thiết bị, nhập ID 10 số của máy.</p></div></li>
+      </ol>
+    </div>
+    <a class="lk ct" href="/huongdan/#ketnoi">Hướng dẫn có hình cho từng thiết bị</a>
+  </div>
+</section>
+<section class="bi" id="can-biet" data-phan="7-biet" aria-labelledby="bi-h">
+  <div class="k bi-l">
+    <h2 id="bi-h" class="tr">Cần biết trước khi mua</h2>
+    <div class="bi-d">
+      <details class="tr" open><summary>Phí hằng tháng</summary><p>Không có. Phần mềm và máy chủ miễn phí trọn đời.</p></details>
+      <details class="tr" style="--tre:.07s"><summary>WiFi</summary><p>Thiết bị dùng WiFi 2.4GHz. Đổi WiFi nhà thì đổi được từ xa trên app.</p></details>
+      <details class="tr" style="--tre:.14s"><summary>Dongle WiFi của inverter</summary><p>Đọc không dây thì cần dongle của hãng đã vào WiFi nhà. Gateway bản RS485, bộ Luxpower và bộ Deye cắm được dây RS485 thẳng vào inverter.</p></details>
+      <details class="tr" style="--tre:.21s"><summary>App JK BMS</summary><p>Mỗi lúc BMS chỉ nối Bluetooth với một thiết bị. Khi hộp SOLAR CLOUD đang nối thì xem và cài đặt trên app SOLAR CLOUD.</p></details>
+      <details class="tr" style="--tre:.28s"><summary>Mất điện, mất mạng</summary><p>Có lại là thiết bị tự nối, không phải cài lại.</p></details>
+    </div>
+  </div>
+</section>
+<section class="tl" id="tu-lam" data-phan="8-tulam" aria-labelledby="tl-h">
+  <div class="k tl-l">
+    <div class="tl-c">
+      <h2 id="tl-h" class="tr">Tự làm bằng mạch ESP32</h2>
+      <p class="tr pc" style="--tre:.08s">Mua mạch, nạp phần mềm ngay trên trình duyệt Chrome hoặc Edge, làm theo từng bước có hình.</p>
+      <p class="tr dd" style="--tre:.08s">Mua mạch, nạp phần mềm bằng máy tính, làm theo từng bước có hình.</p>
+      <dl class="tr tl-m" style="--tre:.12s">
+        <div><dt>ESP32</dt><dd>Đọc inverter Luxpower, Senergy</dd></div>
+        <div><dt>ESP32-C3</dt><dd>Đọc pin JK BMS</dd></div>
+        <div><dt>ESP32-S3 màn hình 2.8&nbsp;inch</dt><dd>Đọc inverter Luxpower, Senergy, xem ngay trên màn cảm ứng</dd></div>
+      </dl>
+      <div class="nut tr" style="--tre:.16s"><a class="b xanh" href="/huongdan/">Hướng dẫn tự làm</a><a class="b vien pc" href="/flash/">Nạp phần mềm</a></div>
+    </div>
+    <div class="tl-h" id="tlh">
+      <div class="p1"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-lux.webp" width="680" height="1472" alt="App SOLAR CLOUD xem inverter Luxpower" loading="lazy"></div></div></div>
+      <div class="p2"><div class="dt"><div class="dt-m"><img src="/gioithieu/img/app-sen.webp" width="680" height="1472" alt="App SOLAR CLOUD xem inverter Senergy" loading="lazy"></div></div></div>
+      <div class="esp"><svg viewBox="-60 -60 120 70" aria-hidden="true"><path d="M-14 -8A17 17 0 0 1 14 -8"/><path d="M-27 -18A34 34 0 0 1 27 -18"/><path d="M-40 -28A50 50 0 0 1 40 -28"/></svg><img src="/gioithieu/img/mach-esp32.webp" width="900" height="1582" alt="Mạch ESP32 cắm cáp USB-C" loading="lazy"></div>
+      <div class="s3"><img src="/gioithieu/img/mach-s3-man.webp" width="1076" height="640" alt="Mạch ESP32-S3 có màn hình cảm ứng 2.8 inch, đang hiện số liệu inverter Luxpower" loading="lazy"></div>
+      <div class="c3"><img src="/gioithieu/img/mach-c3.webp" width="754" height="520" alt="Mạch ESP32-C3" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+<section class="ket" id="dat-hang" data-phan="9-ket" aria-labelledby="ket-h">
+  <div class="k">
+    <h2 id="ket-h" class="tr">Đặt hàng và tải app</h2>
+    <div class="ket-z tr">
+      <h3><span>Zalo</span> <b>0349 89 7777</b></h3>
+      <p>Gửi ảnh tem inverter hoặc BMS để được chọn đúng thiết bị.</p>
+      <a class="b xanh to zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng qua Zalo</a>
+    </div>
+    <div class="ket-l">
+      <div class="ket-a tr"><div><h3>App SOLAR CLOUD</h3><p>Android cài từ CH Play. iPhone và máy tính mở solarcloud.io.vn.</p><a class="b vien" id="apkLnk" hidden>Tải trên CH Play</a></div>
+        <div class="qr" id="apkQr" hidden><img width="132" height="132" alt="Mã QR tải app SOLAR CLOUD trên CH Play"><span>Quét bằng điện thoại Android</span></div></div>
+      <div class="ket-t tr" style="--tre:.1s"><h3>Tài khoản</h3><p>Đăng ký miễn phí.</p><div class="nut"><a class="b vien" href="/?dangky=1">Đăng ký</a><a class="b vien" href="/?dangnhap=1">Đăng nhập</a></div></div>
+    </div>
+    <footer><span><b>SOLAR CLOUD</b> Giám sát inverter và pin lưu trữ<br>Bản quyền thuộc về Thiên Ân</span><nav aria-label="Liên kết cuối trang"><a href="/sanpham/">Sản phẩm</a><a href="/huongdan/">Hướng dẫn</a><a href="/demo">Dùng thử</a><a href="/chinh-sach-bao-mat">Chính sách bảo mật</a></nav></footer>
+  </div>
+</section>
+<div class="dday" id="dday"><a class="b vien" href="#chon-he">Chọn thiết bị</a><a class="b xanh zl" href="https://zalo.me/0349897777" target="_blank" rel="noopener">Đặt hàng Zalo</a></div>
+</main>
+<script>
+(function(){
+var $=function(s,g){return (g||document).querySelector(s)},$$=function(s,g){return [].slice.call((g||document).querySelectorAll(s))};
+var tinh=document.documentElement.classList.contains('tinh'),rong=matchMedia('(min-width:701px)'),chuot=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var kep=function(v){return v<0?0:v>1?1:v};
+// Nút Zalo và mũi tên dùng chung một hình ở màn đầu
+(function(){var z=$('.mo .zi').outerHTML,m=$('.mo .mt').outerHTML;$$('.zl').forEach(function(a){a.insertAdjacentHTML('afterbegin',z)});$$('.ct').forEach(function(a){a.insertAdjacentHTML('beforeend',m)})})();
+// Trồi lên: mỗi khối 1 lần
+var trIO=window.IntersectionObserver&&!tinh?new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vao');trIO.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -7% 0px'}):null;
+$$('.tr').forEach(function(e){trIO?trIO.observe(e):e.classList.add('vao')});
+// Theo cuộn: mỗi phần đăng ký 1 hàm, chỉ chạy khi phần đó đang ở trong màn hình
+// Máy bận thì nhiều tín hiệu ra/vào dồn chung một lượt: luôn lấy tín hiệu MỚI NHẤT (cuối danh sách), lấy cái đầu là cả phần đứng im
+function trong(x){return x[x.length-1].isIntersecting}
+var theo=[],cho=0;
+function chay(){cho=0;var h=innerHeight;theo.forEach(function(t){if(t.thay||!t.xong){t.xong=1;t.f(t.e.getBoundingClientRect(),h)}})}
+function goi(){if(!cho)cho=requestAnimationFrame(chay)}
+function cuon(e,f){var t={e:e,f:f,thay:1};theo.push(t);if(window.IntersectionObserver)new IntersectionObserver(function(x){t.thay=trong(x);t.xong=0;goi()},{rootMargin:'15% 0px'}).observe(e);goi()}
+addEventListener('scroll',goi,{passive:true});addEventListener('resize',function(){theo.forEach(function(t){t.xong=0});goi()});
+// Báo vào/ra màn hình để dừng chuyển động không thấy
+function thay(e,f){if(!window.IntersectionObserver)return f(true);new IntersectionObserver(function(x){f(trong(x))}).observe(e)}
+// 1. Màn đầu tiên: ngả ra sau theo cuộn, nghiêng theo chuột, số nhảy như máy đang chạy
+(function(){
+  var mo=$('.mo'),t=$('.san-t'),s=$('#song'),so=$$('text',s),hen=0;
+  // Nhiều máy tắt hiệu ứng trong cài đặt để chạy nhẹ: trang vẫn chuyển động (anh chốt 30/12), kèm nút tắt cho ai không muốn.
+  var bat=$('#bat');if(!tinh)bat.textContent='Tắt hiệu ứng chuyển động';
+  bat.addEventListener('click',function(){try{localStorage.setItem('gt_dong',tinh?'1':'0')}catch(e){}location.reload()});
+  if(tinh){s.pauseAnimations&&s.pauseAnimations();return}
+  cuon(mo,function(r,h){mo.style.setProperty('--sp',kep(-r.top/(h*.85)).toFixed(3))});
+  if(chuot)mo.addEventListener('pointermove',function(e){t.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));t.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
+  function nhay(){so.forEach(function(e){var g=+e.dataset.s,b=+e.dataset.b;e.textContent=(g+(Math.random()*2-1)*b).toFixed(+e.dataset.d)+e.dataset.u})}
+  thay(mo,function(o){clearInterval(hen);if(o){s.unpauseAnimations();hen=setInterval(nhay,1000)}else s.pauseAnimations()});
+})();
+// 2. Lá thư: tách từng chữ, chữ đi qua vạch sáng thì sáng lên, cuối thư chữ ký tự viết ra
+(function(){
+  var g=$('#thu'),ky=$('#ky');if(tinh)return ky.classList.add('s');
+  $$('p',g).forEach(function(p){p.innerHTML=p.textContent.split(' ').map(function(t){return '<i>'+t+'</i>'}).join(' ')});
+  var chu=$$('i',g),cu=-1;
+  cuon(g,function(r,h){
+    // hàng trên sáng trước, trong một hàng sáng từ trái sang phải
+    var v=h*.72,n=0,b,i;
+    for(;n<chu.length;n++){b=chu[n].getBoundingClientRect();if(b.top+(b.left-r.left)/r.width*b.height*1.3>v)break}
+    if(n!==cu){for(i=0;i<chu.length;i++)chu[i].classList.toggle('s',i<n);cu=n}
+    if(ky.getBoundingClientRect().top<h*.82)ky.classList.add('s');
+  });
+})();
+// 3. Thiết bị: màn hình ghim yên, mọi chuyển động bám theo vị trí cuộn (p = 0…6,6; mỗi thiết bị 1 đoạn)
+(function(){
+  var g=$('.tms'),san=$('.ghim',g),tm=$$('.tm',g),neo=$$('.neo',g),li=$$('#moc li'),N=tm.length,nho=[];
+  if(tinh){tm.forEach(function(e,i){e.parentNode.insertBefore(neo[i],e)});return}
+  $$('#moc a').forEach(function(a){var t=a.textContent;a.dataset.t=t;a.setAttribute('aria-label',t);a.appendChild(document.createElement('i'))});
+
+  // tách chữ để chạy ra; máy đọc màn hình vẫn đọc nguyên câu
+  function tach(e,tung){
+    var s=e.textContent.normalize('NFC'),n=(tung?s.replace(/ /g,''):s.split(' ')).length,c=0,o=document.createElement('span'),d=document.createElement('span');
+    d.setAttribute('aria-hidden','true');
+    s.split(' ').forEach(function(w,i){
+      if(i)d.appendChild(document.createTextNode(' '));
+      var t=document.createElement('span');t.className='tu';
+      if(tung)Array.from(w).forEach(function(k){var x=document.createElement('span');x.className='kt';x.style.setProperty('--c',(c++/n).toFixed(3));x.textContent=k;t.appendChild(x)});
+      else{t.textContent=w;t.style.setProperty('--c',(c++/n).toFixed(3))}
+      d.appendChild(t);
+    });
+    o.className='an-doc';o.textContent=s;e.textContent='';e.appendChild(o);e.appendChild(d);
+  }
+  tm.forEach(function(e){tach($('h2',e),1);tach($('.tm-c>p',e),0);e.classList.add('dong','nghi')});
+
+  var L=1,T=62,d0=-1.6,d1=-.8,p=-1,dich=-1,luc=0,ma=0;
+  // máy đầu tiên: vừa ló lên mép dưới màn hình là bắt đầu hiện (d0), lên tới quá nửa màn hình là đủ (d1)
+  function do_(){var h=innerHeight;L=Math.max(1,(g.offsetHeight-san.offsetHeight)/(N-.4));T=parseFloat(getComputedStyle(san).top)||62;d0=(T-h)/L;d1=(T-h*.6)/L}
+  do_();addEventListener('resize',do_);addEventListener('load',do_);
+  function dat(e,t,v,i){v=v.toFixed(3);if(nho[i]!==v){nho[i]=v;e.style.setProperty(t,v)}}
+  function ve(){
+    tm.forEach(function(e,i){
+      var x=p-i,a=i?kep((x+.42)/.58):kep((x-d0)/(d1-d0)),b=i<N-1?kep((x-.56)/.44):0,o=a<=0||b>=1,q=i*6;
+      e.classList.toggle('nghi',o);e.classList.toggle('dang',!o&&a>.55&&b<.5);
+      if(a>.85)e.classList.add('vao');else if(a<.3)e.classList.remove('vao');
+      dat(li[i],'--f',kep((x+.12)/.94),N*6+i);
+      if(o)return;
+      dat(e,'--a',a,q);dat(e,'--v',1-Math.pow(1-a,3),q+1);dat(e,'--b',b,q+2);dat(e,'--be',b*b,q+3);
+      dat(e,'--d',kep((x-.02)/.7),q+4);dat(e,'--u',kep((x-.24)/.18),q+5);
+    });
+  }
+  // bám theo tay cuộn có đà, không giật theo từng nấc chuột; nhảy xa thì tới thẳng chỗ mới
+  function buoc(t){
+    var dt=Math.min(50,t-luc||16),k=dich-p;luc=t;
+    if(Math.abs(k)>1.3){p=dich-(k>0?.45:-.45);k=dich-p}
+    if(Math.abs(k)<.0006){p=dich;ma=0}else{p+=k*(1-Math.exp(-dt/95));ma=requestAnimationFrame(buoc)}
+    ve();
+  }
+  cuon(g,function(r){dich=(T-r.top)/L;if(!ma){luc=0;ma=requestAnimationFrame(buoc)}});
+  thay(san,function(o){if(!o)tm.forEach(function(e){e.classList.remove('dang')});else ve()});
+  // bấm Tab tới nút của thiết bị nào thì cuộn tới thiết bị đó
+  g.addEventListener('focusin',function(e){var a=e.target.closest('.tm'),i=tm.indexOf(a);if(i>=0&&!a.classList.contains('dang'))neo[i].scrollIntoView()});
+})();
+// 3b. Ảnh của từng thiết bị: minh hoạ cách kết nối, các góc chụp, tờ kỹ thuật. Khách bấm mũi tên, bấm hình nhỏ hoặc vuốt ngang để đổi
+(function(){
+  var I='/gioithieu/img/',KN='Cách kết nối';
+  // [tên hiện, rộng, cao, 1 = tờ kỹ thuật / ảnh chụp có nền (bấm phóng to được)]
+  var A={
+    'may-hop-den':['Hộp nhìn nghiêng',900,616],'may-hop-den-tren':['Mặt trên',620,619],'may-hop-den-duoi':['Mặt dưới, tên từng cổng',621,620],
+    'may-hop-den-cong':['Mặt cắm dây',900,268],'may-hop-den-typec':['Cổng nguồn USB-C',900,305],'kt-hop-trang':['Hộp trắng',1100,933,1],
+    'kt-rs485-jk':['Đấu dây RS485 với JK BMS',1300,1242,1],'kt-rs485-lux':['Đấu dây RS485 với Luxpower',1300,1242,1],'kt-rs485-deye':['Đấu dây RS485 với Deye',1300,1242,1],
+    'kt-gateway-rs485':['Bản 3 cổng RS485',1100,825,1],'kt-gateway-cong':['Cắm dây vào 3 cổng',1400,1000,1],'kt-gateway-so-do':['Sơ đồ 2 inverter, 2 pin',1400,875,1],
+    'kt-hub-so-do':['Sơ đồ nối 3 pin',1400,875,1],'tu-pin-man-hinh':['Gắn trên tủ pin',659,900],'kt-lcd-mat-sau':['Mặt sau, chỗ cắm dây',1100,742,1],'kt-lcd-uart':['Cắm vào cổng UART của BMS',1300,1070,1],'kt-lcd-kich-thuoc':['Kích thước khoét lỗ, lắp đặt',1700,1663,1]};
+  // 0 = hình có sẵn trong trang (tên, hình nhỏ) · 'kn' = minh hoạ kết nối. Đứng đầu = hiện trước
+  var M={
+    't-gw':{h:['Hộp Gateway và app','may-gateway'],ds:[0,'kn','kt-gateway-so-do','kt-gateway-rs485','kt-gateway-cong']},
+    't-lcd':{h:['Mặt trước','may-man-hinh-jk'],ds:[0,'kn','tu-pin-man-hinh','kt-lcd-mat-sau','kt-lcd-uart','kt-lcd-kich-thuoc']},
+    't-hub':{h:['Hộp HUB và app','may-hub'],ds:[0,'kn','kt-hub-so-do']},
+    't-c3':{h:['Hộp đen, hộp trắng và app','app-gw'],ds:['kn',0,'may-hop-den','may-hop-den-tren','may-hop-den-duoi','may-hop-den-cong','may-hop-den-typec','kt-hop-trang','kt-rs485-jk']},
+    't-lux':{h:['Hộp và app','app-gw'],ds:['kn',0,'may-hop-den','may-hop-den-tren','may-hop-den-duoi','may-hop-den-cong','may-hop-den-typec','kt-rs485-lux']},
+    't-dey':{h:['Hộp và app','app-gw'],ds:['kn',0,'may-hop-den','may-hop-den-tren','may-hop-den-duoi','may-hop-den-cong','may-hop-den-typec','kt-rs485-deye']},
+    't-sen':{h:['Hộp và app','app-gw'],ds:['kn',0,'may-hop-den','may-hop-den-tren','may-hop-den-typec']}};
+  // minh hoạ: nguồn (inverter / tủ pin) → hộp → máy chủ → app. lk: [nguồn thứ mấy, kiểu sóng w|b]
+  var K={
+    't-gw':{s:[['inv-deye',405,620,'a1'],['inv-lux',474,560,'a2'],['tu-pin',454,620,'a3'],['tu-pin',454,620,'a4']],lk:[[0,'k-w'],[1,'k-w'],[2,'k-b'],[3,'k-b']],b:['may-gateway',900,633],p:'app-gw',c:[['k-w','WiFi trong nhà'],['k-b','Bluetooth']],
+      a:'Gateway đọc 2 inverter qua WiFi trong nhà và 2 pin JK BMS qua Bluetooth, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-lcd':{s:[['tu-pin-man-hinh',659,900,'a5']],lk:[],b:['may-man-hinh-jk',820,572],p:'app-jk-kieu1',c:[['k-d','Dây UART 6 chân trong tủ pin']],
+      a:'Màn hình gắn trên tủ pin, nối JK BMS bằng dây UART 6 chân, gửi số liệu qua WiFi lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-hub':{s:[['tu-pin',454,620,'b1'],['tu-pin',454,620,'b2'],['tu-pin',454,620,'b3']],lk:[[0,'k-b'],[1,'k-b'],[2,'k-b']],b:['may-hub',760,484],p:'app-hub',c:[['k-b','Bluetooth']],
+      a:'BMS HUB JK nối 3 pin JK BMS qua Bluetooth, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-c3':{s:[['tu-pin',454,620,'mot']],lk:[[0,'k-b']],day:1,b:['may-hop-den',900,616],p:'app-jk-kieu1',c:[['k-b','Bluetooth'],['k-d','hoặc dây RS485, UART']],
+      a:'Hộp đọc pin JK BMS qua Bluetooth hoặc dây RS485, UART, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-lux':{s:[['inv-lux',474,560,'mot',1]],lk:[[0,'k-w']],day:1,b:['may-hop-den',900,616],p:'app-ix-damau',c:[['k-w','WiFi trong nhà'],['k-d','hoặc dây RS485']],
+      a:'Hộp đọc inverter Luxpower qua WiFi trong nhà hoặc dây RS485, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-dey':{s:[['inv-deye',405,620,'mot',1]],lk:[[0,'k-w']],day:1,b:['may-hop-den',900,616],p:'app-deye',c:[['k-w','WiFi trong nhà'],['k-d','hoặc dây RS485']],
+      a:'Hộp đọc inverter Deye qua WiFi trong nhà hoặc dây RS485, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'},
+    't-sen':{s:[['inv-senergy',515,620,'mot',1]],lk:[[0,'k-w']],b:['may-hop-den',900,616],p:'app-sen',c:[['k-w','WiFi trong nhà']],
+      a:'Hộp đọc inverter Senergy qua dongle WiFi có sẵn, gửi số liệu lên máy chủ SOLAR CLOUD, xem trên app'}};
+  var MT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    IKN='<svg viewBox="0 0 48 48" fill="none" stroke="#8FF0C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="12" height="17" rx="2.5"/><rect x="31" y="20" width="11" height="19" rx="2.5"/><rect x="13" y="33" width="11" height="7" rx="2"/><path d="M12 29v3M27 35h2M22 14c5 0 9 1 12 4" stroke-dasharray="1 4.4"/></svg>',
+    ZO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/></svg>',
+    SG='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M13 27a10 10 0 0 1 14 0"/><path d="M8 21a17 17 0 0 1 24 0"/><path d="M3 15a24 24 0 0 1 34 0"/></svg>',
+    DG='<svg viewBox="0 0 26 62" aria-hidden="true"><rect x="8" y="0" width="10" height="9" rx="2" fill="#59645F"/><rect x="3" y="7" width="20" height="54" rx="6" fill="#1C2321" stroke="#5E6F68" stroke-width="1.4"/><circle cx="13" cy="18" r="2.4" fill="#36DB93"/><path d="M8.5 31a6.5 6.5 0 0 1 9 0M10.600 34.500a3.500 3.500 0 0 1 4.800 0" fill="none" stroke="#8FA59B" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    MAY='<svg viewBox="0 0 120 76" aria-hidden="true"><path d="M31 70h60a23 23 0 0 0 4-45.600A33 33 0 0 0 32 30a20.500 20.500 0 0 0-1 40z" fill="#12402E" stroke="#36DB93" stroke-width="2.4"/><g fill="none" stroke="#BDF7DA" stroke-width="2.4" stroke-linecap="round"><rect x="43" y="32" width="36" height="12" rx="3.500"/><rect x="43" y="48" width="36" height="12" rx="3.500"/><path d="M50 38h.1M50 54h.1M62 38h10M62 54h10"/></g></svg>';
+  function anh(n,w,h,c,alt){return '<img src="'+I+n+'.webp" width="'+w+'" height="'+h+'" alt="'+(alt||'')+'" loading="lazy"'+(c?' class="'+c+'"':'')+'>'}
+  function dungKN(o){
+    var e=document.createElement('div');e.className='hv kn';e.setAttribute('role','img');e.setAttribute('aria-label',o.a);
+    e.innerHTML='<svg class="kn-d" aria-hidden="true"></svg><div class="kn-m">'+MAY+'<b>Máy chủ<br>SOLAR CLOUD</b></div>'+
+      o.s.map(function(s){return '<div class="kn-s '+s[3]+'" style="--r:'+(s[1]/s[2]).toFixed(4)+'">'+anh(s[0],s[1],s[2])+(s[4]?'<i class="kn-g">'+DG+SG+'</i>':'')+'</div>'}).join('')+
+      '<div class="kn-p"><div class="dt"><div class="dt-m">'+anh(o.p,680,1472)+'</div></div></div><div class="kn-b" style="--r:'+(o.b[1]/o.b[2]).toFixed(4)+'">'+anh(o.b[0],o.b[1],o.b[2])+'</div><svg class="kn-d kn-t" aria-hidden="true"></svg>'+
+      o.c.map(function(c){return '<span class="kn-c '+c[0]+'">'+c[1]+'</span>'}).join('');
+    function hop(x){return {l:x.offsetLeft,t:x.offsetTop,w:x.offsetWidth,h:x.offsetHeight}}
+    function hop2(x){return {w:parseFloat(getComputedStyle(x).width),h:parseFloat(getComputedStyle(x).height)}}
+    function f(v){return v.toFixed(1)}
+    function day(k,d){return '<path class="k-n '+k+'" d="'+d+'"/><path class="k-c '+k+'" d="'+d+'"/>'}
+    e.ve=function(){
+      var W=e.clientWidth,H=e.clientHeight;if(!W||!H)return;
+      var S=$$('.kn-s',e).map(hop),B=hop($('.kn-b',e)),C0=hop($('.kn-m',e)),CM=hop2($('.kn-m svg',e)),C={l:C0.l+(C0.w-CM.w)/2,t:C0.t,w:CM.w,h:CM.h,d:C0.t+C0.h},P=hop($('.kn-p',e)),V=$$('.kn-d',e),d='',t='',bx=B.l+B.w*.5,by=B.t+B.h*.2;
+      V.forEach(function(v){v.setAttribute('viewBox','0 0 '+W+' '+H)});
+      o.lk.forEach(function(k,j){var s=S[k[0]],g=o.s[k[0]][4],x=s.l+s.w*(g?.86:.96),y=s.t+s.h*(g?1.06:.5),q=o.lk.length>1?(j-(o.lk.length-1)/2)*B.h*.12:0;
+        if(g||o.lk.length===1){var xa=g?s.l+s.w*.78+s.w*.36:s.l+s.w*.94,ya=g?s.t+s.h*1.05:s.t+s.h*.8;t+=day(k[1],'M'+f(xa)+' '+f(ya)+'C'+f(xa+(bx-xa)*.5)+' '+f(ya-H*.075)+' '+f(bx-W*.005)+' '+f(by-H*.12)+' '+f(bx)+' '+f(by))}
+        else if(o.lk.length===4){var w=k[1]==='k-w',i=j%2;x=s.l+s.w*(w?(i?.6:.3):1);y=s.t+s.h*(w?1:i?.62:.3);var u=B.l+B.w*(w?(i?.42:.26):(i?.3:.1)),v=B.t+B.h*(w?(i?.12:.2):(i?.93:.8));
+          t+=w?day(k[1],'M'+f(x)+' '+f(y)+'C'+f(x)+' '+f(y+(v-y)*.6)+' '+f(u-W*.02)+' '+f(v-(v-y)*.9)+' '+f(u)+' '+f(v)):day(k[1],'M'+f(x)+' '+f(y)+'C'+f(x+W*.05)+' '+f(y)+' '+f(u)+' '+f(v+H*(i?.1:.04))+' '+f(u)+' '+f(v))}
+        else{x=s.l+s.w;y=s.t+s.h*(j===2?.45:.5);var v2=B.t+B.h*(.28+j*.22);t+=day(k[1],'M'+f(x)+' '+f(y)+'C'+f(x+(B.l-x)*.7)+' '+f(y)+' '+f(B.l-W*.06)+' '+f(v2)+' '+f(B.l)+' '+f(v2))}});
+      if(o.day){var s=S[0],x0=s.l+s.w*.24,y0=s.t+s.h*.965,yb=Math.min(H-5,B.t+B.h+H*.035),px=B.l+B.w*.872,py=B.t+B.h*.63,r=Math.min(22,H*.05),xe=B.l+B.w*.74;
+        var c='M'+f(x0)+' '+f(y0)+'V'+f(yb-r)+'Q'+f(x0)+' '+f(yb)+' '+f(x0+r)+' '+f(yb)+'H'+f(xe)+'C'+f(xe+B.w*.24)+' '+f(yb)+' '+f(px+B.w*.09)+' '+f(py+B.h*.24)+' '+f(px)+' '+f(py);
+        t+='<path class="cap" d="'+c+'"/>'+day('k-d',c)}
+      if(!o.lk.length){var m=S[0],a1=m.l+m.w*.24,b1=m.t+m.h*.175,b2=m.t+m.h*.275,a2=m.l+m.w*.6; // khung phóng to màn hình trên tủ
+        t+='<path class="zo" d="M'+f(m.l+m.w*.377)+' '+f(b2)+'L'+f(B.l+B.w*.03)+' '+f(B.t+B.h*.04)+'M'+f(m.l+m.w*.617)+' '+f(b2)+'L'+f(B.l+B.w*.95)+' '+f(B.t+B.h*.04)+'"/>'}
+      var ux=B.l+B.w*.72,uy=B.t+B.h*(o.lk.length?.22:.04),cx=C0.l+C0.w*.5,cy=C.d;
+      d+=day('k-w','M'+f(ux)+' '+f(uy)+'C'+f(ux)+' '+f(uy-(uy-cy)*.5)+' '+f(cx)+' '+f(cy+(uy-cy)*.5)+' '+f(cx)+' '+f(cy+2));
+      var qx=C.l+C.w,qy=C.t+C.h*.56,ex=P.l+P.w*.5,ey=P.t-1;d+=day('k-w','M'+f(qx)+' '+f(qy)+'C'+f(qx+(ex-qx)*.55)+' '+f(qy-H*.03)+' '+f(ex)+' '+f(qy)+' '+f(ex)+' '+f(ey));
+      V[0].innerHTML=d;V[1].innerHTML=t;
+      // nhãn đứng cạnh đường của nó
+      $$('.kn-c',e).forEach(function(n){var k=n.classList,x,y,w=n.offsetWidth,h=n.offsetHeight;
+        if(k.contains('k-d')&&o.day){x=x0+10;y=yb-h-9}else if(k.contains('k-d')){x=S[0].l+S[0].w*.5-w/2;y=S[0].t+S[0].h*.62}
+        else{var i=o.lk.findIndex(function(l){return k.contains(l[1])}),q=S[o.lk[i][0]];if(o.s[o.lk[i][0]][4]||o.lk.length===1){x=q.l+q.w+W*.012;y=(o.s[0][4]?q.t+q.h*1.05:q.t+q.h*.8)-H*.055-h}else if(o.lk.length===3){x=B.l+4;y=B.t-h-9}else if(k.contains('k-w')){x=S[1].l+S[1].w+6;y=S[1].t+S[1].h*.84}else{x=S[3].l+S[3].w+8;y=B.t+B.h+3}}
+        n.style.left=f(kep(x/(W-w))*(W-w))+'px';n.style.top=f(kep(y/(H-h))*(H-h))+'px'});
+    };
+    return e;
+  }
+  // cửa sổ phóng to tờ kỹ thuật
+  var ph=document.createElement('dialog');ph.className='ph';ph.innerHTML='<div class="ph-c"><img alt=""></div><p></p><button type="button">Đóng</button>';document.body.appendChild(ph);
+  var pi=$('img',ph),pc=$('.ph-c',ph);
+  function phong(n){var a=A[n];ph.classList.remove('to');pi.src=I+n+'.webp';pi.width=a[1];pi.height=a[2];pi.alt=a[0];$('p',ph).textContent=a[0];ph.setAttribute('aria-label',a[0]);if(ph.showModal)ph.showModal();else ph.setAttribute('open','')}
+  $('button',ph).addEventListener('click',function(){ph.close?ph.close():ph.removeAttribute('open')});
+  pi.addEventListener('click',function(e){var r=pi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ph.classList.toggle('to');pc.scrollLeft=pi.offsetWidth*x-pc.clientWidth/2;pc.scrollTop=pi.offsetHeight*y-pc.clientHeight/2});
+  pc.addEventListener('click',function(e){if(e.target===pc)ph.close()});
+
+  $$('.tm').forEach(function(tm){
+    var k=Object.keys(M).find(function(c){return tm.classList.contains(c)}),m=M[k],h=$('.tm-h',tm),cu=0,N=m.ds.length,ten=$('h2',tm).textContent;
+    var V=m.ds.map(function(n){
+      if(n===0)return {e:$('.hv0',h),t:m.h[0],n:m.h[1]};
+      if(n==='kn'){var e=dungKN(K[k]);h.appendChild(e);if(window.ResizeObserver)new ResizeObserver(e.ve).observe(e);else addEventListener('resize',e.ve);e.ve();return {e:e,t:KN}}
+      var a=A[n],d=document.createElement('div');d.className='hv av'+(a[3]?' to':'');h.appendChild(d);
+      return {e:d,t:a[0],n:n,lam:function(){if(d.firstChild)return;var g='<img src="'+I+n+'.webp" width="'+a[1]+'" height="'+a[2]+'" alt="'+ten+': '+a[0]+'"'+(/hop-den/.test(n)?' class="den"':'')+'>';
+        d.innerHTML=a[3]?'<button type="button" aria-label="Phóng to: '+a[0]+'">'+g+'<i>'+ZO+'</i></button>':'<div>'+g+'</div>';if(a[3])$('button',d).addEventListener('click',function(){phong(n)})}};
+    });
+    var bo=document.createElement('div');bo.className='bo';bo.setAttribute('role','group');bo.setAttribute('aria-label','Ảnh của '+ten);
+    bo.innerHTML='<button type="button" class="bo-n lui" aria-label="Ảnh trước">'+MT+'</button><p class="bo-t" aria-live="polite"><b></b><span></span></p><div class="bo-d">'+V.map(function(v){return '<button type="button" aria-label="'+v.t+'" title="'+v.t+'">'+(v.n?'<img src="'+I+'n/'+v.n+'.webp" alt="" loading="lazy">':IKN)+'</button>'}).join('')+'</div><button type="button" class="bo-n" aria-label="Ảnh sau">'+MT+'</button>';
+    h.appendChild(bo);
+    var nho=$$('.bo-d button',bo),mui=$$('.bo-n',bo),b=$('.bo-t b',bo),so=$('.bo-t span',bo);
+    function doi(i){cu=(i+N)%N;V.forEach(function(v,j){v.e.classList.toggle('hien',j===cu);v.e.classList.toggle('qua',j<cu);if(j===cu)v.e.removeAttribute('aria-hidden');else v.e.setAttribute('aria-hidden','true')});
+      if(V[cu].lam)V[cu].lam();nho.forEach(function(e,j){e.setAttribute('aria-pressed',j===cu)});b.textContent=V[cu].t;so.textContent=(cu+1)+'/'+N}
+    function sau(){[cu+1,cu-1+N].forEach(function(j){var v=V[j%N];if(v.lam)v.lam()})} // nạp sẵn ảnh kế bên để bấm là có ngay
+    mui[0].addEventListener('click',function(){doi(cu-1);sau()});mui[1].addEventListener('click',function(){doi(cu+1);sau()});
+    nho.forEach(function(e,j){e.addEventListener('click',function(){doi(j);sau()})});
+    var x0=0,y0=0,co=0;h.addEventListener('touchstart',function(e){co=e.touches.length===1;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+    h.addEventListener('touchend',function(e){if(!co)return;var t=e.changedTouches[0],x=t.clientX-x0,y=t.clientY-y0;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.6){doi(cu+(x<0?1:-1));sau()}},{passive:true});
+    doi(0);
+  });
+})();
+// 3. Hãng: nhân đôi hàng tên để chạy vòng không đứt, ra khỏi màn hình thì dừng
+(function(){
+  var u=$('#chay'),s=$('.hang');if(tinh)return;
+  var n=u.innerHTML;u.innerHTML=n+n+n+n;
+  thay(s,function(o){s.classList.toggle('thay',o);if(o)$$('img',u).forEach(function(i){i.loading='eager'})}); // hình của vòng sau phải có sẵn trước khi chạy tới
+})();
+// 4. Chọn thiết bị: bấm số inverter, số pin → sơ đồ tự vẽ, chỉ đúng thiết bị
+(function(){
+  var f=$('#chon'),kq=$('#kq'),sd=$('#sd'),sv=$('#sodo'),I='/gioithieu/img/',lan=0;
+  var L={gateway:'Gateway',hub:'BMS HUB JK','jk-c3':'Bộ giám sát pin JK BMS','lcd-jk':'Màn hình JK BMS',lux:'Luxpower',deye:'Deye',sen:'Senergy'},n=function(k){return '<a href="#sp-'+k+'">'+L[k]+'</a>'};
+  function hop(i,p){
+    if(!i&&!p)return[[],'Chọn số inverter và số pin đang có.'];
+    if(!i)return p===1?[['jk-c3','lcd-jk'],'Hệ này dùng '+n('jk-c3')+'. Muốn xem ngay tại tủ pin thì chọn '+n('lcd-jk')+'.']:[['hub'],'Hệ này dùng '+n('hub')+'.'];
+    if(p===3)return[['gateway','hub'],n('gateway')+' đọc inverter, '+n('hub')+' đọc 3&nbsp;pin, xem chung một app.'];
+    if(i===1&&!p)return[['gateway','lux','deye','sen'],n('lux')+', '+n('deye')+', '+n('sen')+' có bộ riêng. Các hãng khác dùng '+n('gateway')+'.'];
+    return[['gateway'],'Hệ này dùng '+n('gateway')+'.'];
+  }
+
+  // ── sơ đồ ──
+  var MAY={gateway:['may-gateway',900/633,'Gateway'],hub:['may-hub',760/484,'BMS HUB JK'],'jk-c3':['may-jk-c3',760/558,'Bộ giám sát pin']};
+  var HI=['inv-deye',405/620],HP=['tu-pin',454/620];
+  // một nhóm máy đứng cạnh nhau: ảnh, tên nhóm. tr = tên nằm trên (điện thoại) hoặc dưới (máy tính)
+  function nhom(m,k,ten,x,y,h,g,tr,t){var w=h*m[1],o='',j,W=k*w+(k-1)*g;for(j=k-1;j>=0;j--)o+='<image class="nut-m" style="--t:'+(t+j*.09).toFixed(2)+'s" href="'+I+m[0]+'.webp" x="'+(x+j*(w+g))+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';
+    return o+'<text x="'+(x+W/2)+'" y="'+(tr?y-14:y+h+24)+'" text-anchor="middle">'+(k>1?k+' '+ten.charAt(0).toLowerCase()+ten.slice(1):ten)+'</text>'}
+  function day(d,m,t){return '<path class="day" pathLength="1" d="'+d+'" stroke="'+m+'" style="--t:'+t+'s"/><path class="sang" pathLength="1" d="'+d+'" stroke="'+m+'" style="--t:'+(t+.8)+'s"/>'}
+  function may(k,cx,cy,w,t){var a=MAY[k],h=w/a[1];return '<g class="hop" style="--t:'+t+'s"><image href="'+I+a[0]+'.webp" x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'"/><text x="'+cx+'" y="'+(cy+h/2+26)+'" text-anchor="middle">'+a[2]+'</text></g>'}
+  function dt(k,x,y,w,t){var h=w*2.09;return '<g class="hop" style="--t:'+t+'s"><clipPath id="cm'+lan+'"><rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="'+w*.11+'"/></clipPath><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+w*.14+'" fill="#020504" stroke="#47635A" stroke-width="1.500"/><rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="'+w*.11+'" fill="#0B111F"/><image href="'+I+k+'.webp" x="'+(x+5)+'" y="'+(y+16)+'" width="'+(w-10)+'" height="'+(w-10)*2.165+'" clip-path="url(#cm'+lan+')"/></g>'}
+  function ve(i,p,ds){
+    lan++;var to=rong.matches,o='',d='',n=i+p,V='#FFC847',X='#36DB93',T='#8FE9C2';
+    var hai=ds[1]==='hub'&&ds[0]==='gateway',m=ds[0],man=!i&&p===1?'app-jk':!i?'app-hub':i===1?'app-deye':'app-gw';
+    if(!n){sv.setAttribute('viewBox',to?'0 0 1160 60':'0 0 350 40');sv.innerHTML='';return}
+    if(to){ // máy tính: trái → phải
+      var H=404,hv=i&&p,cx=600,W=hai?190:m==='gateway'?276:m==='hub'?230:240,yT=hai?98:H/2-12,yD=hai?300:yT,lp=cx-W/2+(m==='gateway'?14:2),rp=cx+W/2-(m==='gateway'?14:2),
+        hI=hv?148:n>1?196:226,hP=hv?(p>2?128:140):p>2?142:p>1?186:216,yI=hv?2:(H-hI)/2-14,yP=hv?H-hP-34:(H-hP)/2-14,g=hv?16:20,rI=i*hI*HI[1]+(i-1)*g,rP=p*hP*HP[1]+(p-1)*g;
+      sv.setAttribute('viewBox','0 0 1160 '+H);
+      var noi=function(k,h,r,y,a,ye,lx,m,t){var j,w=h*a,ys,xs;for(j=0;j<k;j++){xs=j*(w+g)+w*.6;ys=y+h/2+(j-(k-1)/2)*24;d+=day('M'+xs+' '+ys+'L'+(r-8)+' '+ys+'C'+(r+(lx-r)*.5)+' '+ys+' '+(lx-(lx-r)*.45)+' '+ye+' '+lx+' '+ye,m,t+j*.09)}};
+      if(i){noi(i,hI,rI,yI,HI[1],yT,lp,V,.2);o+=nhom(HI,i,'Inverter',0,yI,hI,g,0,0)}
+      if(p){noi(p,hP,rP,yP,HP[1],yD,hai?cx-73:lp,X,.35);o+=nhom(HP,p,'Pin JK',0,yP,hP,g,0,.15)}
+      if(i)o+='<text class="nho" x="'+(rI+lp)/2+'" y="'+(Math.min(yT,yI+hI/2)-26)+'" text-anchor="middle">Dongle WiFi</text>';
+      if(p)o+='<text class="nho" x="'+(rP+lp)/2+'" y="'+(Math.max(yD,yP+hP/2)+(p>2?48:38))+'" text-anchor="middle">Bluetooth</text>';
+      [yT].concat(hai?[yD]:[]).forEach(function(y,j){d+=day('M'+rp+' '+y+'C'+(rp+100)+' '+y+' 870 '+H/2+' 974 '+H/2,T,.95+j*.1)});
+      o+=may(m,cx,yT,W,.65)+(hai?may('hub',cx,yD,150,.75):'');
+      o+='<text class="nho" x="'+(hai?800:858)+'" y="'+(H/2+(hai?6:38))+'" text-anchor="middle">WiFi nhà</text>'+dt(man,980,14,178,1.35);
+    }else{ // điện thoại: trên → dưới, inverter bên trái, pin bên phải
+      var kc=i&&p?26:0,g=8,s=Math.min(106,(350-kc-(n-1)*g)/n),h=s/HP[1],wI=h*HI[1],rI=i?i*wI+(i-1)*g:0,rP=p?p*s+(p-1)*g:0,x0=(350-rI-rP-kc)/2,xp=x0+rI+kc,y0=30,yb=y0+h+48,wm=hai?148:176,cy=yb+62,x1=hai?82:175,x2=hai?268:175,H2;
+      var noi=function(k,x,w,xt,m,t){for(var j=0;j<k;j++){var xc=x+j*(w+g)+w/2;d+=day('M'+xc+' '+(y0+h-8)+'C'+xc+' '+(y0+h+44)+' '+xt+' '+(cy-92)+' '+xt+' '+(cy-46),m,t+j*.1)}};
+      if(i){noi(i,x0,wI,x1,V,.2);o+=nhom(HI,i,'Inverter',x0,y0,h,g,1,0)}
+      if(p){noi(p,xp,s,x2,X,.35);o+=nhom(HP,p,'Pin JK',xp,y0,h,g,1,.15)}
+      [x1].concat(hai?[x2]:[]).forEach(function(x,j){var y=cy+(j?124/MAY.hub[1]:wm/MAY[m][1])/2+36;d+=day('M'+x+' '+y+'C'+x+' '+(y+24)+' 175 '+(cy+100)+' 175 '+(cy+130),T,.9+j*.1)});
+      o+=may(m,x1,cy,wm,.6)+(hai?may('hub',x2,cy,124,.7):'')+dt(man,112,cy+132,126,1.25);
+      sv.setAttribute('viewBox','0 0 350 '+(cy+132+126*2.09));
+    }
+    sv.innerHTML=d+o;
+  }
+
+  function tinhh(){
+    var i=+f.inv.value,p=+f.pin.value,r=hop(i,p);kq.innerHTML=r[1];ve(i,p,r[0]);
+  }
+  f.addEventListener('change',function(){tinhh()});f.addEventListener('submit',function(e){e.preventDefault()});
+  rong.addEventListener&&rong.addEventListener('change',function(){tinhh()});
+  tinhh();
+  // sơ đồ vẽ lại từ đầu lần đầu cuộn tới, ra khỏi màn hình thì dừng
+  var dau=1;thay(sd,function(o){sd.classList.toggle('thay',o);if(o&&dau&&!tinh){dau=0;tinhh()}});
+})();
+// 5. App: khách bấm mục nào thì điện thoại hiện màn đó. Ô bên phải: thẻ chi tiết từng máy, từng pin và các kiểu giao diện, bấm vào là điện thoại đổi theo
+(function(){
+  var g=$('#apg'),li=$$('#apm li'),kh=$('#man'),mg=$$('#apmg>div'),c=$('#apc'),cu=0,xem='home',DAU=['home','gw','ix-codien','jk-kieu1','cai','do'];
+  function anh(m,b){ // màn chưa có trong máy thì thêm vào, lần đầu bấm mới tải
+    var e=$('[data-m="'+m+'"]',kh);if(e)return e;
+    e=new Image(680,1472);e.dataset.m=m;e.alt=b&&b.dataset.a||'';e.src='/gioithieu/img/app-'+m+'.webp';kh.appendChild(e);return e;
+  }
+  function hien(m,b){
+    var e=anh(m,b);xem=m;
+    function lat(){if(xem!==m)return;$$('img',kh).forEach(function(x){var d=x===e,t=x.classList.contains('on');x.classList.toggle('cu',t&&!d);x.classList.toggle('on',d);if(d)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true')})}
+    if(e.complete||!e.decode)lat();else{e.loading='eager';e.decode().then(lat,lat)} // tải xong mới lật, không lật ra màn trống
+    $$('button',mg[cu]).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.h===m)});
+  }
+  function doi(i){
+    if(i===cu){if(xem!==DAU[i])hien(DAU[i]);return}
+    mg.forEach(function(e,j){e.classList.toggle('on',j===i)});
+    li.forEach(function(e,j){e.classList.toggle('on',j===i);$('button',e).setAttribute('aria-pressed',j===i)});
+    c.textContent=$('i',li[i]).textContent;cu=i;hien(DAU[i]);
+  }
+  li.forEach(function(e,i){$('button',e).addEventListener('click',function(){doi(i)})});
+  $$('.ch button',g).forEach(function(b){b.setAttribute('aria-pressed',DAU.indexOf(b.dataset.h)>=0);b.addEventListener('click',function(){hien(xem===b.dataset.h&&b.closest('.c-the')?'gw':b.dataset.h,b)})}); // bấm lại thẻ đang xem thì về màn cả hệ
+  hien('home');
+  // tới phần này: nạp sẵn hình các màn chính, dựng điện thoại lên 1 lần
+  var o=window.IntersectionObserver&&!tinh?new IntersectionObserver(function(x){if(trong(x)){o.disconnect();g.classList.add('toi');$$(innerWidth>700?'.man img,.mg img':'.man img',g).forEach(function(e){e.loading='eager'})}},{threshold:.18}):null;
+  if(o)o.observe(g);else g.classList.add('toi');
+})();
+// 6. Lắp đặt: đường sáng chạy theo cuộn, tới bước nào bước đó diễn
+(function(){
+  var g=$('#buoc'),sv=$('#duong'),a=$('.mo-d',sv),b=$('.sg-d',sv),li=$$('ol>li',g).filter(function(e){return e.parentNode.parentNode===g}),L=1,moc=[],to=0;
+  function do_(){
+    var r=g.getBoundingClientRect(),p=li.map(function(e){var n=$('.nut-b',e);return[e.offsetLeft+n.offsetLeft+n.offsetWidth/2,e.offsetTop+n.offsetTop+n.offsetHeight/2]}),d='M'+p[0],i;
+    to=rong.matches;
+    for(i=1;i<3;i++){var x0=li[i-1].offsetLeft+li[i-1].offsetWidth-14,x=(x0+p[i][0]-8)/2;d+=to?'H'+x0+'C'+x+' '+p[i-1][1]+' '+x+' '+p[i][1]+' '+p[i]:'L'+p[i]}
+    if(to)d+='H'+(p[2][0]+li[2].offsetWidth-24);
+    sv.setAttribute('viewBox','0 0 '+r.width+' '+r.height);a.setAttribute('d',d);b.setAttribute('d',d);L=b.getTotalLength();b.style.strokeDasharray=L+' '+L;
+    // quãng đường tới từng bước
+    moc=p.map(function(q){var t,s;for(t=0;t<=160;t++){s=b.getPointAtLength(L*t/160);if(to?s.x>=q[0]-1:s.y>=q[1]-1)return t/160}return 1});
+  }
+  function go(e,o,chu){ // gõ từng ký tự rồi bấm nút
+    var i=0;o.textContent='';e.classList.add('go');
+    setTimeout(function k(){o.textContent=chu.slice(0,++i);if(i<chu.length)setTimeout(k,95+(i%3)*45);else setTimeout(function(){e.classList.remove('go');e.classList.add('xong')},520)},420)}
+  var O=[null,$('#mk'),$('#idm')],C=O.map(function(o){return o&&o.textContent});
+  if(tinh){do_();li.forEach(function(e){e.classList.add('qua','xong')});addEventListener('resize',do_);return}
+  O.forEach(function(o){if(o)o.textContent=''});do_();addEventListener('resize',do_);addEventListener('load',do_);
+  cuon(g,function(r,h){
+    if(Math.abs((sv.viewBox.baseVal||{}).height-r.height)>1)do_();
+    var p=to?kep((h*.8-r.top)/(h*.62)):kep((h*.66-r.top)/r.height);b.style.strokeDashoffset=(L*(1-p)).toFixed(1);b.style.opacity=p>.004?1:0;
+    li.forEach(function(e,i){if(p>=moc[i]-.004&&p>.02&&!e.classList.contains('qua')){e.classList.add('qua');if(O[i])go(e,O[i],C[i])}});
+  });
+})();
+// 8. Tự làm: mạch và điện thoại trôi lệch tốc độ khi cuộn
+(function(){
+  var s=$('.tl');if(tinh)return;
+  cuon(s,function(r,h){s.style.setProperty('--p',kep((h-r.top)/(h+r.height)).toFixed(4))});
+  thay(s,function(o){s.classList.toggle('thay',o)});
+})();
+// 9. Cuối trang: vùng sáng dâng theo cuộn, CH Play chỉ hiện ngoài app, thanh dính đáy trên điện thoại
+(function(){
+  var k=$('.ket'),z=$('.ket-z'),d=$('#dday'),dau=1,cuoi=0;
+  if(!tinh)cuon(z,function(r,h){k.style.setProperty('--p',kep((h*1.02-r.top)/(h*.72)).toFixed(3))});
+  if(!window.Capacitor){var a=$('#apkLnk'),u=navigator.userAgent;a.href='https://play.google.com/store/apps/details?id=vn.io.solarcloud';a.target='_blank';a.rel='noopener';a.hidden=false;
+    if(!/android|iphone|ipad|ipod/i.test(u)&&!(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1)){var q=$('#apkQr'),i=$('img',q);i.onload=function(){q.hidden=false};i.src='/huongdan/img/app-ch-play-qr.svg'}}
+  function ve(){var h=!dau&&!cuoi;d.classList.toggle('hien',h);document.documentElement.style.setProperty('--tabh',h&&!rong.matches?'70px':'0px')}
+  thay($('.mo'),function(o){dau=o;ve()});thay(z,function(o){cuoi=o;ve()});
+  rong.addEventListener&&rong.addEventListener('change',ve);
+})();
+// Tự cuộn: 10 giây đầu đứng yên, khách chưa đụng gì thì trang tự trôi xuống. Bấm, chạm, lăn chuột hoặc gõ phím là dừng hẳn.
+(function(){
+  if(tinh||location.hash)return;
+  var CHO=10000,ddoi=0,dem=0,id=0,y=0,truoc=0,ga=0,nghi=0,keo=0,cx=-1,cy=-1,ds=['pointerdown','touchstart','wheel','keydown'];
+  function dung(){clearInterval(dem);cancelAnimationFrame(id);ds.forEach(function(t){removeEventListener(t,dung,true)});removeEventListener('mousemove',re,true)}
+  // Đang rê chuột thì tạm đứng để khách bấm cho trúng
+  function re(e){if(e.clientX===cx&&e.clientY===cy)return;cx=e.clientX;cy=e.clientY;nghi=performance.now()+1500}
+  function troi(t){
+    var dt=Math.min(50,t-truoc),het=document.documentElement.scrollHeight-innerHeight;truoc=t;
+    if(Math.abs(scrollY-y)>3){y=scrollY;if((keo+=1)>4)return dung()}else if(keo)keo-=.1;
+    ga=t<nghi?0:Math.min(1,ga+dt/1200);
+    y=Math.min(het,y+Math.max(70,Math.min(120,innerHeight*.11))*ga*dt/1000);
+    if(ga)scrollTo({top:y,behavior:'instant'});
+    if(y>=het)return dung();
+    id=requestAnimationFrame(troi);
+  }
+  ds.forEach(function(t){addEventListener(t,dung,{capture:true,passive:true})});
+  dem=setInterval(function(){
+    if(document.hidden)return;
+    if(scrollY>8)return dung();
+    if((ddoi+=250)<CHO)return;
+    clearInterval(dem);addEventListener('mousemove',re,{capture:true,passive:true});y=scrollY;truoc=performance.now();id=requestAnimationFrame(troi);
+  },250);
+})();
+})();
+</script>
+<script src="/chat-widget.js" data-page="gioithieu" defer></script>
+</body>
+</html>
