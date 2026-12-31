@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/huongdan/guide.css?v=20261203">
+<link rel="stylesheet" href="/huongdan/guide.css?v=20261229">
 <style>
 /* bài JK: phần cài đặt từ xa — chú thích ảnh */
 .feat .new{display:inline-block;color:#fff;background:var(--phos);font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1;padding:4px 7px 3px;border-radius:5px;margin-left:4px;vertical-align:2px}
@@ -124,13 +124,6 @@
 .mockui .seg{display:flex;gap:6px;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:4px;margin-bottom:4px}
 .mockui .seg span{flex:1;text-align:center;padding:7px;border-radius:8px;color:#94a3b8;font-weight:600}
 .mockui .seg span.on{background:#38bdf8;color:#0f172a}
-/* Link mua bo trên Shopee (mục Cần chuẩn bị) */
-.shp-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:9px}
-.prep a.shp{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 10px;border-radius:999px;background:#EE4D2D;color:#fff;font-size:13px;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap;box-shadow:0 1px 3px rgba(238,77,45,.28);transition:background .15s}
-.prep a.shp:hover,.prep a.shp:focus-visible{background:#D73211;color:#fff}
-.prep a.shp svg{width:14px;height:14px;flex:0 0 auto}
-.shp-n{font-size:13px;color:var(--muted);line-height:1.4}
-.prep .shp-n b{font-weight:650;color:var(--paper)}
 </style>
 </head>
 <body>
@@ -213,22 +206,13 @@
     <div class="prep">
       <h2>Cần chuẩn bị</h2>
       <ul>
-        <li><span class="ix mono">01</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Máy tính</b> (Windows/macOS) có <b>Chrome</b> hoặc <b>Edge</b>, chỉ dùng cho bước nạp firmware. <em>Không nạp được trên điện thoại, Safari, Firefox.</em></div></li>
-        <li><span class="ix mono">02</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cáp USB-C truyền dữ liệu</b> — không phải cáp chỉ để sạc.</div></li>
-        <li><span class="ix mono">03</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Một trong hai bo (cùng 1 firmware): <b>ESP32-S3 N16R8 không màn</b> (module ESP32-S3-WROOM-1, 16MB flash, 8MB PSRAM), hoặc bo <b>ES3C28P màn cảm ứng 2.8″</b> (ESP32-S3 N16R8 có sẵn màn). <em>Bo S3 loại khác (N8, N4R2…) không chạy được.</em><span class="shp-row"><a class="shp" href="https://s.shopee.vn/906jr82C89" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Mua trên Shopee ↗</a><span class="shp-n">bo không màn — chọn loại <b>N16R8</b> (16MB flash / 8MB PSRAM)</span></span></div></li>
+        <li class="bo-li"><span class="ix mono">01</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Bo mạch: ESP32‑S3 N16R8</b>, chọn bản không màn hoặc bản có màn, cùng 1 firmware. <em>Bo S3 loại khác (N8, N4R2…) không chạy được.</em></div><div class="bo-g n2"><div class="bo-c"><div class="bo-i"><img src="/huongdan/img/gw-esp32s3-n16r8.webp" width="1000" height="920" alt="Bo ESP32-S3 N16R8, module ESP32-S3-WROOM-1, 2 cổng USB-C" loading="lazy"></div><div class="bo-b"><b class="bo-n">ESP32‑S3 N16R8</b><span class="bo-s">Bo ESP32‑S3‑WROOM‑1, 16MB flash, 8MB PSRAM, không màn</span><span class="bo-w">Khi đặt nhớ chọn đúng loại N16R8</span><a class="shp" href="https://s.shopee.vn/906jr82C89" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 7.6h16.8l-1 12.3a2.2 2.2 0 0 1-2.2 2H6.8a2.2 2.2 0 0 1-2.2-2z" fill="#fff"/><path d="M8.3 7.4C8.3 4.5 9.9 2.5 12 2.5s3.7 2 3.7 4.9" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M14.9 11.7c-.7-.7-1.7-1.1-2.8-1.1-1.5 0-2.6.8-2.6 2 0 2.8 5.6 1.5 5.6 4.3 0 1.3-1.2 2.1-2.8 2.1-1.2 0-2.3-.5-3.1-1.2" fill="none" stroke="#EE4D2D" stroke-width="1.7" stroke-linecap="round"/></svg>Mua trên Shopee</a></div></div><div class="bo-c"><div class="bo-i"><img src="/huongdan/img/bo-es3c28p-bo.webp" width="1419" height="1227" alt="Bo ES3C28P mặt trước và mặt sau, kèm hộp nhựa, cáp USB, dây nối, loa" loading="lazy"></div><div class="bo-b"><b class="bo-n">ES3C28P có màn</b><span class="bo-s">Bo ESP32‑S3 N16R8 liền màn cảm ứng 2.8″</span><a class="shp" href="https://s.shopee.vn/115gVafcgh" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 7.6h16.8l-1 12.3a2.2 2.2 0 0 1-2.2 2H6.8a2.2 2.2 0 0 1-2.2-2z" fill="#fff"/><path d="M8.3 7.4C8.3 4.5 9.9 2.5 12 2.5s3.7 2 3.7 4.9" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M14.9 11.7c-.7-.7-1.7-1.1-2.8-1.1-1.5 0-2.6.8-2.6 2 0 2.8 5.6 1.5 5.6 4.3 0 1.3-1.2 2.1-2.8 2.1-1.2 0-2.3-.5-3.1-1.2" fill="none" stroke="#EE4D2D" stroke-width="1.7" stroke-linecap="round"/></svg>Mua trên Shopee</a></div></div></div><p class="bo-note">Firmware tự nhận màn: cắm bo ES3C28P thì màn cảm ứng hiện số liệu và trang cài đặt; bo không màn thì chạy bình thường, xem trên app. Ảnh bo ESP32‑S3: VectorVoyager, <a href="https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY‑SA 4.0</a>.</p></li>
+        <li><span class="ix mono">02</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Máy tính</b> (Windows/macOS) có <b>Chrome</b> hoặc <b>Edge</b>, chỉ dùng cho bước nạp firmware. <em>Không nạp được trên điện thoại, Safari, Firefox.</em></div></li>
+        <li><span class="ix mono">03</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cáp USB-C truyền dữ liệu</b> — không phải cáp chỉ để sạc.</div></li>
         <li><span class="ix mono">04</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>WiFi nhà 2.4GHz</b> + mật khẩu. <em>ESP32 không bắt được WiFi 5GHz.</em></div></li>
         <li><span class="ix mono">05</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Dongle WiFi</b> của <b>mỗi inverter</b> (2 máy là 2 dongle) đã cắm vào máy và <b>đã vào cùng WiFi nhà</b>.</div></li>
         <li><span class="ix mono">06</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>1 hoặc 2 pin JK BMS có Bluetooth</b>. Đặt mạch <b>gần tủ pin</b> (trong tầm Bluetooth, vài mét) và cấp nguồn <b>5V USB</b> lâu dài cho mạch.</div></li>
       </ul>
-    </div>
-
-    <div class="fig">
-      <div class="figtag"><span class="n">BO MẠCH</span><span>Chọn 1 trong 2 bản — cùng 1 firmware</span><span class="rule"></span></div>
-      <div class="plate boards">
-        <figure><img src="/huongdan/img/gw-esp32s3-n16r8.webp" width="1000" height="920" alt="Bo phát triển ESP32-S3 N16R8 không màn hình, module ESP32-S3-WROOM-1, 2 cổng USB-C" loading="lazy"><figcaption><b>Bản không màn</b> · ESP32-S3 N16R8</figcaption></figure>
-        <figure><img src="/huongdan/img/chuanbi-esp32s3lcd.jpg" alt="Bộ ES3C28P: bo ESP32-S3 màn hình cảm ứng 2.8 inch, cáp USB, dây nối, loa" loading="lazy"><figcaption><b>Bản có màn</b> · ES3C28P cảm ứng 2.8″</figcaption></figure>
-      </div>
-      <div class="figcap">Firmware tự nhận màn: cắm bo ES3C28P thì màn cảm ứng hiện số liệu và trang cài đặt; bo không màn thì chạy bình thường, xem trên app. Ảnh bo không màn: VectorVoyager, <a href="https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</div>
     </div>
 
     <!-- 1 -->

@@ -410,3 +410,38 @@ h1 .amp{white-space:nowrap}
   .appget .ag-qr img{width:112px;height:112px;margin:0}
 }
 /* APPGET:END */
+
+/* ───────── BO MẠCH CẦN MUA (mục Cần chuẩn bị): hình bo + nút Shopee ───────── */
+.prep li.bo-li{flex-wrap:wrap}
+.prep li.bo-li>div:not(.bo-g){flex:1 1 0;min-width:0}
+.bo-g{flex:0 0 100%;display:grid;gap:14px;padding-left:74px}
+.bo-g.n2{grid-template-columns:1fr 1fr}
+.bo-g.n3{grid-template-columns:repeat(3,1fr)}
+.bo-c{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-sm);overflow:hidden}
+.bo-i{position:relative;background:#fff;border-bottom:1px solid var(--line);aspect-ratio:4/3}
+.bo-i img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.bo-i img[src*="n16r8"]{inset:0;width:100%;height:100%;object-fit:cover}
+.bo-b{display:flex;flex-direction:column;gap:5px;flex:1 1 auto;padding:13px 14px 14px}
+.prep li .bo-n{font-size:18px;font-weight:750;line-height:1.25}
+.bo-b>:has(+.shp){margin-bottom:8px}
+.bo-s{font-size:14px;line-height:1.45;color:var(--muted)}
+.bo-w{font-size:14px;line-height:1.45;font-weight:650;color:var(--amber)}
+.prep a.shp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:auto;padding:8px 14px;border-radius:8px;background:#D73211;color:#fff;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;transition:background .15s}
+.prep a.shp:hover,.prep a.shp:focus-visible{background:#B92A0D;color:#fff}
+.prep a.shp svg{width:20px;height:20px;flex:0 0 auto}
+.prep a.shp path[stroke="#EE4D2D"]{stroke:#D73211}
+.bo-note{flex:0 0 100%;margin:0;padding-left:74px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+@media(min-width:561px){
+  .bo-g.n1 .bo-c{flex-direction:row;max-width:520px}
+  .bo-g.n1 .bo-i{flex:0 0 44%;border-bottom:none;border-right:1px solid var(--line)}
+}
+@media(max-width:760px){
+  .bo-g,.bo-note{padding-left:0}
+}
+@media(max-width:560px){
+  .bo-g.n2,.bo-g.n3{grid-template-columns:1fr}
+  .bo-g.n2 .bo-c,.bo-g.n3 .bo-c{flex-direction:row}
+  .bo-g.n2 .bo-i,.bo-g.n3 .bo-i{flex:0 0 38%;aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--line)}
+  .bo-g .bo-i img[src]{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+  .prep a.shp{white-space:nowrap;font-size:14px;gap:6px;padding:8px}
+}
