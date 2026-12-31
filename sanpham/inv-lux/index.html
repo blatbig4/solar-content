@@ -114,14 +114,11 @@ html{scroll-behavior:smooth}
 .zbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s}
 .zbtn:hover::after{left:120%}
 .zphone{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
-.coin{width:1em;height:1em}
 .order{margin:16px 0 0}
 .price{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:22px 0 0;padding:12px 20px;border-radius:14px;background:var(--ink-2);border:1px solid var(--phos-line);box-shadow:var(--sh-1)}
-.price .pl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .price .pv{font-size:30px;font-weight:800;color:var(--phos-d);line-height:1}
 .price .pn{font-size:14px;color:var(--muted)}
 .gia::before{content:"40" "0"}
-.coin{display:inline-block;width:.95em;height:.95em;margin-left:.18em;vertical-align:-.12em}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:650;color:var(--phos-d);background:var(--phos-dim);border:1px solid var(--phos-line);border-radius:999px;padding:7px 14px}
 .badge svg{width:17px;height:17px;color:var(--good)}
@@ -192,13 +189,13 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
         <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nguồn Type-C 5V hoặc DC 16–120V</span>
         <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cài bằng điện thoại</span>
       </div>
-      <div class="price"><span class="pl">Giá</span><span class="pv"><span class="gia"></span><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F7931A"/><circle cx="12" cy="12" r="11" fill="none" stroke="#D97C0B" stroke-width=".8"/><g transform="rotate(14 12 12)" fill="#fff"><path fill-rule="evenodd" d="M8.4 6.3h5.1c2.2 0 3.3 1.2 3.3 2.8 0 1.2-.7 2-1.7 2.3 1.4.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.7-3.9 3.7H8.4zm2.3 1.8v3.1h2.4c1 0 1.5-.6 1.5-1.6s-.5-1.5-1.5-1.5zm0 4.7v3.4h2.7c1.2 0 1.8-.7 1.8-1.7s-.6-1.7-1.8-1.7z"/><rect x="9.9" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="9.9" y="17.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="17.4" width="1.4" height="2.2" rx=".4"/></g></svg></span><span class="pn">1 bộ xem 1 inverter</span></div>
+      <div class="price"><span class="pv"><span class="gia"></span></span><span class="pn">1 bộ xem 1 inverter</span></div>
       <div class="bh"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Bảo hành 12 tháng</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a4 4 0 1 1 0 8c-2.5 0-4-2-6-4s-3.5-4-6-4a4 4 0 1 0 0 8c2.5 0 4-2 6-4s3.5-4 6-4z"/></svg>Miễn phí phần mềm trọn đời</span></div>
-      <div class="order"><a class="zbtn" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 4.2c-4.6 0-8.3 3.1-8.3 7 0 2.2 1.2 4.1 3.1 5.4l-.6 2.6c-.1.4.3.7.6.5l3-1.7c.7.1 1.4.2 2.2.2 4.6 0 8.3-3.1 8.3-7s-3.7-7-8.3-7z" fill="#0068FF"/><path d="M8.6 9h5.6l-5.3 5.4h5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đặt hàng qua Zalo</span></a><span class="zphone">Zalo / điện thoại: 0349 897 777</span></div>
+      <div class="order"><a class="zbtn" data-dat="Bộ giám sát inverter Luxpower" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 4.2c-4.6 0-8.3 3.1-8.3 7 0 2.2 1.2 4.1 3.1 5.4l-.6 2.6c-.1.4.3.7.6.5l3-1.7c.7.1 1.4.2 2.2.2 4.6 0 8.3-3.1 8.3-7s-3.7-7-8.3-7z" fill="#0068FF"/><path d="M8.6 9h5.6l-5.3 5.4h5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đặt hàng qua Zalo</span></a><span class="zphone">Zalo / điện thoại: 0349 897 777</span></div>
       <a class="jump" href="#caidat">Đã mua bộ giám sát Luxpower? <b>Xem hướng dẫn cài đặt ↓</b></a>
     </div>
 
-    <div class="prodshot hopshot"><img src="/sanpham/img/hop-c3v3-goc.webp" width="1400" height="1188" alt="Bộ giám sát inverter Luxpower: hộp đen nhỏ, 3 đèn ON, WIFI, LINK, cổng nguồn DC, cổng UART và cổng RS485"></div>
+    <div class="prodshot hopshot"><img src="/sanpham/img/sp-lux.webp" width="1400" height="1050" alt="Bộ giám sát inverter Luxpower: hộp đen nhỏ đặt cạnh inverter Luxpower"></div>
     <div class="figcap" style="margin-top:10px">Hộp đặt cạnh inverter hoặc chỗ nào có WiFi nhà. Hộp có kèm dây RS485.</div>
 
     <div class="ghead" style="margin-top:56px"><h2>Tính năng</h2></div>
@@ -468,7 +465,7 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
     </div>
 
     <div class="cta-row">
-      <a class="zbtn" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 4.2c-4.6 0-8.3 3.1-8.3 7 0 2.2 1.2 4.1 3.1 5.4l-.6 2.6c-.1.4.3.7.6.5l3-1.7c.7.1 1.4.2 2.2.2 4.6 0 8.3-3.1 8.3-7s-3.7-7-8.3-7z" fill="#0068FF"/><path d="M8.6 9h5.6l-5.3 5.4h5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đặt hàng qua Zalo</span></a>
+      <a class="zbtn" data-dat="Bộ giám sát inverter Luxpower" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 4.2c-4.6 0-8.3 3.1-8.3 7 0 2.2 1.2 4.1 3.1 5.4l-.6 2.6c-.1.4.3.7.6.5l3-1.7c.7.1 1.4.2 2.2.2 4.6 0 8.3-3.1 8.3-7s-3.7-7-8.3-7z" fill="#0068FF"/><path d="M8.6 9h5.6l-5.3 5.4h5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đặt hàng qua Zalo</span></a>
       <a class="cta pri" href="#caidat">Lên đầu hướng dẫn ↑</a>
       <a class="cta ghost" href="/sanpham">Sản phẩm khác</a>
     </div>
@@ -478,5 +475,6 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
     <span>Solar Cloud · <span class="on">solarcloud.io.vn</span></span>
     <span>Giám sát năng lượng mặt trời · pin lưu trữ · inverter</span>
   </div>
+<script src="/sanpham/dat-zalo.js?v=20261231"></script>
 </body>
 </html>

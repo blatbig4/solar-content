@@ -145,14 +145,6 @@ a{color:var(--brand);text-decoration:none}
 .pb p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .pb p b{font-weight:650;color:var(--ink)}
 .pb .price-sm{margin-top:10px}
-.pbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:1.5px solid var(--brand);
-  border-radius:var(--r-btn);color:var(--brand);font-weight:650;font-size:14.5px;transition:background .15s,color .15s}
-.pb p + .pbtn,.pb .price-sm + .pbtn{margin-top:auto}
-.pb .pbtn{margin-top:auto}
-.pb>*:nth-last-child(2){margin-bottom:14px}
-.pcard:hover .pbtn{background:var(--brand);color:#fff}
-.pcard:hover .pbtn .ar{transform:translateX(3px)}
-.pbtn .ar{transition:transform .15s}
 /* thẻ ngang SolarMeter */
 .forwho{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:7px 12px;border-radius:999px;background:#FFF6DB;border:1px solid #F3D27A;color:#7A5300;font-size:13.5px;font-weight:650;line-height:1.3;align-self:flex-start}
 .forwho svg{width:16px;height:16px;flex:0 0 auto}
@@ -168,7 +160,7 @@ a{color:var(--brand);text-decoration:none}
 .soon p b{font-weight:650;color:var(--ink)}
 @media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.prod.wide{flex-direction:column}.prod.wide .figframe{flex:none;aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
-@media (max-width:480px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pb{padding:12px 12px 14px}.pb h3{font-size:15px}.pb p{font-size:13px}.pbtn{font-size:13.5px;padding:9px 8px}.soon{flex-direction:column;align-items:flex-start;padding:18px}}
+@media (max-width:480px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pb{padding:12px 12px 14px}.pb h3{font-size:15px}.pb p{font-size:13px}.soon{flex-direction:column;align-items:flex-start;padding:18px}}
 
 /* ───────── KHU HƯỚNG DẪN ───────── */
 .guide{margin:56px 0 0;border-radius:24px;background:linear-gradient(110deg,#E6F3EF 0%,#F4F9F7 55%,#FFFFFF 100%);
@@ -273,9 +265,6 @@ a{color:var(--brand);text-decoration:none}
 .cat:hover .ci img,.pcard:hover .pimg img{transform:scale(1.06)}
 .prod:hover .figframe img{transform:scale(1.03)}
 
-/* đồng xu giá loé sáng */
-.coin{animation:sc-coin 3.2s ease-in-out infinite}
-@keyframes sc-coin{0%,70%,100%{filter:none;transform:none}80%{filter:drop-shadow(0 0 6px rgba(245,179,1,.9));transform:rotate(-12deg) scale(1.12)}}
 
 /* khu hướng dẫn: biểu tượng sách bồng bềnh, khối "sắp ra mắt" viền chạy */
 .guide .gi .ib{animation:sc-float 4.5s ease-in-out infinite}
@@ -311,34 +300,25 @@ a{color:var(--brand);text-decoration:none}
 @media (max-width:640px){.hv .cap{font-size:12.5px;padding:7px 12px;left:12px;bottom:12px;max-width:calc(100% - 110px)}.hv .dots{right:12px;bottom:19px}}
 @media (prefers-reduced-motion:reduce){.hv .slide{transform:none}.hv .kit,.hv .scr,.hv .card{animation:none}}
 
-/* ═════════ NÚT ĐẶT HÀNG QUA ZALO + GIÁ ═════════ */
-.zbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border-radius:12px;background:#0068FF;color:#fff!important;
-  font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 6px 18px rgba(0,104,255,.28);transition:background .15s,box-shadow .15s,transform .15s;position:relative;overflow:hidden}
-.zbtn:hover{background:#0057D6;box-shadow:0 8px 24px rgba(0,104,255,.38);transform:translateY(-1px)}
-.zbtn .zi{width:24px;height:24px;flex:0 0 auto;border-radius:6px}
-.zbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s}
-.zbtn:hover::after{left:120%}
-.zphone{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
-.coin{width:1em;height:1em}
+/* ═════════ THẺ SẢN PHẨM: BẤM CHỖ NÀO CŨNG MỞ TRANG SẢN PHẨM + GIÁ ═════════ */
 .pcard.has-order .pimg{display:block}
 .pcard.has-order h3 a{color:inherit}
-.pcard.has-order h3 a:hover{color:var(--brand)}
-.pcard.has-order:hover .pbtn{background:transparent;color:var(--brand)}
-.pcard.has-order .pbtn:hover{background:var(--brand);color:#fff}
+.pcard.has-order:hover h3 a{color:var(--brand)}
+.pcard.has-order{position:relative;cursor:pointer}
+.pcard.has-order h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.pcard.has-order h3 a:focus-visible{outline:0}
+.pcard.has-order h3 a:focus-visible::after{outline:3px solid var(--brand);outline-offset:-3px;border-radius:var(--r)}
+.pcard.has-order:active{transform:scale(.985)}
 .pricebox{display:inline-flex;align-items:baseline;gap:10px;margin:12px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;align-self:flex-start;box-shadow:var(--sh-1)}
-.pricebox .pl{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pricebox .pv{font-size:26px;font-weight:800;color:var(--brand-d);line-height:1}
-/* giá + 2 nút luôn nằm đáy thẻ, các thẻ trong 1 hàng thẳng hàng nhau */
+/* giá luôn nằm đáy thẻ, các thẻ trong 1 hàng thẳng hàng nhau */
 .pcard.has-order .pb p{margin-bottom:12px}
 .pcard.has-order .pricebox{margin-top:auto}
 .pcard.has-order .pricebox .pv{white-space:nowrap}
 @media (max-width:480px){.pcard.has-order .pricebox{padding:6px 10px;gap:6px}.pcard.has-order .pricebox .pv{font-size:22px}}
-@media (max-width:340px){.pcard.has-order .pricebox .pl{display:none}}
 .pcard .bh{display:flex;flex-direction:column;gap:3px;margin:10px 0 0;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink-2)}
 .pcard .bh span{display:flex;align-items:flex-start;gap:5px}
 .pcard .bh svg{width:14px;height:14px;flex:0 0 auto;margin-top:1px;color:var(--brand)}
-.zbtn.sm{margin:12px 0 0;width:100%;font-size:14.5px;padding:10px 12px}
-.pb .zbtn.sm + .pbtn{margin-top:10px}
 
 /* ═════════ NỀN MỜ TÔNG XANH "ELECTRIC" (04/10, bản CÂN BẰNG: mảng xanh MỜ nhưng ĐỨNG YÊN + thẻ kính mờ; KHÔNG tia sáng chạy, KHÔNG chuyển động nền) ═════════ */
 html{background:#F2F8F5}
