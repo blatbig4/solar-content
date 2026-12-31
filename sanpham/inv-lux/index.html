@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bộ giám sát inverter Luxpower từ xa qua WiFi | SOLAR CLOUD</title>
-<meta name="description" content="Bộ giám sát inverter Luxpower đọc qua dongle WiFi có sẵn, không đấu dây vào inverter. Xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD.">
+<title>Bộ giám sát inverter Luxpower, kết nối RS485 và WiFi | SOLAR CLOUD</title>
+<meta name="description" content="Bộ giám sát inverter Luxpower đọc bằng dây RS485 hoặc qua dongle WiFi, xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD. Kèm dây RS485.">
 <!-- SEO:BEGIN -->
 <link rel="canonical" href="https://solarcloud.io.vn/sanpham/inv-lux/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SOLAR CLOUD">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://solarcloud.io.vn/sanpham/inv-lux/">
-<meta property="og:title" content="Bộ giám sát inverter Luxpower từ xa qua WiFi">
-<meta property="og:description" content="Bộ giám sát inverter Luxpower đọc qua dongle WiFi có sẵn, không đấu dây vào inverter. Xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD.">
-<meta property="og:image" content="https://solarcloud.io.vn/huongdan/img/og-lux-app-2-sodo.jpg">
+<meta property="og:title" content="Bộ giám sát inverter Luxpower, kết nối RS485 và WiFi">
+<meta property="og:description" content="Bộ giám sát inverter Luxpower đọc bằng dây RS485 hoặc qua dongle WiFi, xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD. Kèm dây RS485.">
+<meta property="og:image" content="https://solarcloud.io.vn/sanpham/img/og-hop-c3v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sơ đồ dòng điện inverter Luxpower trên app SOLAR CLOUD">
+<meta property="og:image:alt" content="Bộ giám sát inverter Luxpower SOLAR CLOUD">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Bộ giám sát inverter Luxpower", "description": "Bộ giám sát inverter Luxpower đọc qua dongle WiFi có sẵn, không đấu dây vào inverter. Xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD.", "url": "https://solarcloud.io.vn/sanpham/inv-lux/", "image": ["https://solarcloud.io.vn/huongdan/img/og-lux-app-2-sodo.jpg", "https://solarcloud.io.vn/huongdan/img/lux-app-2-sodo.jpg"], "brand": {"@type": "Brand", "name": "SOLAR CLOUD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SOLAR CLOUD", "item": "https://solarcloud.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Sản phẩm", "item": "https://solarcloud.io.vn/sanpham/"}, {"@type": "ListItem", "position": 3, "name": "Bộ giám sát inverter Luxpower", "item": "https://solarcloud.io.vn/sanpham/inv-lux/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Bộ giám sát inverter Luxpower", "description": "Bộ giám sát inverter Luxpower đọc bằng dây RS485 hoặc qua dongle WiFi, xem điện mặt trời, pin, lưới, tải từ xa trên app SOLAR CLOUD. Kèm dây RS485.", "url": "https://solarcloud.io.vn/sanpham/inv-lux/", "image": ["https://solarcloud.io.vn/sanpham/img/og-hop-c3v3.jpg", "https://solarcloud.io.vn/sanpham/img/hop-c3v3-goc.webp"], "brand": {"@type": "Brand", "name": "SOLAR CLOUD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SOLAR CLOUD", "item": "https://solarcloud.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Sản phẩm", "item": "https://solarcloud.io.vn/sanpham/"}, {"@type": "ListItem", "position": 3, "name": "Bộ giám sát inverter Luxpower", "item": "https://solarcloud.io.vn/sanpham/inv-lux/"}]}]}</script>
 <!-- SEO:END -->
 <meta name="theme-color" content="#0E775E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/huongdan/guide.css?v=20261203">
+<link rel="stylesheet" href="/sanpham/hop-c3.css?v=20261231">
 <style>
 /* chú thích ảnh có số */
 .feat .new{display:inline-block;color:#fff;background:var(--phos);font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1;padding:4px 7px 3px;border-radius:5px;margin-left:4px;vertical-align:2px}
@@ -183,39 +184,55 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
 
   <div class="wrap">
     <div class="hero" style="padding-top:clamp(26px,4.5vw,40px)">
-      <h1>Bộ giám sát inverter Luxpower<br><span class="amp">xem inverter từ xa</span></h1>
-      <p class="lede">Đọc inverter <b>Luxpower</b> qua <b>dongle WiFi Luxpower</b> đang cắm sẵn — <b>không đấu dây vào inverter</b>, chỉ cần cắm nguồn 5V trong nhà. Cài WiFi bằng điện thoại là xem điện mặt trời, pin, lưới, tải trên app <b>SOLAR CLOUD</b> mọi lúc, mọi nơi.</p>
+      <h1>Bộ giám sát inverter Luxpower<br><span class="amp">kết nối RS485 và WiFi</span></h1>
+      <p class="lede">Giám sát inverter <b>Luxpower</b> qua WiFi, xem từ xa trên app <b>SOLAR CLOUD</b>. Đọc inverter bằng <b>dây RS485</b> hoặc qua <b>dongle WiFi</b> của máy.</p>
       <div class="badges">
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Không đấu dây vào inverter</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Đọc qua dongle WiFi</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Xem từ xa trên app</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dây RS485 hoặc dongle WiFi</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kèm dây RS485</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nguồn Type-C 5V hoặc DC 16–120V</span>
         <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cài bằng điện thoại</span>
       </div>
-      <div class="price"><span class="pl">Giá</span><span class="pv"><span class="gia"></span><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F7931A"/><circle cx="12" cy="12" r="11" fill="none" stroke="#D97C0B" stroke-width=".8"/><g transform="rotate(14 12 12)" fill="#fff"><path fill-rule="evenodd" d="M8.4 6.3h5.1c2.2 0 3.3 1.2 3.3 2.8 0 1.2-.7 2-1.7 2.3 1.4.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.7-3.9 3.7H8.4zm2.3 1.8v3.1h2.4c1 0 1.5-.6 1.5-1.6s-.5-1.5-1.5-1.5zm0 4.7v3.4h2.7c1.2 0 1.8-.7 1.8-1.7s-.6-1.7-1.8-1.7z"/><rect x="9.9" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="9.9" y="17.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="17.4" width="1.4" height="2.2" rx=".4"/></g></svg></span><span class="pn">1 inverter Luxpower</span></div>
+      <div class="price"><span class="pl">Giá</span><span class="pv"><span class="gia"></span><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F7931A"/><circle cx="12" cy="12" r="11" fill="none" stroke="#D97C0B" stroke-width=".8"/><g transform="rotate(14 12 12)" fill="#fff"><path fill-rule="evenodd" d="M8.4 6.3h5.1c2.2 0 3.3 1.2 3.3 2.8 0 1.2-.7 2-1.7 2.3 1.4.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.7-3.9 3.7H8.4zm2.3 1.8v3.1h2.4c1 0 1.5-.6 1.5-1.6s-.5-1.5-1.5-1.5zm0 4.7v3.4h2.7c1.2 0 1.8-.7 1.8-1.7s-.6-1.7-1.8-1.7z"/><rect x="9.9" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="4.4" width="1.4" height="2.2" rx=".4"/><rect x="9.9" y="17.4" width="1.4" height="2.2" rx=".4"/><rect x="12.3" y="17.4" width="1.4" height="2.2" rx=".4"/></g></svg></span><span class="pn">1 bộ xem 1 inverter</span></div>
       <div class="bh"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Bảo hành 12 tháng</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a4 4 0 1 1 0 8c-2.5 0-4-2-6-4s-3.5-4-6-4a4 4 0 1 0 0 8c2.5 0 4-2 6-4s3.5-4 6-4z"/></svg>Miễn phí phần mềm trọn đời</span></div>
       <div class="order"><a class="zbtn" href="https://zalo.me/0349897777" target="_blank" rel="noopener"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 4.2c-4.6 0-8.3 3.1-8.3 7 0 2.2 1.2 4.1 3.1 5.4l-.6 2.6c-.1.4.3.7.6.5l3-1.7c.7.1 1.4.2 2.2.2 4.6 0 8.3-3.1 8.3-7s-3.7-7-8.3-7z" fill="#0068FF"/><path d="M8.6 9h5.6l-5.3 5.4h5.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đặt hàng qua Zalo</span></a><span class="zphone">Zalo / điện thoại: 0349 897 777</span></div>
       <a class="jump" href="#caidat">Đã mua bộ giám sát Luxpower? <b>Xem hướng dẫn cài đặt ↓</b></a>
     </div>
 
-    <figure class="heroshot app"><img src="/huongdan/img/lux-app-2-sodo.jpg" width="820" height="903" style="border-radius:var(--r);box-shadow:var(--sh-2)" alt="App SOLAR CLOUD: sơ đồ điện mặt trời, pin, lưới, tải của inverter Luxpower"></figure>
-    <div class="figcap" style="margin-top:10px">Xem trên app SOLAR CLOUD: điện mặt trời, pin, lưới, tải chạy theo từng giây. <span style="opacity:.75">(Số liệu là ví dụ)</span></div>
+    <div class="prodshot hopshot"><img src="/sanpham/img/hop-c3v3-goc.webp" width="1400" height="1188" alt="Bộ giám sát inverter Luxpower: hộp đen nhỏ, 3 đèn ON, WIFI, LINK, cổng nguồn DC, cổng UART và cổng RS485"></div>
+    <div class="figcap" style="margin-top:10px">Hộp đặt cạnh inverter hoặc chỗ nào có WiFi nhà. Hộp có kèm dây RS485.</div>
 
-    <div class="ghead" style="margin-top:46px"><h2>Bộ giám sát làm gì?</h2><span class="gcount">nhìn sơ đồ là hiểu</span></div>
+    <div class="ghead" style="margin-top:56px"><h2>Tính năng</h2></div>
+    <ul class="feat">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Điện mặt trời PV1/PV2, pin, lưới, tải <b>cập nhật từng giây</b>.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Biểu đồ, thống kê theo <b>ngày, tháng, năm</b>. Báo lỗi inverter trên app.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Đọc bằng dây RS485</b>: không cần dongle. Dongle hỏng hoặc mất kết nối vẫn có số liệu.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Đọc qua dongle WiFi</b>: không đấu dây vào inverter, bộ giám sát tự dò dongle trong mạng nhà.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Chế độ Tự động</b>: có dây thì đọc dây, mất dây thì chuyển sang dongle.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Đổi WiFi, dò lại dongle, cập nhật phần mềm <b>từ xa</b> trên app.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mất điện, mất mạng: có lại là <b>tự nối lại</b>.</li>
+    </ul>
+
+    <figure class="heroshot app"><img src="/huongdan/img/lux-app-2-sodo.jpg" width="820" height="903" style="border-radius:var(--r);box-shadow:var(--sh-2)" alt="App SOLAR CLOUD: sơ đồ điện mặt trời, pin, lưới, tải của inverter Luxpower" loading="lazy"></figure>
+    <div class="figcap" style="margin-top:10px">Inverter Luxpower trên app SOLAR CLOUD. <span style="opacity:.75">(Số liệu là ví dụ)</span></div>
+
+    <div class="ghead" style="margin-top:56px"><h2>Chọn cách kết nối</h2></div>
     <div class="diag">
-      <svg viewBox="0 0 760 300" role="img" aria-label="Sơ đồ: inverter Luxpower có dongle WiFi vào WiFi nhà; bộ giám sát đọc inverter qua WiFi nhà rồi gửi lên SOLAR CLOUD; xem trên app">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Sơ đồ: bộ giám sát đọc inverter Luxpower bằng dây RS485 hoặc qua dongle WiFi trong WiFi nhà, rồi gửi lên SOLAR CLOUD để xem trên app">
         <rect class="bx" x="16" y="26" width="178" height="92" rx="14"/>
-        <text class="t1" x="34" y="62">Inverter Luxpower</text><text class="t2" x="34" y="84">SNA · LXP · GEN…</text>
+        <text class="t1" x="34" y="62">Inverter Luxpower</text><text class="t2" x="34" y="84">SNA · LXP · GEN</text>
         <rect class="dg" x="200" y="56" width="44" height="22" rx="6"/><text class="t2" x="200" y="102" style="font-size:11.5px">dongle WiFi</text>
         <rect class="bx" x="322" y="30" width="140" height="84" rx="14"/>
         <path class="ic" d="M366 58a36 36 0 0 1 52 0M374 67a24 24 0 0 1 36 0M382 76a12 12 0 0 1 20 0"/><circle cx="392" cy="84" r="3" fill="var(--phos-d)"/>
         <text class="t1" x="392" y="106" text-anchor="middle">WiFi nhà</text>
         <rect class="bx pri" x="312" y="186" width="160" height="92" rx="14"/>
-        <text class="t1" x="392" y="222" text-anchor="middle">Bộ giám sát</text><text class="t2" x="392" y="243" text-anchor="middle">đặt trong nhà</text><text class="t2" x="392" y="262" text-anchor="middle">nguồn 5V USB</text>
+        <text class="t1" x="392" y="222" text-anchor="middle">Bộ giám sát</text><text class="t2" x="392" y="243" text-anchor="middle">Type-C 5V hoặc</text><text class="t2" x="392" y="262" text-anchor="middle">DC 16–120V</text>
         <rect class="bx pri" x="560" y="30" width="184" height="84" rx="14"/>
         <text class="t1" x="652" y="68" text-anchor="middle">SOLAR CLOUD</text><text class="t2" x="652" y="90" text-anchor="middle">máy chủ, lưu lịch sử</text>
         <rect class="bx" x="560" y="186" width="184" height="92" rx="14"/>
         <text class="t1" x="652" y="224" text-anchor="middle">App</text><text class="t2" x="652" y="246" text-anchor="middle">Android · iPhone · máy tính</text>
         <path class="wf" d="M244 67 C 282 67, 296 72, 322 72"/>
+        <path class="day" d="M105 118 L 105 232 L 312 232"/>
+        <text class="tl" x="120" y="222">hoặc dây RS485</text>
         <path class="wf" d="M392 114 L 392 186"/>
         <path class="net" d="M462 72 L 560 72"/>
         <path class="net" d="M652 114 L 652 186"/>
@@ -225,119 +242,143 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
         <text class="t2" x="662" y="156">xem từ xa</text>
       </svg>
     </div>
-    <div class="figcap" style="margin-top:10px">Bộ giám sát đọc inverter qua <b>dongle WiFi Luxpower</b> (cùng WiFi nhà) rồi gửi lên <b>SOLAR CLOUD</b> để xem từ xa.</div>
-
-    <div class="intro">
-      <p>Muốn biết điện mặt trời đang làm được bao nhiêu, pin còn bao nhiêu %, nhà đang dùng bao nhiêu — bình thường phải ra tận inverter xem màn hình máy, hoặc mở app hãng.</p>
-      <p>Cắm bộ giám sát vào nguồn 5V trong nhà, cài WiFi bằng điện thoại — từ đó mở app <b>SOLAR CLOUD</b> là thấy hết, ở nhà hay đi xa đều được.</p>
-    </div>
-
-    <div class="ghead" style="margin-top:56px"><h2>Làm được gì?</h2><span class="gcount">đầy đủ tính năng</span></div>
-    <ul class="feat">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Không đấu dây vào inverter</b>: đọc qua dongle WiFi Luxpower có sẵn, chỉ cần cắm nguồn 5V.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Trên app SOLAR CLOUD: điện mặt trời PV1/PV2, pin, lưới, tải cập nhật <b>từng giây</b>; biểu đồ, thống kê <b>ngày · tháng · năm</b>; báo lỗi inverter.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Tự dò dongle</b> trong mạng nhà; mất kết nối thì <b>tự dò lại đúng dongle</b> theo serial.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cài WiFi, dongle bằng <b>điện thoại</b> qua trang <code>192.168.4.1</code> — WiFi cài đặt luôn bật.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><b>Từ xa</b> trên app: đổi WiFi, dò lại dongle, cập nhật phần mềm, khởi động lại; nhiều thiết bị chung một tài khoản.</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mất điện, mất mạng: có lại là <b>tự nối lại</b>.</li>
-    </ul>
+    <div class="figcap" style="margin-top:10px">Bộ giám sát đọc inverter bằng <b>dây RS485</b> hoặc qua <b>dongle WiFi</b>, rồi gửi số liệu lên <b>SOLAR CLOUD</b>.</div>
+    <div class="wtw"><table class="wt wcmp">
+      <thead><tr><th></th><th>Dây RS485</th><th>Dongle WiFi</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Đấu dây vào inverter</th><td data-l="Dây RS485"><span>2 dây A, B, dây có kèm trong hộp</span></td><td data-l="Dongle WiFi"><span>Không</span></td></tr>
+        <tr><th scope="row">Cần dongle Luxpower</th><td data-l="Dây RS485"><span>Không</span></td><td data-l="Dongle WiFi"><span>Có, đã vào WiFi nhà</span></td></tr>
+        <tr><th scope="row">Vị trí đặt</th><td data-l="Dây RS485"><span>Gần inverter</span></td><td data-l="Dongle WiFi"><span>Chỗ nào có WiFi nhà</span></td></tr>
+        <tr><th scope="row">Hợp với</th><td data-l="Dây RS485"><span>Máy không có dongle, dongle hay mất kết nối</span></td><td data-l="Dongle WiFi"><span>Muốn lắp nhanh, không đụng vào inverter</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="secp">Cả hai cách đều cần <b>WiFi nhà 2.4GHz</b> để đưa số liệu lên app.</p>
 
     <div class="compat" id="tuongthich">
-      <h3>Dùng được với inverter Luxpower nào?</h3>
-      <p>Các dòng <b>inverter hybrid Luxpower</b> có <b>dongle WiFi Luxpower</b>. Bộ giám sát đọc số liệu qua dongle nên không phụ thuộc công suất inverter. Mỗi bộ xem <b>1 inverter</b>.</p>
-      <div class="cgrp"><span class="cg">Hybrid · Eco-hybrid (dòng SNA)</span><div class="chips">
-        <span class="chip">SNA 3000</span><span class="chip">SNA 5000</span><span class="chip">SNA 6000</span><span class="chip">SNA PRO 3–6.5K</span><span class="chip">SNA 12K</span><span class="chip">SNA 14K</span><span class="chip">SNA2-EU-LT 10–14K</span>
+      <h3>Inverter dùng được</h3>
+      <div class="cgrp"><span class="cg">Dây RS485</span><div class="chips">
+        <span class="chip">SNA 3000–6000</span><span class="chip">LXP 3–6K <small>(công tắc gạt màu xanh)</small></span><span class="chip">LXP-LB-EU 12K</span>
       </div></div>
-      <div class="cgrp"><span class="cg">Hybrid hoà lưới 1 pha (dòng LXP · GEN)</span><div class="chips">
-        <span class="chip">LXP 3–6K</span><span class="chip">LXP-LB-EU 12K</span><span class="chip">GEN 3–6K</span><span class="chip">GEN 7–10K</span><span class="chip">GEN2-LB-EU 3–6K</span><span class="chip">GEN2-LB-EU 7–14K</span><span class="chip">GEN3-LB-EU 3–8K</span><span class="chip">GEN PRO-LB-EU 8–12K</span>
+      <div class="cgrp"><span class="cg">Dongle WiFi · các dòng hybrid có dongle WiFi của hãng</span><div class="chips">
+        <span class="chip">SNA</span><span class="chip">SNA PRO</span><span class="chip">LXP</span><span class="chip">GEN</span>
       </div></div>
       <div class="cgrp"><span class="cg">Cần thêm</span><div class="chips">
-        <span class="chip">Dongle WiFi Luxpower <small>(đã vào WiFi nhà)</small></span><span class="chip">WiFi nhà 2.4GHz</span><span class="chip">Nguồn 5V USB</span>
+        <span class="chip">WiFi nhà 2.4GHz</span><span class="chip">Nguồn Type-C 5V hoặc DC 16–120V</span>
       </div></div>
-      <p class="cnote">…và các dòng hybrid Luxpower khác dùng dongle WiFi Luxpower. Chưa chắc máy nhà bạn dùng được không? Nhắn Zalo <b>tên model trên tem inverter</b> để được kiểm tra.</p>
+      <p class="cnote"><b>SNA PRO</b> dùng dongle WiFi. Model khác muốn đi dây RS485: nhắn Zalo <a href="https://zalo.me/0349897777" target="_blank" rel="noopener"><b>0349 897 777</b></a> tên model trên tem inverter để được kiểm tra cổng trước.</p>
     </div>
 
     <!-- ═════════ HƯỚNG DẪN CÀI ĐẶT ═════════ -->
     <div class="kband" id="caidat">
       <span class="kk">Hướng dẫn cài đặt bộ giám sát Luxpower</span>
-      <h2>Lắp đặt trong 10 phút</h2>
-      <p>Đã nhận hàng? Làm theo các bước dưới đây — <b>chỉ cần điện thoại</b>, không cần máy tính.</p>
-      <nav class="ktoc"><a href="#chuanbi">Chuẩn bị</a><a href="#b1">1 · Cắm nguồn</a><a href="#b2">2 · WiFi nhà</a><a href="#b3">3 · Dongle</a><a href="#b4">4 · Device ID</a><a href="#b5">5 · Vào app</a><a href="#b6">6 · Đèn &amp; nút</a><a href="#suco">Sự cố</a></nav>
+      <h2>Lắp đặt và cài đặt</h2>
+      <p>Chỉ cần điện thoại, không cần máy tính.</p>
+      <nav class="ktoc"><a href="#chuanbi">Chuẩn bị</a><a href="#b1">1 · Dây RS485</a><a href="#b2">2 · Nguồn</a><a href="#b3">3 · WiFi nhà</a><a href="#b4">4 · Cách đọc</a><a href="#b5">5 · Vào app</a><a href="#b6">6 · Đèn và nút</a><a href="#suco">Sự cố</a><a href="#hopcu">Hộp đời cũ</a></nav>
     </div>
 
     <div class="prep" id="chuanbi">
       <h2>Cần chuẩn bị</h2>
       <ul>
-        <li><span class="ix mono">01</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Bộ giám sát</b> và <b>nguồn 5V USB</b> (cục sạc điện thoại là được).</div></li>
-        <li><span class="ix mono">02</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Inverter Luxpower có <b>dongle WiFi Luxpower</b> đã cắm và <b>đã vào WiFi nhà</b> (xem được trên app hãng là đã vào).</div></li>
-        <li><span class="ix mono">03</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>WiFi nhà 2.4GHz</b> + mật khẩu. <em>Bộ giám sát không bắt được WiFi 5GHz.</em></div></li>
-        <li><span class="ix mono">04</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Điện thoại</b> để cài đặt và xem app SOLAR CLOUD.</div></li>
+        <li><span class="ix mono">01</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Bộ giám sát</b> và <b>dây RS485</b> kèm trong hộp.</div></li>
+        <li><span class="ix mono">02</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Nguồn</b>: củ sạc Type-C 5V, hoặc nguồn DC 16–120V từ pin lưu trữ.</div></li>
+        <li><span class="ix mono">03</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>WiFi nhà 2.4GHz</b> và mật khẩu. <em>Bộ giám sát không bắt được WiFi 5GHz.</em></div></li>
+        <li><span class="ix mono">04</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Đọc bằng dây: <b>đầu mạng RJ45</b> để cắm vào inverter. Đọc qua dongle: <b>dongle WiFi Luxpower</b> đã vào WiFi nhà.</div></li>
       </ul>
     </div>
 
     <div class="sec" id="b1">
       <div class="rail"></div>
       <div class="snum">1</div>
-      <div class="sechd"><div class="st">Trong nhà</div><h2>Cắm nguồn</h2></div>
+      <div class="sechd"><div class="st">Đọc qua dongle WiFi thì bỏ qua bước này</div><h2>Đấu dây RS485</h2></div>
+      <p class="secp">Hộp có cổng RS485 2 chân, nhìn vào mặt cắm dây: <b>trái là A, phải là B</b>. Nối A với A, B với B.</p>
+    <div class="wtw"><table class="wt ">
+      <thead><tr><th>Inverter</th><th>Cổng trên inverter</th><th>A</th><th>B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SNA 3000–6000</th><td data-l="Cổng trên inverter"><span>RJ45 ghi <b>MPPT485/CT</b></span></td><td data-l="A"><span>chân 8 (nâu)</span></td><td data-l="B"><span>chân 7 (trắng nâu)</span></td></tr>
+        <tr><th scope="row">LXP 3–6K, gạt màu <b>xanh</b></th><td data-l="Cổng trên inverter"><span>RJ45 ghi <b>CT&amp;METER</b></span></td><td data-l="A"><span>chân 4 (xanh dương)</span></td><td data-l="B"><span>chân 3 (trắng xanh lá)</span></td></tr>
+        <tr><th scope="row">LXP-LB-EU 12K</th><td data-l="Cổng trên inverter"><span>RJ45 ghi <b>INV485</b></span></td><td data-l="A"><span>chân 2 (cam)</span></td><td data-l="B"><span>chân 1 (trắng cam)</span></td></tr>
+        <tr><th scope="row">LXP-LB-EU 12K, không lắp đồng hồ điện</th><td data-l="Cổng trên inverter"><span>Cọc <b>Meter</b></span></td><td data-l="A"><span>485A</span></td><td data-l="B"><span>485B</span></td></tr>
+      </tbody>
+    </table></div>
+      <p class="secp">Màu dây theo đầu mạng bấm chuẩn <b>T568B</b>. Cầm đầu RJ45 nhìn mặt có chân đồng, lẫy ở phía sau: chân 1 ở bên trái.</p>
+      <div class="fig">
+        <div class="figtag"><span class="n">HÌNH 1</span><span>Đấu dây RS485 với inverter Luxpower</span><span class="rule"></span></div>
+        <div class="plate"><a class="to" href="/sanpham/img/rs485-lux.webp" target="_blank" rel="noopener"><img src="/sanpham/img/rs485-lux.webp" width="1800" height="1720" alt="Đấu dây RS485: cổng RS485 của hộp nối với đầu RJ45 của inverter Luxpower SNA, LXP 3–6K, LXP-LB-EU 12K" loading="lazy"></a></div>
+      </div>
       <ol class="steps">
-        <li>Cắm bộ giám sát vào <b>nguồn 5V USB</b> (cục sạc điện thoại). Đặt trong nhà, <b>chỗ sóng WiFi nhà tốt</b> — không cần đặt gần inverter.</li>
-        <li>Đèn báo <b>chớp nhanh</b> = chưa có WiFi — bình thường lúc mới lắp (bảng đèn ở <a href="#b6">bước 6</a>).</li>
+        <li><b>Tắt inverter và ngắt nguồn</b> trước khi mở nắp khoang đấu dây.</li>
+        <li>Lấy <b>dây RS485 kèm hộp</b>: một đầu cắm vào cổng RS485 của hộp, đầu kia vào đúng 2 chân <b>A</b> và <b>B</b> của đầu RJ45 theo bảng. Các chân còn lại bỏ trống.</li>
+        <li>Cắm đầu RJ45 vào đúng cổng trên inverter.</li>
+        <li>Cấp nguồn cho hộp (bước 2) rồi bật lại inverter.</li>
       </ol>
+      <div class="note warn"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div class="bd"><span class="tt">Không cắm vào cổng pin</span>Cổng <b>CAN/RS485, Battery</b> dành cho BMS của pin.</div></div>
+      <div class="note info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/></svg></div><div class="bd"><span class="tt">Xem trước khi cắm</span><ul class="nl"><li><b>SNA và LXP 3–6K</b> đang dùng kẹp dòng CT hoặc đồng hồ điện ở cổng này: phải giữ nguyên các dây đó. Nhắn Zalo để được hướng dẫn đấu chung.</li><li><b>LXP 3–6K</b>: nhìn công tắc gạt 2 nấc cạnh cổng CT&amp;METER. Màu xanh thì dùng được dây RS485, màu đỏ thì dùng dongle WiFi.</li><li><b>LXP-LB-EU 12K</b>: cổng INV485 chung đường với dongle WiFi, dùng cổng này thì rút dongle ra.</li></ul></div></div>
     </div>
 
     <div class="sec" id="b2">
       <div class="rail"></div>
       <div class="snum">2</div>
-      <div class="sechd"><div class="st">Bằng điện thoại</div><h2>Nối WiFi nhà</h2></div>
-      <ol class="steps">
-        <li>Vào <b>Cài đặt › WiFi</b> của điện thoại → chọn WiFi <code>INVLUX-xxxxxxxxxx</code> (INVLUX- kèm <b>10 số</b> ID của bộ giám sát) → nhập mật khẩu <code>123456789</code>.<div class="hint">Điện thoại báo “WiFi không có internet” → chọn <b>Vẫn kết nối</b> / <b>Giữ kết nối</b>.</div></li>
-        <li>Trang cài đặt <b>tự mở</b>. Nếu không → mở trình duyệt, gõ <code>192.168.4.1</code>.</li>
-        <li>Thẻ <b>Kết nối WiFi</b> tự mở khi chưa có WiFi → bấm <b>Dò WiFi xung quanh</b> → chạm <b>WiFi nhà</b> → nhập <b>Mật khẩu</b> → <b>Lưu &amp; kết nối</b>.</li>
-        <li>Trang báo <b>“Đã kết nối … · IP …”</b> là xong. Đèn báo chuyển sang <b>sáng đứng</b> khi đã lên SOLAR CLOUD.</li>
-      </ol>
-      <div class="fig">
-        <div class="figtag"><span class="n">HÌNH 2</span><span>Trang 192.168.4.1 · thẻ Kết nối WiFi</span><span class="rule"></span></div>
-        <div class="plate annoplate stack">
-          <a class="anno web" href="/huongdan/img/lux-ap-wifi.webp" target="_blank" rel="noopener"><img src="/huongdan/img/lux-ap-wifi.webp" width="962" height="1192" alt="Trang 192.168.4.1 thẻ Kết nối WiFi: nút Dò WiFi xung quanh, danh sách WiFi, mật khẩu, Lưu và kết nối" loading="lazy"><span class="pin" style="left:3.95%;top:17.28%">1</span><span class="pin" style="left:3.95%;top:26.01%">2</span><span class="pin" style="left:3.95%;top:75.08%">3</span><span class="pin" style="left:3.95%;top:84.06%">4</span></a>
-          <ol class="legend"><li><span class="pin">1</span><div><b>Dò WiFi xung quanh</b>.</div></li><li><span class="pin">2</span><div>Chạm <b>WiFi nhà</b> trong danh sách — tên tự điền vào ô <b>Tên WiFi</b>.</div></li><li><span class="pin">3</span><div>Nhập <b>mật khẩu</b> (bấm <b>Hiện</b> để xem lại).</div></li><li><span class="pin">4</span><div><b>Lưu &amp; kết nối</b>.</div></li></ol>
-        </div>
+      <div class="sechd"><div class="st">Chọn 1 trong 2 cách</div><h2>Cấp nguồn</h2></div>
+      <div class="duo">
+        <figure class="dcard"><a href="/sanpham/img/hop-c3v3-typec.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-c3v3-typec.webp" width="1400" height="700" alt="Cổng nguồn Type-C 5V ở cạnh hộp" loading="lazy"></a><figcaption><b>Type-C 5V</b>: củ sạc điện thoại hoặc cổng USB 5V.</figcaption></figure>
+        <figure class="dcard"><a href="/sanpham/img/hop-c3v3-jack.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-c3v3-jack.webp" width="1400" height="700" alt="Mặt cắm dây của hộp: cổng nguồn DC, cổng UART 6 chân, cổng RS485" loading="lazy"></a><figcaption><b>DC 16–120V</b>: lấy từ pin lưu trữ, cắm vào cổng DC (cổng ngoài cùng bên trái).</figcaption></figure>
       </div>
-      <div class="note warn"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div class="bd"><span class="tt">WiFi 2.4GHz</span>Bộ giám sát chỉ bắt được WiFi <b>2.4GHz</b>. Trang báo <b>“Chưa kết nối được — kiểm tra mật khẩu / sóng WiFi”</b> thì nhập lại mật khẩu, hoặc tách riêng WiFi 2.4GHz trong cài đặt modem.</div></div>
+      <div class="note warn"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div class="bd"><span class="tt">Nguồn DC đúng cực</span>Nhìn vào mặt cắm dây: chân trái là <b>−</b>, chân phải là <b>+</b>.</div></div>
+      <div class="fig">
+        <div class="figtag"><span class="n">HÌNH 2</span><span>Sơ đồ các cổng trên hộp</span><span class="rule"></span></div>
+        <div class="plate"><a class="to" href="/sanpham/img/hop-c3v3-so-do.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-c3v3-so-do.webp" width="1660" height="1998" alt="Sơ đồ cắm dây của hộp: Type-C 5V, nguồn DC 16–120V, UART 6 chân, RS485" loading="lazy"></a></div>
+        <div class="figcap">Chạm vào hình để xem lớn.</div>
+      </div>
     </div>
 
     <div class="sec" id="b3">
       <div class="rail"></div>
       <div class="snum">3</div>
-      <div class="sechd"><div class="st">Trên trang 192.168.4.1</div><h2>Kết nối dongle Luxpower</h2></div>
+      <div class="sechd"><div class="st">Chọn 1 trong 2 cách</div><h2>Nối WiFi nhà</h2></div>
+      <h3 class="subh"><span>Cách 1</span>App SOLAR CLOUD, điện thoại Android</h3>
       <ol class="steps">
-        <li>Kiểm tra <b>dongle WiFi Luxpower</b> đã vào <b>cùng WiFi nhà</b> với bộ giám sát.</li>
-        <li>Có WiFi là bộ giám sát <b>tự dò</b> dongle trong mạng nhà. Thấy dongle thì đầu trang hiện <b>Đang nhận số liệu</b> (hình 4) — sang bước 4.</li>
-        <li>Chưa thấy → mở thẻ <b>Kết nối inverter</b> → bấm <b>Dò dongle trong mạng</b> (1–3 phút) → chạm đúng dongle trong danh sách.</li>
-        <li>Dò không ra → <b>Nhập IP dongle</b> → <b>Lưu</b>. Hoặc nhập <b>Serial dongle / inverter</b> (10 ký tự trên tem) → <b>Lưu serial</b>.</li>
+        <li>Mở app <b>SOLAR CLOUD</b>, đăng nhập, bấm <b>Thêm thiết bị</b>, chọn tab <b>Quét thiết bị ở gần</b>.</li>
+        <li>Chạm đúng máy có <b>ID 10 số</b> của hộp, chọn <b>WiFi nhà</b>, nhập mật khẩu, bấm <b>Kết nối &amp; thêm vào tài khoản</b>.<div class="hint">Hộp mới, chưa có WiFi là tự bật Bluetooth (tên <code>SC-INVLUX-…</code>). <a href="/huongdan/them-thiet-bi-quet-gan/">Xem hướng dẫn có hình</a>.</div></li>
+      </ol>
+      <h3 class="subh"><span>Cách 2</span>Trình duyệt, dùng cho iPhone và máy tính</h3>
+      <ol class="steps">
+        <li>Vào <b>Cài đặt › WiFi</b> của điện thoại, chọn WiFi <code>INVLUX-xxxxxxxxxx</code>, nhập mật khẩu <code>123456789</code>.<div class="hint">Điện thoại báo “WiFi không có internet” thì chọn <b>Vẫn kết nối</b> / <b>Giữ kết nối</b>.</div></li>
+        <li>Mở trình duyệt, gõ <code>192.168.4.1</code>.</li>
+        <li>Mở thẻ <b>Kết nối WiFi</b>, bấm <b>Dò WiFi xung quanh</b>, chọn <b>WiFi nhà</b>, nhập mật khẩu, bấm <b>Lưu &amp; kết nối</b>.</li>
       </ol>
       <div class="fig">
-        <div class="figtag"><span class="n">HÌNH 3</span><span>Trang 192.168.4.1 · thẻ Kết nối inverter</span><span class="rule"></span></div>
+        <div class="figtag"><span class="n">HÌNH 3</span><span>Trang 192.168.4.1 · thẻ Kết nối WiFi</span><span class="rule"></span></div>
         <div class="plate annoplate stack">
-          <a class="anno web" href="/huongdan/img/lux-ap-dongle.webp" target="_blank" rel="noopener"><img src="/huongdan/img/lux-ap-dongle.webp" width="962" height="1122" alt="Trang 192.168.4.1 thẻ Kết nối inverter: nút Dò dongle trong mạng, danh sách dongle, ô nhập IP dongle, ô serial dongle và inverter" loading="lazy"><span class="pin" style="left:3.95%;top:18.18%">1</span><span class="pin" style="left:3.95%;top:33.65%">2</span><span class="pin" style="left:6.24%;top:62.25%">3</span><span class="pin" style="left:6.24%;top:75.98%">4</span><span class="pin" style="left:6.24%;top:85.70%">5</span></a>
-          <ol class="legend"><li><span class="pin">1</span><div><b>Dò dongle trong mạng</b>.</div></li><li><span class="pin">2</span><div>Chạm đúng dongle — dongle đang đọc ghi <b>Đang dùng</b>.</div></li><li><span class="pin">3</span><div>Dò không ra: <b>Nhập IP dongle</b> → <b>Lưu</b>.</div></li><li><span class="pin">4</span><div>Hoặc <b>Serial dongle</b> / <b>Serial inverter</b> trên tem (10 ký tự).</div></li><li><span class="pin">5</span><div><b>Lưu serial</b>.</div></li></ol>
+          <a class="anno web" href="/sanpham/img/hop-ap-wifi.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-ap-wifi.webp" width="938" height="1156" alt="Trang 192.168.4.1, thẻ Kết nối WiFi: nút dò WiFi, danh sách WiFi, ô mật khẩu, nút Lưu và kết nối" loading="lazy"><span class="pin" style="left:4.48%;top:18.17%">1</span><span class="pin" style="left:4.48%;top:27.43%">2</span><span class="pin" style="left:4.48%;top:70.71%">3</span><span class="pin" style="left:4.48%;top:80.48%">4</span><span class="pin" style="left:4.48%;top:90.35%">5</span></a>
+          <ol class="legend"><li><span class="pin">1</span><div>Bấm <b>Dò WiFi xung quanh</b>.</div></li><li><span class="pin">2</span><div>Chạm <b>WiFi nhà</b> trong danh sách.</div></li><li><span class="pin">3</span><div>Nhập <b>mật khẩu</b> WiFi.</div></li><li><span class="pin">4</span><div>Bấm <b>Lưu &amp; kết nối</b>.</div></li><li><span class="pin">5</span><div><b>Cài qua app</b>: bật lại Bluetooth để cài bằng app Android.</div></li></ol>
         </div>
       </div>
-      <div class="note info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/></svg></div><div class="bd"><span class="tt">Dongle phải cùng WiFi nhà</span>Bộ giám sát chỉ thấy dongle khi <b>dongle Luxpower và bộ giám sát ở cùng một WiFi nhà</b>. Không dò được thì kiểm tra dongle đã lên WiFi chưa (app hãng có số liệu), hoặc nhập <b>IP dongle</b> bằng tay.</div></div>
+      <div class="note warn"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><div class="bd"><span class="tt">WiFi 2.4GHz</span>Bộ giám sát chỉ bắt được WiFi <b>2.4GHz</b>. Không nối được thì kiểm tra lại mật khẩu, hoặc tách riêng WiFi 2.4GHz trong cài đặt modem.</div></div>
     </div>
 
     <div class="sec" id="b4">
       <div class="rail"></div>
       <div class="snum">4</div>
-      <div class="sechd"><div class="st">Trên trang 192.168.4.1</div><h2>Ghi lại Device ID 10 số</h2></div>
+      <div class="sechd"><div class="st">Trên trang 192.168.4.1</div><h2>Chọn cách đọc inverter</h2></div>
       <ol class="steps">
-        <li>Khung <b>THÔNG TIN THIẾT BỊ</b>: dòng <b>ID</b> là Device ID <b>10 số</b> — bấm <b>Sao chép</b> để chép.</li>
-        <li>Tên WiFi bộ giám sát phát ra cũng chứa ID: <code>INVLUX-</code> + 10 số.</li>
+        <li>Mở thẻ <b>Kết nối inverter</b>, xem mục <b>Đọc inverter bằng</b>.</li>
+        <li><b>Tự động</b>: để sẵn, dùng được cho cả hai cách.</li>
+        <li><b>Dây RS485</b>: chỉ đọc qua dây. Địa chỉ RS485 để <b>1</b>, chỉ đổi khi inverter đã đặt số khác.</li>
+        <li><b>Dongle WiFi</b>: chỉ đọc qua dongle. Bấm <b>Dò dongle trong mạng</b> rồi chọn đúng dongle.</li>
+        <li>Đầu trang hiện <b>Đang nhận số liệu</b> là xong.</li>
       </ol>
       <div class="fig">
-        <div class="figtag"><span class="n">HÌNH 4</span><span>Trang 192.168.4.1 · trạng thái &amp; Device ID</span><span class="rule"></span></div>
+        <div class="figtag"><span class="n">HÌNH 4</span><span>Trang 192.168.4.1 · thẻ Kết nối inverter</span><span class="rule"></span></div>
         <div class="plate annoplate stack">
-          <a class="anno web" href="/huongdan/img/lux-ap-top.webp" target="_blank" rel="noopener"><img src="/huongdan/img/lux-ap-top.webp" width="962" height="540" alt="Đầu trang 192.168.4.1: trạng thái Đang nhận số liệu, ô WiFi, ô SOLAR CLOUD, ID thiết bị 10 số và nút Sao chép" loading="lazy"><span class="pin" style="left:69.16%;top:11.57%">1</span><span class="pin" style="left:2.49%;top:58.75%">2</span><span class="pin" style="left:50.83%;top:58.75%">3</span><span class="pin" style="left:4.37%;top:92.13%">4</span><span class="pin" style="left:75.39%;top:92.13%">5</span></a>
-          <ol class="legend"><li><span class="pin">1</span><div><b>Đang nhận số liệu</b> = đã đọc được inverter.</div></li><li><span class="pin">2</span><div><b>WiFi</b> nhà đang nối, độ mạnh sóng.</div></li><li><span class="pin">3</span><div><b>SOLAR CLOUD · Đã kết nối</b> = app đã có số liệu.</div></li><li><span class="pin">4</span><div><b>ID</b> 10 số — dùng ở bước 5.</div></li><li><span class="pin">5</span><div><b>Sao chép</b> ID.</div></li></ol>
+          <a class="anno web" href="/sanpham/img/hop-ap-lux-inv.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-ap-lux-inv.webp" width="938" height="1490" alt="Thẻ Kết nối inverter: chọn Tự động, Dây RS485 hoặc Dongle WiFi; địa chỉ RS485; nút Dò dongle trong mạng; ô nhập IP và serial dongle" loading="lazy"><span class="pin" style="left:4.48%;top:16.72%">1</span><span class="pin" style="left:4.48%;top:37.03%">2</span><span class="pin" style="left:4.48%;top:47.57%">3</span><span class="pin" style="left:4.48%;top:59.42%">4</span><span class="pin" style="left:6.82%;top:72.71%">5</span><span class="pin" style="left:6.82%;top:83.32%">6</span></a>
+          <ol class="legend"><li><span class="pin">1</span><div><b>Đọc inverter bằng</b>: Tự động, Dây RS485 hoặc Dongle WiFi.</div></li><li><span class="pin">2</span><div><b>Địa chỉ RS485</b> của inverter, thường là 1.</div></li><li><span class="pin">3</span><div><b>Dò dongle trong mạng</b>.</div></li><li><span class="pin">4</span><div>Chạm vào dongle tìm được để chọn.</div></li><li><span class="pin">5</span><div>Dò không ra: nhập <b>IP dongle</b>.</div></li><li><span class="pin">6</span><div>Hoặc nhập <b>serial 10 ký tự</b> trên tem dongle, inverter.</div></li></ol>
+        </div>
+      </div>
+      <div class="fig">
+        <div class="figtag"><span class="n">HÌNH 5</span><span>Trang 192.168.4.1 · trạng thái và ID</span><span class="rule"></span></div>
+        <div class="plate annoplate stack">
+          <a class="anno web" href="/sanpham/img/hop-ap-lux-top.webp" target="_blank" rel="noopener"><img src="/sanpham/img/hop-ap-lux-top.webp" width="962" height="559" alt="Đầu trang 192.168.4.1 của bộ giám sát Luxpower: Đang nhận số liệu, cách kết nối, WiFi, SOLAR CLOUD, ID 10 số" loading="lazy"><span class="pin" style="left:69.58%;top:11.27%">1</span><span class="pin" style="left:51.04%;top:33.94%">2</span><span class="pin" style="left:2.91%;top:57.47%">3</span><span class="pin" style="left:51.04%;top:57.47%">4</span><span class="pin" style="left:5.2%;top:90.52%">5</span><span class="pin" style="left:78.3%;top:90.52%">6</span></a>
+          <ol class="legend"><li><span class="pin">1</span><div><b>Đang nhận số liệu</b>: đã đọc được inverter.</div></li><li><span class="pin">2</span><div>Đang đọc bằng <b>đường nào</b>.</div></li><li><span class="pin">3</span><div>WiFi nhà đang nối.</div></li><li><span class="pin">4</span><div><b>Đã kết nối</b>: app đã có số liệu.</div></li><li><span class="pin">5</span><div><b>ID 10 số</b> để thêm vào app.</div></li><li><span class="pin">6</span><div><b>Sao chép</b> ID.</div></li></ol>
         </div>
       </div>
     </div>
@@ -357,43 +398,73 @@ kbd.k{display:inline-block;min-width:1.7em;padding:0 6px;border:1px solid var(--
 </aside><script>if(window.Capacitor)document.currentScript.previousElementSibling.hidden=true</script>
 <!-- APPGET:END -->
       <ol class="steps">
-        <li>Điện thoại về <b>WiFi nhà</b> hoặc <b>4G</b>.</li>
-        <li>Vào <a href="/"><code>solarcloud.io.vn</code></a> → <b>Đăng ký</b> bằng email + mật khẩu → đăng nhập.</li>
-        <li>Vào tab <b>Thiết bị</b> → <b>Thêm thiết bị</b> → nhập <b>Device ID 10 số</b> (bước 4).</li>
-        <li>Chạm vào thiết bị vừa thêm để xem điện mặt trời, pin, lưới, tải, biểu đồ và số điện theo ngày · tháng · năm.</li>
+        <li>Đã cài bằng app Android ở bước trước thì máy đã vào tài khoản, bỏ qua bước này.</li>
+        <li>Điện thoại về <b>WiFi nhà</b> hoặc <b>4G</b>, vào <a href="/"><code>solarcloud.io.vn</code></a>, đăng ký bằng email rồi đăng nhập.</li>
+        <li>Vào tab <b>Thiết bị</b>, bấm <b>Thêm thiết bị</b>, nhập <b>ID 10 số</b> ghi ở đầu trang 192.168.4.1.</li>
+        <li>Chạm vào thiết bị vừa thêm để xem điện mặt trời, pin, lưới, tải, biểu đồ và số điện theo ngày, tháng, năm.</li>
       </ol>
     </div>
 
     <div class="sec" id="b6">
       <div class="rail"></div>
       <div class="snum">6</div>
-      <div class="sechd"><div class="st">Trên bộ giám sát</div><h2>Đèn báo &amp; nút BOOT</h2></div>
-      <div class="rtab set led">
-        <div class="rrow"><span class="rk">Sáng đứng</span><span>Đã vào WiFi nhà và đã lên <b>SOLAR CLOUD</b> — chạy bình thường.</span></div>
-        <div class="rrow"><span class="rk">Chớp chậm</span><span>Đã vào WiFi nhà nhưng <b>chưa lên SOLAR CLOUD</b> — kiểm tra modem có internet.</span></div>
-        <div class="rrow"><span class="rk">Chớp nhanh</span><span><b>Chưa vào WiFi nhà</b> — làm bước 2.</span></div>
-        <div class="rrow"><span class="rk">Giữ BOOT 5 giây</span><span><b>Xoá WiFi đã lưu</b> (đèn chớp nhanh một loạt). WiFi cài đặt <code>INVLUX-…</code> vẫn bật — làm lại bước 2 để nối WiFi mới.</span></div>
-      </div>
+      <div class="sechd"><div class="st">Trên bộ giám sát</div><h2>Đèn và nút</h2></div>
+    <div class="wtw"><table class="wt led3">
+      <thead><tr><th>Đèn</th><th>Sáng đứng</th><th>Chớp</th><th>Tắt</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ON</th><td data-l="Sáng đứng"><span>Có nguồn</span></td><td data-l="Chớp"></td><td data-l="Tắt"><span>Mất nguồn</span></td></tr>
+        <tr><th scope="row">WIFI</th><td data-l="Sáng đứng"><span>Đã lên SOLAR CLOUD</span></td><td data-l="Chớp"><span>Chậm: có WiFi, chưa có internet<br>Đôi: đang chờ cài WiFi bằng app</span></td><td data-l="Tắt"><span>Chưa có WiFi</span></td></tr>
+        <tr><th scope="row">LINK</th><td data-l="Sáng đứng"><span>Đang đọc inverter</span></td><td data-l="Chớp"><span>Chưa đọc được inverter</span></td><td data-l="Tắt"></td></tr>
+      </tbody>
+    </table></div>
+      <p class="secp">Giữ <b>nút tròn trên nắp 5 giây</b> để xoá WiFi đã lưu, rồi làm lại bước 3.</p>
     </div>
 
-    <div class="done"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><div class="bd"><span class="tt">Xong rồi!</span><p>Bộ giám sát gửi số liệu inverter lên SOLAR CLOUD <b>mỗi giây</b>. Mất điện hay mất mạng, có lại là tự nối lại. WiFi cài đặt <code>INVLUX-…</code> <b>luôn bật</b> — muốn đổi WiFi, dongle sau này thì làm trên <code>192.168.4.1</code> hoặc <b>từ xa</b> trong app.</p></div></div>
+    <div class="done"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><div class="bd"><span class="tt">Xong</span><p>Bộ giám sát gửi số liệu inverter lên SOLAR CLOUD <b>mỗi giây</b>. WiFi cài đặt <code>INVLUX-…</code> luôn bật, muốn đổi WiFi hay cách đọc thì vào lại <code>192.168.4.1</code> hoặc đổi từ xa trong app.</p></div></div>
 
     <div class="sec" id="suco">
       <div class="rail"></div>
       <div class="snum">?</div>
       <div class="sechd"><div class="st">Bấm vào từng mục để xem</div><h2>Sự cố thường gặp</h2></div>
       <div class="faqs">
-      <details class="faq"><summary>Điện thoại không thấy WiFi <code>INVLUX-…</code></summary><div>Chờ khoảng 30 giây sau khi cắm nguồn rồi quét lại WiFi, đứng gần bộ giám sát. WiFi cài đặt <b>luôn bật</b>, kể cả khi đã nối WiFi nhà.</div></details>
-      <details class="faq"><summary>Trang <code>192.168.4.1</code> không mở</summary><div>Tắt <b>dữ liệu di động (4G)</b> trong lúc đang nối WiFi <code>INVLUX-…</code>, rồi gõ lại <code>192.168.4.1</code> trên trình duyệt.</div></details>
-      <details class="faq"><summary>Báo “Chưa kết nối được — kiểm tra mật khẩu / sóng WiFi”</summary><div>Sai mật khẩu, WiFi 5GHz hoặc sóng yếu. Nhập lại mật khẩu (bấm <b>Hiện</b> để xem), dùng WiFi <b>2.4GHz</b>, đặt bộ giám sát gần modem hơn.</div></details>
-      <details class="faq"><summary>“Không thấy dongle nào”</summary><div><p>Dongle Luxpower và bộ giám sát phải ở <b>cùng một WiFi nhà</b>. Kiểm tra dongle đã lên WiFi chưa (app hãng có số liệu là đã lên).</p><p>Rồi bấm <b>Dò dongle trong mạng</b> lại, hoặc nhập <b>IP dongle</b> (xem trong trang quản lý modem) hay <b>serial</b> trên tem.</p></div></details>
-      <details class="faq"><summary>Modem đổi IP dongle, mất số liệu</summary><div>Bộ giám sát <b>tự dò lại đúng dongle</b> theo serial đã nhớ — chờ vài phút. Muốn nhanh thì bấm <b>Dò dongle trong mạng</b>.</div></details>
-      <details class="faq"><summary>Đèn chớp chậm mãi, ô SOLAR CLOUD “Chưa kết nối”</summary><div>Đã vào WiFi nhưng chưa ra được internet. Kiểm tra modem có mạng (điện thoại vào WiFi nhà có lướt web được không).</div></details>
-      <details class="faq"><summary>Muốn đổi WiFi</summary><div>Nối lại WiFi <code>INVLUX-…</code> → <code>192.168.4.1</code> → <b>Kết nối WiFi</b>. Hoặc đổi <b>từ xa</b> trong app. Hoặc giữ nút <b>BOOT 5 giây</b> để xoá WiFi cũ rồi làm lại bước 2.</div></details>
-      <details class="faq"><summary>Muốn chỉnh thông số inverter</summary><div>Bộ giám sát dùng để <b>xem số liệu</b> và quản lý thiết bị (WiFi, dongle, cập nhật). Chế độ làm việc, dòng sạc… vẫn chỉnh trên inverter hoặc app hãng.</div></details>
-      <details class="faq"><summary>App báo mất kết nối</summary><div>Kiểm tra nguồn của bộ giám sát và mạng nhà. Có điện, có mạng lại là bộ giám sát <b>tự nối lại</b>.</div></details>
+      <details class="faq"><summary>Đèn LINK chớp mãi khi dùng dây RS485</summary><div>Đổi 2 dây A và B cho nhau. Vẫn không được thì kiểm tra lại đúng cổng, đúng chân theo <a href="#b1">bảng</a>, và địa chỉ RS485 của inverter.</div></details>
+      <details class="faq"><summary>Trang báo “Kiểm tra dây RS485”</summary><div>Bộ giám sát chưa thấy inverter qua dây. Kiểm tra đầu RJ45 đã bấm chắc và cắm hết vào cổng.</div></details>
+      <details class="faq"><summary>Không dò được dongle</summary><div>Dongle và bộ giám sát phải <b>cùng một WiFi nhà</b>. Dò không ra thì nhập IP dongle hoặc serial 10 ký tự trên tem.</div></details>
+      <details class="faq"><summary>Có dây RS485 rồi có cần giữ dongle không</summary><div>Không bắt buộc. Giữ dongle thì vẫn dùng được app của hãng, trừ LXP-LB-EU 12K cắm cổng INV485.</div></details>
+      <details class="faq"><summary>Điện thoại không thấy WiFi <code>INVLUX-…</code></summary><div>Chờ khoảng 30 giây sau khi cấp nguồn rồi quét lại WiFi, đứng gần bộ giám sát.</div></details>
+      <details class="faq"><summary>Trang <code>192.168.4.1</code> không mở</summary><div>Tắt <b>dữ liệu di động (4G)</b> trong lúc đang nối WiFi <code>INVLUX-…</code>, rồi gõ lại <code>192.168.4.1</code>.</div></details>
+      <details class="faq"><summary>Modem đổi IP dongle, mất số liệu</summary><div>Bộ giám sát tự dò lại đúng dongle theo serial đã nhớ, chờ vài phút. Muốn nhanh thì bấm <b>Dò dongle trong mạng</b>.</div></details>
+      <details class="faq"><summary>Đèn WIFI chớp chậm mãi</summary><div>Đã vào WiFi nhưng chưa ra được internet. Kiểm tra modem có mạng không.</div></details>
+      <details class="faq"><summary>Muốn đổi WiFi</summary><div>Vào <code>192.168.4.1</code>, thẻ <b>Kết nối WiFi</b>. Hoặc đổi <b>từ xa</b> trong app. Hoặc giữ nút trên nắp 5 giây rồi làm lại bước 3.</div></details>
       </div>
-      <div class="note info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/></svg></div><div class="bd"><span class="tt">Cần hỗ trợ?</span>Nhắn Zalo <a href="https://zalo.me/0349897777" target="_blank" rel="noopener"><b>0349 897 777</b></a> kèm <b>Device ID 10 số</b> để được hỗ trợ nhanh.</div></div>
+      <div class="note info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/></svg></div><div class="bd"><span class="tt">Cần hỗ trợ?</span>Nhắn Zalo <a href="https://zalo.me/0349897777" target="_blank" rel="noopener"><b>0349 897 777</b></a> kèm <b>ID 10 số</b> và <b>tên model trên tem inverter</b>.</div></div>
+    </div>
+
+    <div class="sec" id="hopcu">
+      <div class="rail"></div>
+      <div class="snum">↺</div>
+      <div class="sechd"><div class="st">Cho khách đã mua trước đây</div><h2>Hộp đời cũ</h2></div>
+      <details class="faq old"><summary>Hộp chỉ có cổng USB 5V và 1 đèn báo, không có đèn ON, WIFI, LINK</summary><div>
+      <p>Hộp này đọc inverter qua <b>dongle WiFi</b>, không có cổng RS485. Nối WiFi (bước 3) và thêm vào app (bước 5) làm như trên.</p>
+      <h3 class="subh">Nguồn</h3>
+      <p>Cắm vào <b>nguồn 5V USB</b> (củ sạc điện thoại). Đặt trong nhà, chỗ sóng WiFi tốt, không cần gần inverter.</p>
+      <h3 class="subh">Tìm dongle</h3>
+      <p>Trên trang <code>192.168.4.1</code>, thẻ <b>Kết nối inverter</b>, bấm <b>Dò dongle trong mạng</b> (1–3 phút) rồi chạm đúng dongle. Dò không ra thì nhập <b>IP dongle</b> hoặc <b>serial</b> 10 ký tự trên tem.</p>
+      <div class="fig">
+        <div class="figtag"><span class="n">HỘP ĐỜI CŨ</span><span>Trang 192.168.4.1 · thẻ Kết nối inverter</span><span class="rule"></span></div>
+        <div class="plate annoplate stack">
+          <a class="anno web" href="/huongdan/img/lux-ap-dongle.webp" target="_blank" rel="noopener"><img src="/huongdan/img/lux-ap-dongle.webp" width="962" height="1122" alt="Trang 192.168.4.1 thẻ Kết nối inverter: nút Dò dongle trong mạng, danh sách dongle, ô nhập IP dongle, ô serial dongle và inverter" loading="lazy"><span class="pin" style="left:3.95%;top:18.18%">1</span><span class="pin" style="left:3.95%;top:33.65%">2</span><span class="pin" style="left:6.24%;top:62.25%">3</span><span class="pin" style="left:6.24%;top:75.98%">4</span><span class="pin" style="left:6.24%;top:85.70%">5</span></a>
+          <ol class="legend"><li><span class="pin">1</span><div><b>Dò dongle trong mạng</b>.</div></li><li><span class="pin">2</span><div>Chạm đúng dongle, dongle đang đọc ghi <b>Đang dùng</b>.</div></li><li><span class="pin">3</span><div>Dò không ra: <b>Nhập IP dongle</b> → <b>Lưu</b>.</div></li><li><span class="pin">4</span><div>Hoặc <b>Serial dongle</b> / <b>Serial inverter</b> trên tem (10 ký tự).</div></li><li><span class="pin">5</span><div><b>Lưu serial</b>.</div></li></ol>
+        </div>
+      </div>
+      <h3 class="subh">Đèn báo và nút BOOT</h3>
+      <div class="rtab set led">
+        <div class="rrow"><span class="rk">Sáng đứng</span><span>Đã vào WiFi nhà và đã lên <b>SOLAR CLOUD</b>, chạy bình thường.</span></div>
+        <div class="rrow"><span class="rk">Chớp chậm</span><span>Đã vào WiFi nhà nhưng <b>chưa lên SOLAR CLOUD</b>, kiểm tra modem có internet.</span></div>
+        <div class="rrow"><span class="rk">Chớp nhanh</span><span><b>Chưa vào WiFi nhà</b>, làm bước 3.</span></div>
+        <div class="rrow"><span class="rk">Giữ BOOT 5 giây</span><span><b>Xoá WiFi đã lưu</b> (đèn chớp nhanh một loạt). WiFi cài đặt <code>INVLUX-…</code> vẫn bật, làm lại bước 3 để nối WiFi mới.</span></div>
+      </div>
+      </div></details>
     </div>
 
     <div class="cta-row">

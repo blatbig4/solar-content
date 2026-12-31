@@ -1,0 +1,61 @@
+/* Trang sản phẩm hộp đen (Luxpower, Deye, Senergy, JK BMS có RS485): phần dùng chung.
+   Nạp sau guide.css, trước <style> của từng trang. Đổi file này thì tăng ?v= ở 4 trang. */
+.prodshot.hopshot{padding:0;overflow:hidden;background:#DEDFDD}
+.prodshot.hopshot img{width:100%;max-width:none;height:auto}
+.heroshot.app{max-width:440px}
+.secp{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:var(--paper)}
+.secp b{font-weight:650}
+.secp a,.cnote a,.figcap a{color:var(--phos-d);font-weight:650}
+.subh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:32px 0 0;font-family:var(--fd);font-size:18px;font-weight:750;line-height:1.35;color:var(--paper)}
+.subh span{font-size:13px;font-weight:700;color:#fff;background:var(--phos);border-radius:6px;padding:4px 9px;line-height:1.2}
+.sechd+.subh{margin-top:24px}
+.subh+ol.steps{margin-top:18px}
+ul.nl{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:7px}
+.diag .day{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* bảng: đấu dây, so sánh, đèn */
+.wtw{margin:20px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-2);box-shadow:var(--sh-1)}
+.wt{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;color:var(--paper)}
+.wt th,.wt td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.wt tr:last-child>*{border-bottom:0}
+.wt thead th{font-size:13.5px;font-weight:700;color:var(--phos-d);background:var(--phos-dim);white-space:nowrap}
+.wt tbody th{font-weight:650}
+.wt td b{font-weight:650}
+.wt td+td,.wt th+td,.wt thead th+th{border-left:1px solid var(--line)}
+.wcmp tbody th{width:22%;color:var(--muted);font-weight:600}
+.led3 tbody th{width:74px;color:var(--phos-d);font-weight:750}
+
+/* hai cách cấp nguồn */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 0}
+.dcard{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-2);box-shadow:var(--sh-1)}
+.dcard a{display:block;line-height:0}
+.dcard img{width:100%;height:auto}
+.dcard figcaption{padding:13px 16px 15px;font-size:15px;line-height:1.5;color:var(--paper)}
+.dcard b{font-weight:650}
+
+/* ảnh trong hướng dẫn */
+.plate a.to{display:block;width:100%;max-width:640px;margin:0 auto;line-height:0;cursor:zoom-in}
+.plate a.to img{width:100%;height:auto;border-radius:var(--r-sm);border:1px solid var(--line)}
+.anno.web{max-width:440px}
+
+/* hộp đời cũ */
+.faq.old{margin:22px 0 0}
+.faq.old summary{font-size:16px}
+.faq.old>div>p{margin:10px 0 0}
+.faq.old .subh{font-size:16px;margin-top:24px}
+.faq.old .rtab{margin-top:12px}
+
+@media (max-width:640px){
+  .duo{grid-template-columns:1fr}
+  .wt,.wt tbody,.wt tr,.wt th,.wt td{display:block;width:auto}
+  .wt thead{display:none}
+  .wt tr{padding:13px 15px;border-bottom:1px solid var(--line)}
+  .wt tr:last-child{border-bottom:0}
+  .wt th,.wt td,.wt th+td,.wt td+td{padding:0;border:0}
+  .wt tbody th{width:auto;margin:0 0 7px;font-size:15.5px;color:var(--paper);font-weight:700}
+  .wt td{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:3px 0;font-size:14.5px}
+  .wt td::before{content:attr(data-l);color:var(--muted)}
+  .wt td:empty{display:none}
+  .led3 tbody th{color:var(--phos-d)}
+}
+.wtw+.rtab{margin-top:16px}
